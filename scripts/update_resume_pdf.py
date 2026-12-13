@@ -56,6 +56,8 @@ def heading(title):
 
 
 def month(value):
+    if value and len(value) == 7:
+        value += "-01"
     return date.fromisoformat(value).strftime("%b %Y") if value else "Present"
 
 

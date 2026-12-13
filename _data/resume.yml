@@ -4,7 +4,7 @@
 basics:
   name: "Zakaria Alsahfi"
   label: "Director of Information Affairs"
-  summary: "I lead institutional reporting at the University of Business and Technology in Jeddah. I work with academic teams to verify student records and build dashboards that help leadership track enrollment and program performance."
+  summary: "I lead institutional reporting and data governance at the University of Business and Technology. I help university leaders track enrollment and program performance."
   tools: [Power BI, SQL, Python, Tableau, Excel, DAX]
   picture: "/assets/img/my_photo.webp"
   email: "zakaria.sahfi@gmail.com"
@@ -22,18 +22,19 @@ work:
     endDate: ""
     summary: ""
     highlights:
-      - "Coordinate reporting for university leadership, the Ministry of Education and accreditation reviews."
-      - "Work with academic teams to define indicators and resolve discrepancies in student records."
+      - "Lead reporting for university leadership, the Ministry of Education and accreditation reviews."
+      - "Established data governance policies for data integrity, security and compliance."
+      - "Introduced data visualization tools that increased stakeholder engagement with reports by 35%."
       - "Led a data infrastructure upgrade that improved processing and storage efficiency by 30%."
   - company: "Salla E-Commerce Platform"
     position: "Financial Data Analyst – Freelance"
     website: "https://salla.com/"
     startDate: "2021-11-15"
-    endDate: "2022-01-15"
+    endDate: "2021-12"
     summary: ""
     highlights:
       - "Automated data extraction and transformation, improving financial reporting efficiency by 30%."
-      - "Analyzed financial trends and worked with finance and IT teams on forecasting models."
+      - "Developed financial forecasting models with finance and IT teams."
 education:
   - institution: "Maryville University of Saint Louis"
     area: "Data Science"

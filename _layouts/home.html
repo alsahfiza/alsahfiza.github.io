@@ -8,13 +8,13 @@ layout: portfolio
 </i>Jeddah, Saudi Arabia</div>
 <h1>Zakaria Alsahfi<em>.</em>
 </h1>
-<div class="role">Data Science &amp; Business Intelligence</div>
-<p class="intro">As Director of Information Affairs at the University of Business and Technology, I lead institutional reporting and help university leaders track enrollment and program performance.</p>
+<div class="role">Director of Information Affairs</div>
+<p class="intro">I lead data strategy, business intelligence and data governance at the University of Business and Technology. My work supports enrollment planning, accreditation and reporting to the Ministry of Education.</p>
 <div class="buttons">
 <a class="btn primary" href="#projects">View projects <i data-i="down">
 </i>
 </a>
-<a class="btn" href="/assets/Resume.pdf?v=4" download="Zakaria-Alsahfi-Resume.pdf">
+<a class="btn" href="/assets/Resume.pdf?v=5" download="Zakaria-Alsahfi-Resume.pdf">
 <i data-i="download">
 </i>Download CV</a>
 </div>
@@ -56,6 +56,11 @@ layout: portfolio
 <small>My toolkit</small>
 <p>Power BI · SQL · Python · Tableau · Excel · DAX</p>
 <details>
+<summary>More technical skills</summary>
+<p><b>Data engineering</b><br>ETL, Apache Spark, Hadoop, Scala</p>
+<p><b>Statistical modeling and machine learning</b><br>R, TensorFlow, time series analysis</p>
+</details>
+<details>
 <summary>Professional certificates</summary>
 <a target="_blank" rel="noopener" href="https://coursera.org/share/2265021260dcc3db86cf7d9b8e789df7">Microsoft Power BI Data Analyst (Coursera) ↗</a>
 <a target="_blank" rel="noopener" href="https://coursera.org/share/955e6c88be63bb8c412f6dd3a4d1ca06">Tableau Trading Dashboard ↗</a>
@@ -70,6 +75,20 @@ layout: portfolio
 </div>
 </div>
 </section>
+<section id="impact" aria-labelledby="impact-heading">
+<div class="wrap">
+<div class="eyebrow">University of Business and Technology · Salla</div>
+<h2 id="impact-heading">Professional Impact</h2>
+<ul class="outcomes">
+<li><strong>30%</strong><h3>Higher data processing and storage efficiency</h3>
+<p>I led the upgrade of UBT’s infrastructure for processing and storing university data.</p></li>
+<li><strong>35%</strong><h3>More engagement with reports</h3>
+<p>I introduced visualization tools at UBT to help stakeholders interpret university reports.</p></li>
+<li><strong>30%</strong><h3>Higher financial reporting efficiency</h3>
+<p>I automated the extraction and transformation of financial data for Salla’s reporting team.</p></li>
+</ul>
+</div>
+</section>
 <section id="experience">
 <div class="wrap split">
 <div>
@@ -80,12 +99,12 @@ layout: portfolio
 <div class="job">
 <small>Jul 2021 — Present</small>
 <h3>Director of Information Affairs</h3>University of Business and Technology
-<p>{{ site.data.resume.work[0].highlights.last | escape }}</p>
+<p>I established policies for data integrity, security and compliance and coordinate reporting across academic teams.</p>
 </div>
 <div class="job">
-<small>Nov 2021 — Jan 2022</small>
+<small>Nov 2021 — {{ site.data.resume.work[1].endDate | append: "-01" | date: "%b %Y" }}</small>
 <h3>Financial Data Analyst · Freelance</h3>Salla E-Commerce Platform
-<p>{{ site.data.resume.work[1].highlights.first | escape }}</p>
+<p>I worked with finance and IT teams to build models for financial forecasting.</p>
 </div>
 <div class="job">
 <small>2019 — 2020</small>
