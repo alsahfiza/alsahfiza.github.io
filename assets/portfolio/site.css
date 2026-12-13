@@ -520,8 +520,40 @@ th {
     background: var(--bg);
     left: 0;
     width: 100%;
-    padding: 25px;
+    padding: 10px 5.5% 18px;
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
     box-shadow: 0 20px 22px #132b2911;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  nav a.active, nav a:focus-visible {
+    color: #006452;
+    background: #e2f4ec;
+  }
+  nav a::after, nav a.active::after {
+    content: "";
+    position: static;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+    background: transparent;
+    opacity: .65;
   }
   nav.show {
     display: flex;

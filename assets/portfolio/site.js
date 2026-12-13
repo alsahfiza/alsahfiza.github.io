@@ -7,6 +7,7 @@ const paths = {
   down: "M12 3V21M5 14L12 21L19 14",
   download: "M12 3V15M7 10L12 15L17 10M4 15V20H20V15",
   menu: "M3 7H21M3 16H21",
+  close: "M5 5L19 19M19 5L5 19",
 };
 const icon = (k) =>
   '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="' +
@@ -155,14 +156,59 @@ function startWave(canvas) {
   document.addEventListener("visibilitychange", sync);
 }
 if ($(".hero canvas")) startWave($(".hero canvas"));
-$(".menu").onclick = () =>
-  $(".menu").setAttribute("aria-expanded", $("nav").classList.toggle("show"));
-$("header").onclick = (e) => {
-  if (e.target.closest("a")) {
-    $("nav").classList.remove("show");
-    $(".menu").setAttribute("aria-expanded", "false");
+function setupNavigation() {
+  const menu = $("header .menu");
+  const nav = $("#primary-nav");
+  const mobile = matchMedia("(max-width: 760px)");
+  const contact = $("header .btn");
+  function toggle(open) {
+    nav.classList.toggle("show", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menu.innerHTML = icon(open ? "close" : "menu");
+    if (open) nav.scrollTop = 0;
   }
-};
+  function layout() {
+    const focused = document.activeElement;
+    toggle(false);
+    // Keep the tab sequence aligned with the visible header at both sizes.
+    if (mobile.matches) {
+      menu.after(nav);
+      if (nav.contains(focused)) menu.focus({preventScroll: true});
+    } else {
+      contact.before(nav);
+      if (focused === menu || nav.contains(focused)) {
+        (focused === menu ? nav.querySelector("a") : focused).focus({preventScroll: true});
+      }
+    }
+  }
+  layout();
+  const activeLink = nav.querySelector(".active");
+  if (activeLink && !activeLink.hasAttribute("aria-current")) {
+    activeLink.setAttribute("aria-current", activeLink.pathname === location.pathname && !activeLink.hash ? "page" : "location");
+  }
+  mobile.addEventListener("change", layout);
+  menu.addEventListener("click", () => toggle(!nav.classList.contains("show")));
+  nav.addEventListener("click", e => {
+    if (e.target.closest("a") && mobile.matches) toggle(false);
+  });
+  function dismiss(e) {
+    const path = e.composedPath();
+    if (nav.classList.contains("show") && !path.includes(nav) && !path.includes(menu)) toggle(false);
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("show")) {
+      toggle(false);
+      menu.focus({preventScroll: true});
+    }
+  });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) toggle(false);
+  });
+}
+setupNavigation();
 
 if ($("#home")) {
   const sections = all("main>[id]");
@@ -170,20 +216,17 @@ if ($("#home")) {
     let current = sections
       .filter((s) => s.getBoundingClientRect().top < 160)
       .pop();
-    all("nav a").forEach((a) =>
-      a.classList.toggle("active", a.pathname === "/projects/" ? current?.id === "projects" : a.hash === "#" + current?.id),
-    );
+    all("nav a").forEach((a) => {
+      const selected = a.pathname === "/projects/" ? current?.id === "projects" : a.hash === "#" + current?.id;
+      if (selected === a.classList.contains("active")) return;
+      a.classList.toggle("active", selected);
+      if (selected) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
   }
   window.addEventListener("scroll", active, { passive: true });
   active();
 }
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $("nav").classList.contains("show")) {
-    $(".menu").click();
-    $(".menu").focus();
-  }
-});
-
 // Keep bookmarks to the previous, expanded home gallery working.
 if ($("#home")) {
   function openLegacyGallery() {

@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/portfolio/za.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/portfolio/700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/portfolio/400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/portfolio/site.css?v=4">
+<link rel="stylesheet" href="/assets/portfolio/site.css?v=5">
 {% if page.url == "/404.html" %}
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/portfolio/missing.css">
@@ -38,7 +38,7 @@
 <script src="/assets/portfolio/research.js" defer></script>
 {% endif %}
 {% include portfolio-schema.html %}
-<script src="/assets/portfolio/site.js?v={% if page.layout == "project" or page.layout == "post" %}7{% else %}6{% endif %}" defer>
+<script src="/assets/portfolio/site.js?v=8" defer>
 </script>
 {% if page.mathjax %}<script>window._baseURL="/";</script>
 <script src="/assets/js/mathjax-loader.js" defer>
@@ -54,7 +54,7 @@
 <circle cx="79" cy="33" r="4" fill="#008669"/>
 </svg>
 </a>
-<nav>
+<nav id="primary-nav" aria-label="Main">
 <a href="/#home">Home</a>
 <a href="/projects/"{% if page.layout == "projects" or page.layout == "grid" or page.layout == "post" or page.layout == "project" %} class="active"{% endif %}>Projects</a>
 <a href="/research/"{% if page.url == "/research/" %} class="active" aria-current="page"{% endif %}>Research</a>
@@ -64,7 +64,7 @@
 <a class="btn" href="#contact">Get in touch <i data-i="ne">
 </i>
 </a>
-<button class="menu" aria-label="Toggle navigation" aria-expanded="false">
+<button type="button" class="menu" aria-controls="primary-nav" aria-label="Open navigation" aria-expanded="false">
 <i data-i="menu">
 </i>
 </button>
