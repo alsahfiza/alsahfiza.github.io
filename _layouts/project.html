@@ -13,7 +13,7 @@ layout: portfolio
 {% assign following = gallery[position] | default: gallery.first %}
 {% assign next_url = following.url %}
 {% assign prev_url = previous.url %}
-<link rel="stylesheet" href="/assets/portfolio/case.css?v=2">
+<link rel="stylesheet" href="/assets/portfolio/case.css?v=3">
 {% if page.collection == "posts" %}
 <link rel="stylesheet" href="/assets/portfolio/reading.css">
 <script defer src="/assets/portfolio/reading.js"></script>
@@ -60,7 +60,7 @@ layout: portfolio
 {% if study.facts %}<div class="facts">{% for fact in study.facts %}<div class="fact"><span data-glyph="{{ fact[0] }}"></span><div><b>{{ fact[1] }}</b><span>{{ fact[2] }}</span></div></div>{% endfor %}</div>{% endif %}
 </div>
 <div class="paper"><div class="wrap reading">
-<aside><div class="rail"><div class="rail-title">On this page</div><div class="outline"></div><a href="#top" class="return">Back to top ↑</a></div></aside>
+<aside><div class="rail"><div class="rail-title">On this page</div><div class="outline" id="report-outline"></div><a href="#top" class="return">Back to top ↑</a></div></aside>
 <div class="story">
 {% if study.style == 'education' %}{% include cases/education.html %}
 {% elsif study.style == 'retail' %}{% include cases/retail.html %}
@@ -79,4 +79,4 @@ layout: portfolio
 <div class="wrap endcase"><a href="/projects/"><span data-glyph="back"></span> All projects</a><a href="{{ next_url | relative_url | escape }}"><small>Next project →</small><b>{{ following.title | escape }}</b></a></div>
 <dialog class="viewer" aria-label="Project preview"><div><b>{{ page.title | escape }}</b><button type="button" aria-label="Close preview">×</button></div><div class="pan"><img src="{% if study.style == 'validation' %}/images/ExcelValidationTool/Excel%20Validation%20Tool.png{% else %}{{ art | relative_url | escape }}{% endif %}" alt="{{ page.title | escape }}" loading="lazy"></div></dialog>
 </div>
-<script defer src="/assets/portfolio/case.js?v=2"></script>
+<script defer src="/assets/portfolio/case.js?v=3"></script>

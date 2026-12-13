@@ -91,23 +91,89 @@
       });
     return a;
   });
+  const rail = one(".rail");
+  const outline = one(".outline");
+  const compact = matchMedia("(max-width: 900px)");
+  const toggle = document.createElement("button");
+  toggle.className = "section-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-controls", outline.id);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.innerHTML = '<span class="section-count"></span><span class="section-name"></span>';
+  outline.before(toggle);
+  const topLink = one(".rail .return");
+  topLink.setAttribute("aria-label", "Back to top");
+  topLink.title = "Back to top";
   let active = -1;
+  function revealCurrent() {
+    const panel = compact.matches ? outline : rail;
+    const link = links[active];
+    if (!link || !panel.clientHeight) return;
+    const box = panel.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.top < box.top || item.bottom > box.bottom) {
+      panel.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+    }
+  }
+  function expand(open) {
+    rail.classList.toggle("expanded", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (outline.getBoundingClientRect().bottom > window.innerHeight) {
+        rail.parentElement.scrollIntoView({block: "start", behavior: "instant"});
+      }
+      revealCurrent();
+    }
+  }
+  toggle.addEventListener("click", () => expand(!rail.classList.contains("expanded")));
+  outline.addEventListener("click", e => {
+    if (!compact.matches) return;
+    const i = links.indexOf(e.target.closest("a"));
+    if (i < 0) return;
+    expand(false);
+    const target = heads[i];
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  });
+  function closeOutside(e) {
+    if (rail.classList.contains("expanded") && !rail.contains(e.target)) expand(false);
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  topLink.addEventListener("click", () => expand(false));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && rail.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
   function track() {
+    const threshold = compact.matches ? one("header").offsetHeight + 108 : 162;
     let i = 0;
     heads.forEach((h, n) => {
-      if (h.getBoundingClientRect().top < 162) i = n;
+      if (h.getBoundingClientRect().top <= threshold) i = n;
     });
-    if (i === active) return;
+    if (i === active || !links.length) return;
+    if (active >= 0) links[active].removeAttribute("aria-current");
     active = i;
-    links.forEach((a, n) =>
-      n === i
-        ? a.setAttribute("aria-current", "location")
-        : a.removeAttribute("aria-current"),
-    );
+    const name = links[i].textContent;
+    links[i].setAttribute("aria-current", "location");
+    toggle.firstElementChild.textContent = (i + 1) + " / " + links.length;
+    toggle.lastElementChild.textContent = name;
+    toggle.setAttribute("aria-label", "Sections, " + (i + 1) + " of " + links.length + ", " + name);
+    if (!compact.matches && !rail.matches(":hover, :focus-within")) revealCurrent();
   }
-  window.addEventListener("scroll", track, { passive: true });
-  track();
+  compact.addEventListener("change", () => {
+    expand(false);
+    active = -1;
+    links.forEach(link => link.removeAttribute("aria-current"));
+    track();
+  });
+  window.addEventListener("scroll", track, {passive:true});
+  window.addEventListener("resize", track);
+  window.addEventListener("load", track);
   if (full && location.hash === "#report") full.open = true;
+  track();
   const explorer = one("[data-chart]");
   if (explorer) {
     const edu = explorer.dataset.chart === "education";
