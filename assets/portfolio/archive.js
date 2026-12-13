@@ -33,13 +33,36 @@
     years.push(btn);
   }
   if (years.some(b => b.dataset.year === params.get("year"))) year = params.get("year");
-  const normalize = s => s.toLowerCase().replace(/[-_]/g, " ").replace(/power\s*bi/g,"powerbi");
-  const index = new Map(cards.map(c => [c,normalize(c.dataset.search)]));
+  function normalize(text) {
+    return text.toLowerCase().normalize("NFKC")
+      .replace(/[\u064b-\u065f\u0670\u0640\u200e\u200f]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+      .replace(/[-_،,؛:/]+/g, " ")
+      .replace(/(^|\s)ال(?=با?ور|تابلو|بايثون|اكسل)/g, "$1")
+      .replace(/(?:با?ور|پاور)\s*بي\s*اي|\bpower\s*bi\b|\bpbi\b/g, "powerbi")
+      .replace(/تابلوه?|تابليو/g, "tableau")
+      .replace(/بايثون|بايتون/g, "python")
+      .replace(/اكسل|اكسيل/g, "excel")
+      .replace(/داتا\s*ساينس|داتا\s*سانس|عل(?:م|وم)\s+البيانات/g, "data science")
+      .replace(/(^|\s)ال(?=[ء-ي]{3})/g, "$1")
+      .replace(/جوده\s+بيانات/g, "جودهبيانات").trim();
+  }
+  const index = new Map(cards.map(card => {
+    const keywords = card.dataset.category === "Data Science"
+      ? "مشروع مشاريع تحليل بيانات"
+      : "مشروع مشاريع تحليل بيانات تقرير تقارير لوحة لوحات معلومات داشبورد";
+    return [card, normalize(card.dataset.search + " " + keywords)];
+  }));
   function render(sync = true) {
     const dashboard = type === "Power BI" || type === "Tableau";
     if (dashboard && year && Number(year) < 2020) year = "";
     years.forEach(b => b.hidden = dashboard && Number(b.dataset.year) < 2020);
-    const words = normalize(input.value).trim().split(/\s+/);
+    const arabic = /[ء-ي]/.test(input.value);
+    reset.lang = find(".empty").lang = arabic ? "ar" : "en";
+    find(".empty").textContent = arabic ? "لا توجد مشاريع مطابقة" : "No matching projects";
+    reset.textContent = arabic ? "مسح الفلاتر" : "Clear filters";
+    const words = normalize(input.value).split(/\s+/);
     const matches = cards.filter(c => words.every(w => index.get(c).includes(w)));
     const inYear = c => !year || c.dataset.year === year;
     types.forEach(b => {

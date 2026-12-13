@@ -23,7 +23,7 @@
   {% if page.layout == "home" and rank == "" %}{% continue %}{% endif %}
   {% assign target = item.url | relative_url %}
   {% assign source_year = item.date | date: '%Y' %}{% assign display_year = site.data.display_years[item.title] | default: source_year %}<a class="card"{% if page.layout != "home" %} data-year="{{ display_year }}"{% endif %} href="{{ target | escape }}" data-category="{{ group }}" data-rank="{{ rank }}"
-     data-search="{{ label | escape }} {{ item.title | escape }} {{ group }} {{ item.date | date: '%Y' }} {{ item.tags | join: ' ' | escape }} {{ item.description | strip_html | escape }}"
+     data-search="{% if page.layout != "home" %}{{ site.data.project_search[label] | escape }} {% endif %}{{ label | escape }} {{ item.title | escape }} {{ group }} {{ item.date | date: '%Y' }} {{ item.tags | join: ' ' | escape }} {{ item.description | strip_html | escape }}"
      {% if category != "All" and group != category %}hidden{% endif %}>
     <div class="cover">
     {% if rank == "2" %}<div class="code" aria-hidden="true"><div><span>●●●</span>   validation.py</div><b>import</b> pandas <b>as</b> pd
