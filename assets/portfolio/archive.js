@@ -79,6 +79,8 @@
       fragment.append(card);
     }
     gallery.append(fragment);
+    // Grouped results already have an h2 for each year.
+    find(".results-heading").hidden = !shown.length || select.value !== "title";
     gallery.classList.toggle("as-list", list);
     modes.forEach((b,i) => b.setAttribute("aria-pressed", list === Boolean(i)));
     find("#total").textContent = shown.length + (shown.length === 1 ? " project" : " projects") +
@@ -103,4 +105,23 @@
   reset.onclick = () => { year = input.value = ""; type = "All"; render(); input.focus(); };
   render(false);
   for (const s of [".timeline",".tools",".resultbar"]) find(s).hidden = false;
+
+  if (location.hash.startsWith("#project=")) {
+    const path = new URLSearchParams(location.hash.slice(1)).get("project");
+    const card = cards.find(c => !c.hidden && c.pathname === path);
+    if (location.protocol !== "file:") {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    if (card) {
+      card.focus({preventScroll: true});
+      card.classList.add("returned");
+      card.addEventListener("blur", () => card.classList.remove("returned"), {once: true});
+      setTimeout(() => card.classList.remove("returned"), 3000);
+      requestAnimationFrame(() => {
+        if (document.activeElement === card) {
+          card.scrollIntoView({block: "center", behavior: "instant"});
+        }
+      });
+    }
+  }
 })();

@@ -75,3 +75,17 @@
 .year-label:after {content:"";height:1px;background:var(--line);flex:1}
 .explorer .as-list .year-label {margin:24px 0 4px}
 .gallery.as-list .tags {line-height:1.6}
+.results-heading {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.gallery .card.returned {
+  outline:2px solid var(--teal);
+  outline-offset:5px;
+  border-radius:12px;
+  box-shadow:0 0 0 10px #00796312;
+}

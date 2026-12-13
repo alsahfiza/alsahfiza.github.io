@@ -193,14 +193,13 @@ if ($("#home")) {
   openLegacyGallery();
 }
 
-// Only restore filters when this tab came from a portfolio collection.
+// Return to the originating collection and the project the visitor opened.
 if ($(".study") && document.referrer) {
   const from = new URL(document.referrer);
   if (from.origin === location.origin &&
-      ["/projects/", "/powerbi/", "/tableau/", "/posts/"].includes(from.pathname) &&
-      (from.search || from.pathname !== "/projects/")) {
+      ["/projects/", "/powerbi/", "/tableau/", "/posts/"].includes(from.pathname)) {
     for (const link of all('.study a[href="/projects/"]')) {
-      link.href = from.pathname + from.search;
+      link.href = from.pathname + from.search + "#project=" + encodeURIComponent(location.pathname);
       link.lastChild.textContent = " Back to results";
     }
   }

@@ -23,8 +23,8 @@
 {% endif %}
 {% feed_meta %}
 {% if page.layout == "projects" or page.layout == "grid" %}
-<link rel="stylesheet" href="/assets/portfolio/archive.css">
-<script src="/assets/portfolio/archive.js" defer></script>
+<link rel="stylesheet" href="/assets/portfolio/archive.css?v=2">
+<script src="/assets/portfolio/archive.js?v=2" defer></script>
 {% endif %}
 {% if page.url == "/about/" %}
 <link rel="stylesheet" href="/assets/portfolio/about.css">
@@ -38,7 +38,7 @@
 <script src="/assets/portfolio/research.js" defer></script>
 {% endif %}
 {% include portfolio-schema.html %}
-<script src="/assets/portfolio/site.js?v=6" defer>
+<script src="/assets/portfolio/site.js?v={% if page.layout == "project" or page.layout == "post" %}7{% else %}6{% endif %}" defer>
 </script>
 {% if page.mathjax %}<script>window._baseURL="/";</script>
 <script src="/assets/js/mathjax-loader.js" defer>
