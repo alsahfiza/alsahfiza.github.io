@@ -800,3 +800,14 @@ article img.profile {
     bottom: 8px;
   }
 }
+
+.accreditation {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--teal);
+}
+.accreditation:hover {
+  text-decoration: underline;
+}

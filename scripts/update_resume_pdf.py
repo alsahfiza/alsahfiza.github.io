@@ -26,8 +26,12 @@ for key,title in [('work','Experience'),('education','Education'),('certificate'
   name=x.get('position') or x.get('area') or x.get('name');org=x.get('company') or x.get('institution') or x.get('publisher')
   date=x.get('dateLabel') or x.get('date') or x.get('releaseDate') or (x.get('startDate','')+' - '+(x.get('endDate') or 'Present'))
   if key=='publications':date='Journal: '+str(x['publicationYear'])+'; Research Square preprint: '+x['preprintDate']
-  story.append(KeepTogether([p(name,'Heading2'),p(org+' | '+date)]))
-  if x.get('studyType'):story.append(p(x['studyType']))
+  if x.get('studyType'):
+   name=x['studyType']+' in '+name
+   if x.get('minor'):name+=' with a Minor in '+x['minor']
+  entry=[p(name,'Heading2'),p(org+' | '+date)]
+  if x.get('accreditation'):entry.append(p(x['accreditation']))
+  story.append(KeepTogether(entry))
   if x.get('summary'):story.append(p(x['summary']))
   for h in x.get('highlights',[]):story.append(p('- '+h))
   if x.get('website'):story.append(p(x['website']))

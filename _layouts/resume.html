@@ -9,7 +9,7 @@ layout: portfolio
     <p>{{ cv.basics.label }}</p>
     <a href="mailto:{{ cv.basics.email }}">{{ cv.basics.email }}</a>
     <div class="more-links">
-      <a class="btn primary" href="{{ page.buttons.pdf }}" download>Download CV ↓</a>
+      <a class="btn primary" href="{{ page.buttons.pdf }}?v=2" download>Download CV ↓</a>
       <a class="btn" href="{{ page.buttons.vcf }}" download>Save contact</a>
       <a class="btn" href="{{ page.buttons.json }}" download>Résumé JSON</a>
     </div>
@@ -21,8 +21,11 @@ layout: portfolio
     {% endfor %}
     <h2>Education</h2>
     {% for degree in cv.education %}
-      <h3>{{ degree.studyType }} in {{ degree.area }}</h3>
+      <h3>{% include degree-title.html degree=degree %}</h3>
       <a href="{{ degree.website }}">{{ degree.institution }}</a> · {{ degree.endDate | date: "%Y" }}
+      {% if degree.accreditation %}
+        <p>{{ degree.accreditation }} <a href="{{ degree.accreditationUrl }}" target="_blank" rel="noopener">University announcement ↗</a></p>
+      {% endif %}
     {% endfor %}
     <h2>Certificates</h2>
     {% for certificate in cv.certificate %}

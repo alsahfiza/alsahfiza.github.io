@@ -14,7 +14,7 @@ layout: portfolio
 <a class="btn primary" href="#projects">View projects <i data-i="down">
 </i>
 </a>
-<a class="btn" href="/assets/Resume.pdf" download="Zakaria-Alsahfi-Resume.pdf">
+<a class="btn" href="/assets/Resume.pdf?v=2" download="Zakaria-Alsahfi-Resume.pdf">
 <i data-i="download">
 </i>Download CV</a>
 </div>
@@ -67,6 +67,10 @@ layout: portfolio
 <small>2019 — 2020</small>
 <h3>M.Sc. in Data Science</h3>Maryville University</div>
 <small>2014 — 2018</small>
-<h3>B.Sc. in Computer Science</h3>Fontbonne University</div>
+{% assign bachelor = site.data.resume.education | where: "area", "Computer Science" | first %}
+<h3>{% include degree-title.html degree=bachelor %}</h3>
+Fontbonne University
+<a class="accreditation" href="{{ bachelor.accreditationUrl }}" target="_blank" rel="noopener">ABET-accredited Computer Science program (2018) ↗</a>
+</div>
 </div>
 </section>
