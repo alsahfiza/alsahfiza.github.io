@@ -363,6 +363,11 @@ details a {
   border-bottom: 1px solid var(--line);
   padding-bottom: 20px;
 }
+#research h3 {
+  margin: 8px 0 14px;
+  line-height: 1.3;
+}
+#research h3,
 .job h3 {
   font-size: 23px;
   letter-spacing: -0.04em;

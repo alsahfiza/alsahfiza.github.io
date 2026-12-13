@@ -23,7 +23,27 @@ layout: portfolio
 <button id="motion" type="button" aria-label="Pause animation" hidden></button>
 </div>
 </div>
-{% include portfolio-grid.html %}<section id="about">
+{% include portfolio-grid.html %}
+<section id="research" aria-labelledby="research-heading">
+<div class="wrap split">
+<div>
+<div class="eyebrow">Academic work</div>
+<h2 id="research-heading">Research</h2>
+</div>
+<div>
+{% for paper in site.data.resume.publications %}
+<small>IJCSITCE · {{ paper.publicationYear }}</small>
+<h3>{{ paper.name | escape }}</h3>
+<p>{{ paper.summary | escape }}</p>
+{% endfor %}
+<div class="more-links">
+<a class="link" href="/research/">Explore research <i data-i="right"></i></a>
+<a class="link" href="/research/#data">Explore data ↗</a>
+</div>
+</div>
+</div>
+</section>
+<section id="about">
 <div class="wrap split">
 <div>
 <div class="eyebrow">About me</div>
