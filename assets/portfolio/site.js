@@ -236,14 +236,73 @@ if ($("#home")) {
   openLegacyGallery();
 }
 
-// Return to the originating collection and the project the visitor opened.
-if ($(".study") && document.referrer) {
-  const from = new URL(document.referrer);
-  if (from.origin === location.origin &&
-      ["/projects/", "/powerbi/", "/tableau/", "/posts/"].includes(from.pathname)) {
-    for (const link of all('.study a[href="/projects/"]')) {
-      link.href = from.pathname + from.search + "#project=" + encodeURIComponent(location.pathname);
-      link.lastChild.textContent = " Back to results";
+// Scope project navigation to the list that opened this page.
+function projectNavigation() {
+  const collections = ["/projects/", "/powerbi/", "/tableau/", "/posts/"];
+  const from = document.referrer && new URL(document.referrer);
+  const local = from && from.origin === location.origin;
+  const source = local && collections.includes(from.pathname) ? from.pathname + from.search : "";
+  const key = "portfolio:results";
+  const current = location.pathname;
+  const state = history.state?.portfolioResults;
+  let results = state;
+  if (!results && local) {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(key));
+      if (pending?.next === current && (source || from.pathname) === (pending.previous || pending.source)) {
+        results = pending;
+        sessionStorage.removeItem(key);
+      }
+    } catch {
+      // Referrer-based return links remain available without session storage.
     }
   }
+  const back = path => {
+    for (const link of all('.casebar > a, .endcase > a:first-child')) {
+      link.href = path + "#project=" + encodeURIComponent(current);
+      link.lastChild.textContent = " Back to results";
+    }
+  };
+  if (source) back(source);
+  if (!Array.isArray(results?.items) || typeof results.source !== "string" ||
+      !collections.includes(results.source.split("?")[0])) return;
+  const items = results.items;
+  if (!items.every(item => typeof item?.title === "string" &&
+      typeof item.path === "string" && /^\/(?!\/)/.test(item.path) &&
+      !item.path.includes("\\") && new URL(item.path, location.origin).pathname === item.path)) return;
+  const position = items.findIndex(item => item.path === current);
+  if (position < 0) return;
+  back(results.source);
+  try {
+    history.replaceState({...history.state, portfolioResults:results}, "");
+  } catch {
+    // A restricted history API should not prevent navigation.
+  }
+  const previous = $('.casebar [aria-label="Previous project"]');
+  const next = $('.casebar [aria-label="Next project"]');
+  const footer = $(".endcase > a:last-child");
+  const total = items.length;
+  $(".casebar div > span").textContent = String(position + 1).padStart(2, "0") + " / " + total;
+  if (total === 1) {
+    previous.hidden = next.hidden = footer.hidden = true;
+    return;
+  }
+  function connect(link, item) {
+    link.href = item.path;
+    link.title = item.title;
+    link.addEventListener("click", e => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      try {
+        sessionStorage.setItem(key, JSON.stringify({...results, previous:current, next:item.path}));
+      } catch {
+        // Keep the link usable even when storage is unavailable.
+      }
+    });
+  }
+  const following = items[(position + 1) % total];
+  connect(previous, items[(position + total - 1) % total]);
+  connect(next, following);
+  connect(footer, following);
+  footer.querySelector("b").textContent = following.title;
 }
+if ($(".study")) projectNavigation();

@@ -98,6 +98,22 @@
       if (location.protocol !== "file:") history.replaceState(null,"",url);
     }
   }
+  // Keep each tab's display order without adding search terms to project URLs.
+  gallery.addEventListener("click", e => {
+    const card = e.target.closest("a.card");
+    if (!card || card.hidden || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const items = Array.from(gallery.querySelectorAll("a.card:not([hidden])"), a => ({
+      path: a.pathname,
+      title: a.querySelector("h3").textContent.trim()
+    }));
+    try {
+      sessionStorage.setItem("portfolio:results", JSON.stringify({
+        source: location.pathname + location.search, next: card.pathname, items
+      }));
+    } catch {
+      // Browsers with storage disabled can still follow the regular links.
+    }
+  });
   types.forEach(b => b.onclick = () => { type = b.dataset.type; render(); });
   modes.forEach((b,i) => b.onclick = () => { list = Boolean(i); render(); });
   input.oninput = select.onchange = () => render();
