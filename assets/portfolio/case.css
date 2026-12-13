@@ -772,3 +772,15 @@ header nav a[href="/#projects"]:after {
     font-size: 2.45cqi;
   }
 }
+
+/* Keep notebook details compact independently of heading depth. */
+.story article .report-detail,
+.story article .report-step {
+  font-size: 0.83em;
+  margin: 1.67em 0;
+  letter-spacing: normal;
+}
+.story article .report-step {
+  font-size: 0.67em;
+  margin: 2.33em 0;
+}

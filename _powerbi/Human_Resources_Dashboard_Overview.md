@@ -23,7 +23,7 @@ featured:    true
 
 
 
-#### Key Insights:
+### Key Insights:
 #### Employee Overview
 
   - Salary by Position
@@ -64,7 +64,7 @@ featured:    true
 
       Insight into recruitment needs by department, office, and seniority.
 
-#### Objectives & Applications
+### Objectives & Applications
 
 **Objective**
 

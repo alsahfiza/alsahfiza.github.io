@@ -25,7 +25,7 @@ featured:    false
 
 **Training project using Microsoft sample data; this is not a client project.**
 
-#### Key Insights:
+### Key Insights:
 1. **Stock and Quantity Purchased:**
    - **Total Stock Available:** 14K
    - **Total Quantity Purchased:** 152

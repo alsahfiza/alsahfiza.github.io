@@ -25,7 +25,7 @@ featured:    false
 
 **Access:** The interactive report requires Microsoft sign-in and permission from the report owner. A dashboard preview is shown on this page.
 
-#### Key Insights:
+### Key Insights:
 
 1. **Customer Base & Churn:**
    - **Total Customers:** 3,047

@@ -74,7 +74,7 @@
   const full = one(".full");
   const heads = full
     ? many(".chapter")
-    : many(".story article h2,.story article h3,.story article h4");
+    : many(".story article :is(h2,h3,h4):not(.report-detail,.report-step)");
   const links = heads.map((h, i) => {
     if (!h.id) h.id = "topic-" + i;
     const a = document.createElement("a");

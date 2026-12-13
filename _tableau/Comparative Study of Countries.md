@@ -17,7 +17,7 @@ links:
     url:     https://public.tableau.com/views/ComparativeStudyofCountries_16335117329240/Dashboard1?:language=en-US&:display_count=n&:origin=viz_share_link
 featured:    false
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Global Overview:**
     
@@ -50,7 +50,7 @@ featured:    false
     -   **Category Selector:**
         -   Users can choose different categories to view related indicators.
 
-#### Objective:
+### Objective:
 
 The primary goal of this dashboard is to provide a comparative study of various parameters across different countries. By analyzing data from sample insurance datasets and world development indicators, users can gain insights into global trends, identify areas of growth, and understand the relative performance of different countries.
 

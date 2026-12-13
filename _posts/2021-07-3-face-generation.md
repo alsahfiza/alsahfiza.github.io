@@ -23,7 +23,7 @@ Since the project's main focus is on building the GANs, we've done *some* of the
 The [CelebA](http://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) dataset contains over 200,000 celebrity images with annotations. Since we are going to be generating faces, we won't need the annotations, we will only need the images. Note that these are color images with [3 color channels (RGB)](https://en.wikipedia.org/wiki/Channel_(digital_image)#RGB_Images) each.
 
 
-#### Load data 
+### Load data
 
 ```python
 def get_dataloader(batch_size, image_size, data_dir='processed_celeba_small/'):
@@ -76,7 +76,7 @@ for idx in np.arange(plot_size):
     
 
 
-#### Pre-process your image data and scale it to a pixel range of -1 to 1
+### Pre-process your image data and scale it to a pixel range of -1 to 1
 
 We need to do a bit of pre-processing; we know that the output of a `tanh` activated generator will contain pixel values in a range from -1 to 1, and so, we need to rescale our training images to a range of -1 to 1. (Right now, they are in a range from 0-1.)
 
@@ -290,7 +290,7 @@ def fake_loss(D_out):
 
 ## Optimizers
 
-#### Define optimizers for our Discriminator (D) and Generator (G)
+### Define optimizers for our Discriminator (D) and Generator (G)
 
 ```python
 # params
@@ -312,7 +312,7 @@ Training will involve alternating between training the discriminator and the gen
 * Then the generator, which tries to trick the discriminator and should have an opposing loss function
 
 
-#### Saving Samples
+### Saving Samples
 
 ```python
 def train(D, G, n_epochs, print_every=50):

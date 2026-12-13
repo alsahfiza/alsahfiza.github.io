@@ -23,7 +23,7 @@ links:
 
 **Training project using Microsoft sample data; this is not a client project.**
 
-#### Key Insights:
+### Key Insights:
 
 1.  **Sales Performance:**
     - **Total Sales:** $1.04M over three months with an average of $64.75K per order.

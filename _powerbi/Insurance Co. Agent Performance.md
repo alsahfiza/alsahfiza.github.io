@@ -18,7 +18,7 @@ links:
     url:     https://app.powerbi.com/view?r=eyJrIjoiOGE4NTg3YTItNzdkNi00YWJlLTg4ZDctMDVkYmRhMGU1ZjMzIiwidCI6IjZiY2E4MzUxLTAxZDMtNDI1Mi04NWVhLWJkYThmOGQyMzViZCIsImMiOjl9
 featured:    true
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Hit Ratio by Vendor:**
     
@@ -47,6 +47,6 @@ featured:    true
     -   Comparison between previous year, current year, and new current year policies.
     -   Notable products include HOMEO, COMMPO, and WORKCOMP with significant sales figures.
 
-#### Objective:
+### Objective:
 
 The primary goal is to enhance agents' existing knowledge and skills, using this data for agent segmentation in a supervised predictive framework. This helps in identifying top-performing agents, understanding market trends, and making informed decisions to boost overall performance across the insurance group.

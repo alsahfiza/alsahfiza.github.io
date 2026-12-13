@@ -25,7 +25,8 @@ The techniques demonstrated here for analyzing customer reviews can be generaliz
 
 ### Model 1: Bag Of Words
 
-##### Load the data into memory and clean the messages
+#### Load the data into memory and clean the messages
+{:.report-detail}
 
 ```python
 filename = r'Womens Clothing E-Commerce Reviews.csv'
@@ -225,7 +226,8 @@ print(len(minvocab))
     2570
 ```
 
-##### Create and generate a word cloud image
+#### Create and generate a word cloud image
+{:.report-detail}
 ```python
 
 wordcloud = WordCloud().generate_from_frequencies(frequencies=vocab)
@@ -347,7 +349,7 @@ print(results.describe())
 
 
 
-#### Word Emmbading
+### Word Emmbading
 
 
 ```python!
@@ -558,7 +560,8 @@ print(len(minvocab))
     1774
 ```
 
-##### Create and generate a word cloud image
+#### Create and generate a word cloud image
+{:.report-detail}
 
 ```python
 wordcloud = WordCloud().generate_from_frequencies(frequencies=vocab)

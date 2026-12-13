@@ -18,7 +18,7 @@ links:
     url:     https://app.powerbi.com/view?r=eyJrIjoiYjJhNmQ1NGMtYzhlNi00ZThkLWFmZjgtZTVlNWE3ZjM4NWUwIiwidCI6IjZiY2E4MzUxLTAxZDMtNDI1Mi04NWVhLWJkYThmOGQyMzViZCIsImMiOjl9
 featured:    true
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Overall Metrics:**
     
@@ -37,7 +37,7 @@ featured:    true
     -   Monthly commissions paid to external agents.
     -   Example: January has the highest commission at 101K, followed by August (108K) and April (86K).
 
-#### User Control Functionality:
+### User Control Functionality:
 
 -   Users can select different regions and brands to view specific data.
 -   Dropdowns allow for easy switching between country and brand views.

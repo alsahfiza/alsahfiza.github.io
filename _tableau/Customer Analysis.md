@@ -17,7 +17,7 @@ links:
     url:     https://public.tableau.com/views/CustomerAnalysis_16338506116350/CustomerAnalysis?:language=en-US&:display_count=n&:origin=viz_share_link
 featured:    false
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Product Performance Metrics:**
     
@@ -50,7 +50,7 @@ featured:    false
         -   Data on customer interactions, purchase frequency, and average transaction value.
         -   Assesses customer engagement levels in different regions.
 
-#### Objective:
+### Objective:
 
 The primary goal of this dashboard is to provide a detailed analysis of retail product sales and customer metrics across various regions. By examining these metrics, users can identify trends, opportunities, and challenges in different markets. This information is crucial for making strategic decisions, optimizing product offerings, and enhancing regional marketing efforts.
 

@@ -18,7 +18,7 @@ links:
     url:     https://app.powerbi.com/view?r=eyJrIjoiYzIyODJkYTItZjNlNS00YWJkLWE4OGItMzgzOGQxNzQ0NTkyIiwidCI6IjZiY2E4MzUxLTAxZDMtNDI1Mi04NWVhLWJkYThmOGQyMzViZCIsImMiOjl9
 featured:    true
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Sales Metrics:**
     
@@ -60,6 +60,6 @@ featured:    true
             -   December: 0.62K
         -   Profit follows a similar trend with slight variations.
 
-#### Objective:
+### Objective:
 
 The Analytics team aims to enable detailed analysis by product categories, allowing users to select specific categories and observe trends over time. Additionally, they want to include a histogram to analyze the number of shipping days, providing deeper insights into logistics and delivery performance. This comprehensive analysis aids in strategic decision-making to enhance sales and operational efficiency.

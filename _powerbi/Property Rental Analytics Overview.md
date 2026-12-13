@@ -19,7 +19,7 @@ links:
 featured:    true
 ---
 
-#### Key Insights:
+### Key Insights:
 
 **Rental Performance Overview**
 

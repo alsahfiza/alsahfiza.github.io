@@ -24,7 +24,7 @@ featured:    true
 
 **Map limitation:** The live report currently uses an incorrect regional map. Do not use it for geographic comparisons until the map and region mapping have been corrected.
 
-#### Key Insights:
+### Key Insights:
 
 **Overall Student Enrollment**
 - **Total enrollment records across 2013–2020:** 12,629,667

@@ -24,7 +24,7 @@ featured:    false
 
 **Training project using Microsoft sample data; this is not a client project.**
 
-#### Key Insights:
+### Key Insights:
 
 1. **Overall Performance:**
     - **Total Orders:** 174,500 orders processed across February, March, and April.

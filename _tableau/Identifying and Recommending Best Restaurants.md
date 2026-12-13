@@ -17,7 +17,7 @@ links:
     url:     https://public.tableau.com/views/IdentifyingandRecommendingBestRestaurants_16350643249890/Dashboard1?:language=en-US&:display_count=n&:origin=viz_share_link
 featured:    false
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Most Presence Franchise:**
     
@@ -64,7 +64,7 @@ featured:    false
     -   **Min Restaurants by Cities:**
         -   Cities with only one restaurant include locations in Australia, India, Indonesia, Philippines, United States.
 
-#### Objective:
+### Objective:
 
 The dashboard aims to provide a detailed exploration of restaurant data to help users identify top-performing or "star" restaurants. By analyzing various metrics, such as franchise presence, cuisine served, online delivery, table booking, and customer feedback, users can make informed decisions about restaurant performance and popularity.
 

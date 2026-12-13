@@ -14,7 +14,8 @@ To predict whether a data scientist would remain a USDU member, I preprocessed m
 
 ## Reading data for preprocessing
 
-##### TRAIN.csv
+### TRAIN.csv
+{:.report-detail}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -155,7 +156,8 @@ To predict whether a data scientist would remain a USDU member, I preprocessed m
 </table>
 
 
-##### Test_Data
+### Test_Data
+{:.report-detail}
 
 
 <table border="1" class="dataframe">
@@ -321,7 +323,8 @@ To predict whether a data scientist would remain a USDU member, I preprocessed m
 
 
 
-##### TRAIN.csv "LeftUnion"
+### TRAIN.csv "LeftUnion"
+{:.report-detail}
 
 <table border="1" class="dataframe">
   <thead>
@@ -499,7 +502,8 @@ Doing Train and Test Split between data. It involves importing a function from s
   </tbody>
 </table>
 
-##### y_train
+### y_train
+{:.report-detail}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -532,8 +536,9 @@ Doing Train and Test Split between data. It involves importing a function from s
 </table>
 
 
-#### Merge data By label
-##### X_train and y_train
+### Merge data By label
+#### X_train and y_train
+{:.report-detail}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -680,7 +685,8 @@ Doing Train and Test Split between data. It involves importing a function from s
 </table>
 
 
-##### X_test And y_test
+#### X_test And y_test
+{:.report-detail}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -901,12 +907,14 @@ Checking For Nan values in the dataset column wise. Because we have to remove th
 ## Counting unique values:
 Here we are counting unique values for every column in the dataset. For that purpose we again **created a function named count_unique()** taking dataframe column name as an input.
 
-##### Checking dataset columns
+### Checking dataset columns
+{:.report-detail}
     Yes    338
     No     331
     Name: USAcitizen, dtype: int64
 
-##### Binary unique values
+### Binary unique values
+{:.report-detail}
 
     No     464
     Yes    205
@@ -1077,7 +1085,8 @@ Below we are using matplotlib for Plotting of Histogram. This is used for checki
 ![png](/images/TradeUnion/output_25_0.png)
 
 
-##### Non binary unique values
+### Non binary unique values
+{:.report-detail}
 
     No           326
     Yes          276
@@ -1281,9 +1290,12 @@ Doing One hot Encoding for those columns which are containing non binary values.
 
 
 
-##### Nan values in every column in The Dataset
-##### Nan values in every column in The Testset
-##### Nan values in every row.
+### Nan values in every column in The Dataset
+{:.report-detail}
+### Nan values in every column in The Testset
+{:.report-detail}
+### Nan values in every row.
+{:.report-detail}
 
 
     0      0
@@ -1303,7 +1315,7 @@ Doing One hot Encoding for those columns which are containing non binary values.
 
 ## Plotting and Visualization
 
-#### Box and whisker plot:
+### Box and whisker plot:
 Doing Box and whisker plot for Checking the availability of outliers in the code. The outliers are simply unwanted values in the code that can generate bias if not removed. We are using aseaborn library for plotting Box and whisker plot. Box and whisker plot. Below we are also checking no of unique values for **MonthlyDues** and **TotalDues** features.
 
 **detecting outlier**
@@ -1444,15 +1456,15 @@ Doing Box and whisker plot for Checking the availability of outliers in the code
     Name: TotalDues, Length: 5000, dtype: float64
 
 
-#### Check NaN for specific Columns:
+### Check NaN for specific Columns:
 Checking for those rows which contain the NaN values. NaN values are supposed to beremoved before fitting the model otherwise the code will throw an error. We will remove the outlier by providing a threshold value to our column so it will remove the outlier row. Below we are also printing the data frame row which is containing NaN value. Then we are taking mean of that specific column which is containing NaN value in order to fill the NaN value.
 
-#### Checking nan for training set and test set
+### Checking nan for training set and test set
     Number of nan value in training set: 1
     Number of nan value in test set: 0
     Number of nan value in test set: 8
 
-#### Finding the row which contains Nan value
+### Finding the row which contains Nan value
 
 <table border="1" class="dataframe">
   <thead>
@@ -1512,7 +1524,7 @@ Checking for those rows which contain the NaN values. NaN values are supposed to
 
 
 
-#### Filling Nan values in TotalDues Column
+### Filling Nan values in TotalDues Column
 
 ```python
 df3['TotalDues'] = round(df3['TotalDues'].fillna((df3['TotalDues'].mean())),0)
@@ -1520,7 +1532,7 @@ test_set['TotalDues'] = round(test_set['TotalDues'].fillna((test_set['TotalDues'
 df_test['TotalDues'] = round(df_test['TotalDues'].fillna((df_test['TotalDues'].mean())),0)
 ```
 
-#### Checking Nan values again
+### Checking Nan values again
 
 ```python
 df3["TotalDues"].isna().sum(axis = 0) 
@@ -1543,7 +1555,7 @@ Again checking for outliers, But now we are plotting scatter plot for this. Here
 ![png](/images/TradeUnion/output_51_0.png){:.centered}
 
 
-#### Removing Outlier:
+### Removing Outlier:
 Here we are removing the outlier by simply providing the threshold value. The values above thatthreshold will be removed. And values below that threshold will be kept in our dataframe and later those values will be used as an input to our dataframe.
 
 
@@ -2557,7 +2569,7 @@ df_test_final.head()
 
 
 ## Perform a PCA
-#### Train and Test Split:
+### Train and Test Split:
 Here we are separating train test data along with their labels. So that we can perform training. We are using the drop keyword in order to drop the label column from our dataframe. Same process goes with the train and test dataframe.
 
 
@@ -3824,7 +3836,7 @@ display(table2)
 <p>5 rows × 41 columns</p>
 
 
-#### For training set
+### For training set
 * Convert series to DataFrame.
 * Encoding target values. Encoding target values into 1 and 0.
 
@@ -3904,7 +3916,7 @@ display(table2)
 </table>
 
 
-#### For testing set
+### For testing set
 * Convert series to df.
 * Encoding target values. Encoding target values into 1 and 0.
 
@@ -4023,17 +4035,17 @@ print(y_pred)
      0 0 1 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 1 1 1 0 0 0 0 1 0 0 0 0 0 0 0 0]
 
 
-#### Plot Confusion Matrix
+### Plot Confusion Matrix
 
 ![png](/images/TradeUnion/output_98_0.png){:.centered}
 
 
-#### Printing the Accuracy Score
+### Printing the Accuracy Score
 
     Accuracy Score : 0.78
 
 
-#### Diplay Classification report as Data Frame
+### Diplay Classification report as Data Frame
 
 
 <table border="1" class="dataframe">
@@ -4087,7 +4099,7 @@ print(y_pred)
 
 
 
-#### Testing with new dataset
+### Testing with new dataset
 
 
 ```python
@@ -4114,17 +4126,17 @@ print(pred)
      0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 0 1 1 0 0 0 0 0 0 0 0]
 
 
-#### Plot Confusion Matrix
+### Plot Confusion Matrix
 
 ![png](/images/TradeUnion/output_108_0.png){:.centered}
 
 
-#### Printing the Accuracy Score
+### Printing the Accuracy Score
 
     Accuracy Score : 0.69
 
 
-#### Diplay Classification report as Data Frame
+### Diplay Classification report as Data Frame
 
 <table border="1" class="dataframe">
   <thead>
@@ -4192,17 +4204,17 @@ Now here we are running our support vector machine model and we got fairly good 
      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
 
 
-#### Plot Confusion Matrix
+### Plot Confusion Matrix
 
 ![png](/images/TradeUnion/output_116_0.png){:.centered}
 
 
-#### Printing the Accuracy Score 
+### Printing the Accuracy Score
 
     Accuracy Score : 0.73
 
 
-#### Diplay Classification report as Data Frame
+### Diplay Classification report as Data Frame
 
 
 <table border="1" class="dataframe">
@@ -4271,18 +4283,18 @@ Time to play with a random forest model. It’s an ensemble technique which util
      0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 0 0 0 0]
 
 
-#### Plot Confusion Matrix
+### Plot Confusion Matrix
 
 ![png](/images/TradeUnion/output_124_0.png){:.centered}
 
 
-#### Printing the Accuracy Score 
+### Printing the Accuracy Score
 
 
     Accuracy Score : 0.79
 
 
-#### Diplay Classification report as Data Frame
+### Diplay Classification report as Data Frame
 
 
 <table border="1" class="dataframe">
@@ -4360,7 +4372,7 @@ Now we trained a neural network to see how well our model is performing on a sim
     _________________________________________________________________
 
 
-#### Compile and fit the keras model
+### Compile and fit the keras model
 
 
     WARNING:tensorflow:From /opt/anaconda3/envs/tensorflow/lib/python3.6/site-packages/tensorflow/python/ops/nn_impl.py:180: add_dispatch_support.<locals>.wrapper (from tensorflow.python.ops.array_ops) is deprecated and will be removed in a future version.
@@ -4668,7 +4680,7 @@ Now we trained a neural network to see how well our model is performing on a sim
     666/666 [==============================] - 0s 155us/sample - loss: 0.3871 - acc: 0.8438
 
 
-#### Evaluate the keras model
+### Evaluate the keras model
 
 
     666/666 [==============================] - 0s 71us/sample - loss: 0.3759 - acc: 0.8453
@@ -4678,7 +4690,7 @@ Now we trained a neural network to see how well our model is performing on a sim
 
 
 
-#### Model Prediction
+### Model Prediction
 
     [0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1 0 0 1 1 0 1 0 1
      1 1 0 0 0 1 0 1 1 0 0 1 0 1 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 1 0
@@ -4691,17 +4703,17 @@ Now we trained a neural network to see how well our model is performing on a sim
      0 0 1 0 0 0 0 1 0 0 0 0 0 0 1 1 0 0 1 1 1 1 0 0 1 0 0 0 0 0 0 0 0 0]
 
 
-#### Plot Confusion Matrix
+### Plot Confusion Matrix
 
 ![png](/images/TradeUnion/output_137_0.png){:.centered}
 
 
-#### Printing the Accuracy Score
+### Printing the Accuracy Score
 
     Accuracy Score : 0.75
 
 
-#### Diplay Classification report as Data Frame
+### Diplay Classification report as Data Frame
 
 <table border="1" class="dataframe">
   <thead>

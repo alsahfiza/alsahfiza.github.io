@@ -20,7 +20,7 @@ featured:    false
 
 This course project analyzes AMGN stock, with Dow Jones used only as a comparison index.
 
-#### Key Insights:
+### Key Insights:
 
 1. **Global Overview:**
 
@@ -52,10 +52,10 @@ This course project analyzes AMGN stock, with Dow Jones used only as a compariso
     **Chart Type Toggle:**
         - Switch between candlestick and line charts for different visual perspectives.
 
-#### Objective:
+### Objective:
 
 The primary goal of this dashboard is to provide a comprehensive technical analysis of AMGN, offering insights into its market behavior and performance. By examining historical data and key metrics, users can identify trends, compare relative performance, and make informed investment decisions.
 
-#### Target Audience:
+### Target Audience:
 
 This tool is invaluable for traders, analysts, and investors seeking to explore detailed stock performance metrics, understand market trends, and enhance their decision-making process based on robust data analysis.

@@ -17,7 +17,7 @@ links:
     url:     https://public.tableau.com/views/SalesPerformanceAnalysis_16339499599040/SalesPerformancevsTargetDashboard?:language=en-US&:display_count=n&:origin=viz_share_link
 featured:    false
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Monthly Performance:**
     
@@ -39,7 +39,7 @@ featured:    false
     -   The dashboard includes filters to view data for specific years (2014, 2015, 2016, 2017).
     -   Provides flexibility to analyze trends and performance over different years.
 
-#### Objective:
+### Objective:
 
 The primary aim is to enable clients to easily identify the product segments and categories that are performing well and those that need attention. By understanding these trends, clients can make informed decisions to improve sales strategies, allocate resources effectively, and achieve better overall performance.
 

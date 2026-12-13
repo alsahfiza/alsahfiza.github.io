@@ -27,7 +27,7 @@ featured:    false
 **Training project using Microsoft sample data; this is not a client project.**
 
 
-#### Key Insights:
+### Key Insights:
 
 1. **Revenue Performance:**
 

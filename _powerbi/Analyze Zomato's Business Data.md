@@ -18,7 +18,7 @@ links:
     url:     https://app.powerbi.com/view?r=eyJrIjoiYjUyZGQ5NWEtNTE4My00ZmEzLWIyNWEtZTVmN2NkOTgzZjYzIiwidCI6IjZiY2E4MzUxLTAxZDMtNDI1Mi04NWVhLWJkYThmOGQyMzViZCIsImMiOjl9
 featured:    false
 ---
-#### Key Insights:
+### Key Insights:
 
 1.  **Overall Metrics:**
     
@@ -38,7 +38,7 @@ featured:    false
     -   Detailed view of top restaurants in selected cities.
     -   Enables comparison of restaurant performance based on location.
 
-#### Objective:
+### Objective:
 
 The primary aim is to analyze Zomato's business data to identify trends, anomalies, and opportunities for improvement. By understanding these aspects, Zomato can enhance their service, improve customer satisfaction, and boost overall business performance.
 

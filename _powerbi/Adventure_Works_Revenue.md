@@ -25,7 +25,7 @@ featured:    false
 
 **Training project using Microsoft sample data; this is not a client project.**
 
-#### Key Insights:
+### Key Insights:
 
 1. **Profit Margin by Order Date:**
    - **Current Margin:** 24.23% (Exceeded Goal of 18.90% by +28.18%)

@@ -26,7 +26,7 @@ featured:    false
 
 **Training project using Microsoft sample data; this is not a client project.**
 
-#### Key Insights:
+### Key Insights:
 1. **Net Revenue by Product:**
    - **Top Performers:** The Modular Sofa Set leads with the highest net revenue, closely followed by the Motion Sensor Alarm and Bamboo Plant Pot. These products are the main drivers of revenue.
    - **Diverse Product Portfolio:** Revenue is well-distributed among various products, indicating a balanced product mix contributing to overall profitability.
