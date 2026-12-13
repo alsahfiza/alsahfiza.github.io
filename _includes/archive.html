@@ -11,9 +11,12 @@
       <p>Explore dashboards, Python tools and machine learning projects across education, finance and retail.</p>
     </div>
     <div class="timeline" hidden>
-      <div class="timeline-title"><small>Display year</small><button type="button" id="allYears">All years</button></div>
-      <div class="years" role="group" aria-label="Filter by display year"></div>
-      <p class="year-note">Years group projects for browsing. Each card shows the original project date.</p>
+      <div class="timeline-title"><select id="yearBasis" aria-label="Group projects by" aria-describedby="yearNote">
+        <option value="original">Project year</option>
+        <option value="gallery">Gallery year</option>
+      </select><button type="button" id="allYears">All years</button></div>
+      <div class="years" role="group" aria-label="Filter by project year"></div>
+      <p class="year-note" id="yearNote">Filter by the original project date shown on each card.</p>
     </div>
   </div>
   <section class="results">

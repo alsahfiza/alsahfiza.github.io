@@ -7,7 +7,7 @@
   {% assign summary = "" %}
   {% assign rank = "" %}
   {% case photo %}
-    {% when "/assets/powerbi/Student_statistics.png" %}
+    {% when "/assets/reports/enrollment.png" %}
       {% assign rank = "1" %}
       {% assign label = "Saudi University Enrollment" %}
       {% assign summary = "Admissions, enrollment and graduation trends across eight years of Saudi higher education." %}
@@ -22,7 +22,7 @@
   {% endcase %}
   {% if page.layout == "home" and rank == "" %}{% continue %}{% endif %}
   {% assign target = item.url | relative_url %}
-  {% assign source_year = item.date | date: '%Y' %}{% assign display_year = site.data.display_years[item.title] | default: source_year %}<a class="card"{% if page.layout != "home" %} data-year="{{ display_year }}"{% endif %} href="{{ target | escape }}" data-category="{{ group }}" data-rank="{{ rank }}"
+  {% assign source_year = item.date | date: '%Y' %}{% assign display_year = site.data.display_years[item.title] | default: source_year %}<a class="card"{% if page.layout != "home" %} data-year="{{ source_year }}" data-original="{{ source_year }}" data-group="{{ display_year }}"{% endif %} href="{{ target | escape }}" data-category="{{ group }}" data-rank="{{ rank }}"
      data-search="{% if page.layout != "home" %}{{ site.data.project_search[label] | escape }} {% endif %}{{ label | escape }} {{ item.title | escape }} {{ group }} {{ item.date | date: '%Y' }} {{ item.tags | join: ' ' | escape }} {{ item.description | strip_html | escape }}"
      {% if category != "All" and group != category %}hidden{% endif %}>
     <div class="cover">

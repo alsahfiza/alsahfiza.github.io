@@ -44,19 +44,19 @@
   const dialog = one(".viewer"),
     photo = one(".pan img"),
     original = photo.src;
-  function expand(img) {
+  function openPreview(img) {
     photo.src = img || original;
     photo.alt = img ? "Project figure" : one(".viewer b").textContent;
     photo.classList.remove("zoomed");
     dialog.showModal();
     photo.parentNode.scrollTo(0, 0);
   }
-  many(".enlarge").forEach((el) => (el.onclick = () => expand()));
+  many(".enlarge").forEach((el) => (el.onclick = () => openPreview()));
   many(".story article img").forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute("role", "button");
     img.setAttribute("aria-label", "Enlarge figure");
-    img.onclick = () => expand(img.src);
+    img.onclick = () => openPreview(img.src);
     img.onkeydown = (e) => {
       if (["Enter", " "].includes(e.key)) {
         e.preventDefault();

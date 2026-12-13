@@ -868,3 +868,10 @@ header nav a[href="/#projects"]:after {
 @media print {
   .reading > aside {display:none}
 }
+
+.access a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

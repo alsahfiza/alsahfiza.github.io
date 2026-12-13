@@ -6,7 +6,8 @@
   const types = [...root.querySelectorAll("[data-type]")];
   const modes = [...root.querySelectorAll(".modes button")];
   const input = find("input");
-  const select = find("select");
+  const select = find(".resultbar select");
+  const basis = find("#yearBasis");
   const reset = find("#resetArchive");
   const params = new URLSearchParams(location.search);
   const valid = types.some(b => b.dataset.type === params.get("type"));
@@ -15,7 +16,10 @@
   input.value = params.get("q") || "";
   select.value = params.get("sort") || "newest";
   if (!select.value) select.value = "newest";
-  const values = cards.map(c => Number(c.dataset.year));
+  // Links shared before the date switch grouped by gallery year.
+  basis.value = params.get("basis") === "gallery" ||
+    (params.has("year") && !params.has("basis")) ? "gallery" : "original";
+  const values = cards.flatMap(c => [Number(c.dataset.original), Number(c.dataset.group)]);
   const first = Math.min(...values);
   const last = Math.max(...values);
   const years = [];
@@ -55,6 +59,12 @@
     return [card, normalize(card.dataset.search + " " + keywords)];
   }));
   function render(sync = true) {
+    const original = basis.value === "original";
+    for (const card of cards) card.dataset.year = original ? card.dataset.original : card.dataset.group;
+    find(".years").setAttribute("aria-label", original ? "Filter by project year" : "Filter by gallery year");
+    find("#yearNote").textContent = original
+      ? "Filter by the original project date shown on each card."
+      : "Gallery years are browsing groups. Cards retain the original project dates.";
     const dashboard = type === "Power BI" || type === "Tableau";
     if (dashboard && year && Number(year) < 2020) year = "";
     years.forEach(b => b.hidden = dashboard && Number(b.dataset.year) < 2020);
@@ -93,7 +103,7 @@
         previous = card.dataset.year;
         const heading = document.createElement("h2");
         heading.className = "year-label";
-        heading.textContent = previous;
+        heading.textContent = original ? previous : "Gallery · " + previous;
         fragment.append(heading);
       }
       fragment.append(card);
@@ -122,6 +132,7 @@
     const state = url.searchParams;
     if (type !== root.dataset.start) state.set("type", type);
     if (year) state.set("year", year);
+    if (year || basis.value === "gallery") state.set("basis", basis.value);
     if (input.value) state.set("q", input.value);
     if (list) state.set("view", "list");
     if (select.value !== "newest") state.set("sort", select.value);
@@ -260,6 +271,7 @@
   });
   types.forEach(b => b.onclick = () => { type = b.dataset.type; render(); });
   modes.forEach((b,i) => b.onclick = () => { list = Boolean(i); render(); });
+  basis.onchange = () => { year = ""; render(); };
   input.oninput = select.onchange = () => render();
   find("#allYears").onclick = () => { year = ""; render(); };
   function clearFilters() {

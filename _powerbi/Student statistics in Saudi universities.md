@@ -6,12 +6,7 @@ layout:      project
 title:       Student statistics in Saudi universities
 date:        08 Jan 2025
 image:
-  path:       /assets/powerbi/Student_statistics.png
-  srcset:
-    1920w:   /assets/powerbi/Student_statistics1.png
-    960w:    /assets/powerbi/Student_statistics1.png
-    480w:    /assets/powerbi/Student_statistics1.png
-# caption:     Hyde is a brazen two-column Jekyll theme.
+  path: /assets/reports/enrollment.png
 description: >
               Analysis of Saudi higher education enrollment, admissions, and graduation totals for 2013–2020. Totals aggregate annual records; the report’s regional map is inaccurate and should not be used for geographic conclusions.
 
