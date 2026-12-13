@@ -7,5 +7,5 @@ image:
 layout: welcome
 title: "About Zakaria Alsahfi"
 permalink: /about/
-description: "How Zakaria Alsahfi works with university teams in Jeddah to define enrollment measures, check student records and explain trends."
+description: "Zakaria Alsahfi leads institutional reporting at UBT. Explore his work in accreditation, student data quality and enrollment reporting through an interactive example."
 ---
