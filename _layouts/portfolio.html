@@ -9,7 +9,9 @@
 <link rel="icon" href="/assets/portfolio/za.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/portfolio/700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/portfolio/site.css?v=3">
-{% seo %}
+{% capture seo_tags %}{% seo %}{% endcapture %}
+{% assign seo_lines = seo_tags | newline_to_br | split: '<br />' %}
+{% for line in seo_lines %}{% unless line contains '"twitter:' %}{{ line }}{% endunless %}{% endfor %}
 {% feed_meta %}
 {% include portfolio-schema.html %}
 <script src="/assets/portfolio/site.js?v=3" defer>
@@ -56,7 +58,6 @@
 <a href="https://www.linkedin.com/in/zakariaalsahfi">LinkedIn ↗</a>
 <a href="https://github.com/zakaria-alsahfi">GitHub ↗</a>
 <a href="https://scholar.google.co.uk/citations?hl=en&user=aJR6B78AAAAJ">Google Scholar ↗</a>
-<a href="https://twitter.com/alsahfiza">X ↗</a>
 </div>
 <a href="#top">Back to top ↑</a>
 </div>

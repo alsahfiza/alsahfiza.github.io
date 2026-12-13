@@ -57,12 +57,9 @@ author:
   # Used by `jekyll-feed`:
   name: Zakaria Alsahfi
   email: zakaria.sahfi@gmail.com
-  # # Used by `jekyll-seo-tag`:
-  twitter: alsahfiza
   rss: true
 
 share-links-active:
-  twitter: true
   facebook: true
   linkedin: true
   googlescholar: true
@@ -387,10 +384,6 @@ google-site-verification: "ULEUQTgeP918_7Ne8oTWQBhH5P0Yp-HV5J9Y27p9uZI"
 #   yandex:  <verification-id>
 
 
-# Used for twitter cards
-twitter:
-  username:  alsahfiza
-
 # Used for facebook open graph
 # facebook:
 # app_id:  <id>
@@ -401,7 +394,6 @@ twitter:
 social:
   name: Zakaria Alsahfi
 links:
-- https://twitter.com/alsahfiza
 - https://github.com/Zakaria-Alsahfi
 - https://www.linkedin.com/in/zakariaalsahfi
 - https://scholar.google.co.uk/citations?user=aJR6B78AAAAJ&hl=en
