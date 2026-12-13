@@ -1,39 +1,100 @@
-"""Regenerate assets/Resume.pdf from _data/resume.yml. Requires PyYAML and reportlab."""
+"""Build a selectable, single-page A4 CV from the portfolio data."""
+from datetime import date
 from pathlib import Path
-import yaml
 from xml.sax.saxutils import escape
-from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,KeepTogether,PageBreak
-from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+
+import yaml
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-pdfmetrics.registerFont(TTFont("DejaVu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("DejaVu-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
-r=Path(__file__).resolve().parents[1];d=yaml.safe_load((r/'_data/resume.yml').read_text());b=d['basics'];styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='Detail',fontName='DejaVu',fontSize=9,leading=12,spaceAfter=5))
-styles['Title'].fontName='DejaVu-Bold';styles['Heading1'].fontName='DejaVu-Bold';styles['Heading2'].fontName='DejaVu-Bold'
-styles['Heading1'].textColor=colors.HexColor('#17365a');styles['Heading1'].fontSize=14;styles['Heading1'].spaceBefore=14
-styles['Heading2'].fontSize=11;styles['Heading2'].leading=14
-story=[]
-def p(s,style='Detail'):return Paragraph(escape(str(s)).replace('\n','<br/>'),styles[style])
-story.extend([p(b['name'],'Title'),p(b['label']),p(b['email']+' | '+b['phone']+' | '+b['website'])])
-for x in b['profiles']:story.append(p(x['network']+': '+x['url']))
-for key,title in [('work','Experience'),('education','Education'),('certificate','Certificates'),('publications','Publication')]:
- if key=='certificate':story.append(PageBreak())
- story.append(p(title,'Heading1'))
- for x in d[key]:
-  name=x.get('position') or x.get('area') or x.get('name');org=x.get('company') or x.get('institution') or x.get('publisher')
-  date=x.get('dateLabel') or x.get('date') or x.get('releaseDate') or (x.get('startDate','')+' - '+(x.get('endDate') or 'Present'))
-  if key=='publications':date='Journal: '+str(x['publicationYear'])+'; Research Square preprint: '+x['preprintDate']
-  if x.get('studyType'):
-   name=x['studyType']+' in '+name
-   if x.get('minor'):name+=' with a Minor in '+x['minor']
-  entry=[p(name,'Heading2'),p(org+' | '+date)]
-  if x.get('accreditation'):entry.append(p(x['accreditation']))
-  story.append(KeepTogether(entry))
-  if x.get('summary'):story.append(p(x['summary']))
-  for h in x.get('highlights',[]):story.append(p('- '+h))
-  if x.get('website'):story.append(p(x['website']))
-SimpleDocTemplate(str(r/'assets/Resume.pdf'),pagesize=(595.28,841.89),rightMargin=42,leftMargin=42,topMargin=38,bottomMargin=38,title='Zakaria Alsahfi - Resume',author=b['name']).build(story)
-print('Resume regenerated from YAML')
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
+
+root = Path(__file__).resolve().parents[1]
+cv = yaml.safe_load((root / "_data/resume.yml").read_text())
+person = cv["basics"]
+for font in ["DejaVuSans", "DejaVuSans-Bold"]:
+    pdfmetrics.registerFont(TTFont(font, f"/usr/share/fonts/truetype/dejavu/{font}.ttf"))
+
+w, h = A4
+pdf = Canvas(str(root / "assets/Resume.pdf"), pagesize=A4, invariant=True)
+pdf.setTitle(person["name"] + " | Curriculum Vitae")
+pdf.setAuthor(person["name"])
+left, right, y = 36, w - 36, h - 32
+ink, teal = "#132F2B", "#00745F"
+
+
+def link(label, url):
+    return f'<link href="{escape(url)}" color="{teal}">{escape(label)}</link>'
+
+
+def line(text, size=9.85, bold=False, color=ink, gap=3, stamp="", indent=0):
+    global y
+    style = ParagraphStyle("cv", fontName="DejaVuSans-Bold" if bold else "DejaVuSans",
+                           fontSize=size, leading=size*1.43, textColor=color)
+    block = Paragraph(text, style)
+    width = right - left - indent
+    if stamp:
+        pdf.setFont("DejaVuSans", 9)
+        pdf.setFillColor(teal)
+        pdf.drawRightString(right, y-size, stamp)
+        width -= pdf.stringWidth(stamp, "DejaVuSans", 9) + 10
+    _, height = block.wrap(width, h)
+    y -= height
+    block.drawOn(pdf, left+indent, y)
+    y -= gap
+
+
+def heading(title):
+    global y
+    y -= 14
+    pdf.setStrokeColor("#BCD9D0")
+    pdf.line(left, y, right, y)
+    y -= 9
+    line(title.upper(), 10.5, True, teal, 6)
+
+
+def month(value):
+    return date.fromisoformat(value).strftime("%b %Y") if value else "Present"
+
+
+line(person["name"], 25, True, gap=0)
+line(person["label"], 13, True, teal, 7)
+line("   ·   ".join(["Jeddah, Saudi Arabia", person["phone"],
+                    link(person["email"], "mailto:"+person["email"]),
+                    link("LinkedIn", person["profiles"][0]["url"]),
+                    link("Portfolio", person["website"])]), 9.2, gap=10)
+line(person["summary"], gap=6)
+line("   /   ".join(person["tools"]), 9.5, True, teal)
+heading("Experience")
+for job in cv["work"]:
+    line(job["position"], 11, True, gap=1,
+         stamp=month(job["startDate"])+" – "+month(job["endDate"]))
+    line(job["company"], color=teal)
+    for point in job["highlights"]:
+        line("•  "+escape(point), indent=5)
+    y -= 4
+heading("Education")
+for degree in cv["education"]:
+    title = degree["studyType"]+" in "+degree["area"]
+    if degree.get("minor"):
+        title += " with a Minor in "+degree["minor"]
+    line(title, 10.2, True, stamp=degree["endDate"][:4])
+    line(degree["institution"], gap=5)
+    if degree.get("accreditation"):
+        line(degree["accreditation"], 9)
+heading("Certificates")
+for cert in cv["certificate"]:
+    line(link(cert["area"], cert["url"])+"   ·   "+cert["institution"],
+         stamp=cert.get("dateLabel") or month(cert["date"]))
+heading("Publication")
+paper = cv["publications"][0]
+line(link(paper["name"], paper["website"]), 10.2, True)
+line(", ".join(paper["authors"]), 9.2)
+line(paper["publisher"]+", 10(4), 11–20 (2023).", 9)
+line(paper["summary"])
+print("Remaining margin", y)
+if y < 25:
+    raise ValueError("CV no longer fits A4")
+pdf.save()

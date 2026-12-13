@@ -3,33 +3,28 @@
 # See also: <https://jsonresume.org/>.
 basics:
   name: "Zakaria Alsahfi"
-  label: "Data Scientist | Data analyst | Financial Data Analyst"
+  label: "Director of Information Affairs"
+  summary: "I lead institutional reporting at the University of Business and Technology in Jeddah. I work with academic teams to verify student records and build dashboards that help leadership track enrollment and program performance."
+  tools: [Power BI, SQL, Python, Tableau, Excel, DAX]
   picture: "/assets/img/my_photo.webp"
   email: "zakaria.sahfi@gmail.com"
   phone: "+966 53 335 2211"
   website: "https://alsahfiza.github.io/"
-  # summary: >
-  #             I am a highly motivated, team-oriented, and responsible data analyst with extensive experience in improving professionals'
-  #             comprehension of reports and presentations at all levels. With a strong educational background and proficiency in both Arabic 
-  #             and English, I bring a diverse perspective to any project. I am dedicated to providing accurate and meaningful insights through 
-  #             data analysis and visualization. My commitment to continuously improving my skills and staying up-to-date with the latest 
-  #             industry trends ensures that I am always striving to excel.
-  
   profiles:
     - network: "LinkedIn"
       username: "ZakariaAlsahfi"
       url: "https://www.linkedin.com/in/zakariaalsahfi"
 work:
   - company: "University of Business and Technology"
-    position: "Director Of Information Affairs"
+    position: "Director of Information Affairs"
     website: "https://www.ubt.edu.sa/About/Home"
     startDate: "2021-07-27"
     endDate: ""
     summary: ""
-    highlights: 
-      - "Led data infrastructure renovation, enhancing processing and storage efficiency by 30%."
-      - "Enhanced decision-making and data access through advanced analytics and management."
-      - "Implemented data visualization tools, increasing stakeholder reporting clarity and engagement by 35%."
+    highlights:
+      - "Coordinate reporting for university leadership, the Ministry of Education and accreditation reviews."
+      - "Work with academic teams to define indicators and resolve discrepancies in student records."
+      - "Led a data infrastructure upgrade that improved processing and storage efficiency by 30%."
   - company: "Salla E-Commerce Platform"
     position: "Financial Data Analyst – Freelance"
     website: "https://salla.com/"
@@ -37,10 +32,8 @@ work:
     endDate: "2022-01-15"
     summary: ""
     highlights:
-        - "Automated and optimized ETL processes, boosting financial reporting efficiency by 30%."
-        - "Analyzed extensive financial datasets supplying key insights for strategic planning and market trends."
-        - "Streamlined financial data analysis, contributing to more precise business strategies and decision-making."
-
+      - "Automated data extraction and transformation, improving financial reporting efficiency by 30%."
+      - "Analyzed financial trends and worked with finance and IT teams on forecasting models."
 education:
   - institution: "Maryville University of Saint Louis"
     area: "Data Science"
@@ -60,6 +53,7 @@ education:
     
 certificate:
   - institution: "Coursera"
+    url: https://coursera.org/share/2265021260dcc3db86cf7d9b8e789df7
     area: "Microsoft Power BI Data Analyst"
     date: "2024-08-13"
     highlights:
@@ -70,6 +64,7 @@ certificate:
       - "Prepared for and earned a 50% discount voucher towards the PL-300 Microsoft Power BI Data Analyst Certification Exam."
     
   - institution: "Coursera"
+    url: https://coursera.org/share/955e6c88be63bb8c412f6dd3a4d1ca06
     area: "Tableau Trading Dashboard"
     yearMonth: "2024-08"
     dateLabel: "Aug 2024"
@@ -77,6 +72,7 @@ certificate:
       - "Course dashboard analyzing AMGN stock with Dow Jones as a comparison index."
 
   - institution: "Coursera"
+    url: https://coursera.org/share/27e195403c8822f96c4275e1f9315956
     area: "Google Advanced Data Analytics"
     date: "2024-05-01"
     highlights:
@@ -84,6 +80,7 @@ certificate:
       - "Applied Google Cloud tools and technologies for comprehensive data analysis solutions."
       
   - institution: "IBM on Coursera"
+    url: https://coursera.org/share/d0d047bd84c90920567f01bd79a4b682
     area: "Data Visualization with Python"
     date: "2023-11-01"
     highlights:
@@ -93,6 +90,7 @@ certificate:
       - "Build interactive dashboards with Dash and Plotly, featuring diverse chart types."
       
   - institution: "SDA Simplilearn"
+    url: https://success.simplilearn.com/2f7719d5-42c4-4d92-b576-bc5e76af0971
     area: "Business and Data Analyst"
     date: "2021-11-01"
     highlights:
@@ -103,14 +101,10 @@ certificate:
       
 publications:
   - name: "Machine Learning Classifiers Help to Manage COVID-19 Distribution in China"
-    publisher: "The International Journal of Computational Science, Information Technology and Control Engineering (2023). Linked record is the Research Square preprint."
+    publisher: "The International Journal of Computational Science, Information Technology and Control Engineering"
+    authors: [J. Wei, Y. Mingxuan, Z. Alsahfi, P. Norouzzadeh, T. Ye, E. Snir, B. Rahmani]
     publicationYear: 2023
     preprintDate: "2022-08-18"
-    website: "https://doi.org/10.21203/rs.3.rs-1954642/v1"
-    summary: >
-              Co-authored with Jasmine Wei, Yao Mingxuan, Taiping Ye, Eli Snir, and Bahareh Rahmani. The study used K-means clustering and regression across 329 Chinese cities from March to June 2020. All small clusters with high infection rates were in Hubei.
-# languages:
-#   - language: "Arabic"
-#     fluency: "Native speaker"
-#   - language: "English"
-#     fluency: "4-5"
+    preprint: "https://doi.org/10.21203/rs.3.rs-1954642/v1"
+    website: "https://airccse.com/ijcsitce/papers/10423ijcsitce02.pdf"
+    summary: "We used K-means clustering and regression to compare reported COVID-19 spread across 329 cities in China."

@@ -2,45 +2,59 @@
 layout: portfolio
 ---
 {% assign cv = site.data.resume %}
-<div class="wrap page-body">
-  <article>
-    <small>Résumé</small>
-    <h1>{{ cv.basics.name }}</h1>
-    <p>{{ cv.basics.label }}</p>
-    <a href="mailto:{{ cv.basics.email }}">{{ cv.basics.email }}</a>
-    <div class="more-links">
-      <a class="btn primary" href="{{ page.buttons.pdf }}?v=3" download>Download CV ↓</a>
-      <a class="btn" href="{{ page.buttons.vcf }}" download>Save contact</a>
-      <a class="btn" href="{{ page.buttons.json }}" download>Résumé JSON</a>
+{% assign person = cv.basics %}
+<div class="cv">
+  <div class="wrap cv-intro">
+    <div>
+      <div class="eyebrow">Résumé · Jeddah, Saudi Arabia</div>
+      <h1>{{ person.name }}<em>.</em></h1>
+      <div class="role">{{ person.label }}</div>
+      <p>{{ person.summary }}</p>
+      <div class="buttons">
+        <a class="btn primary" href="{{ page.buttons.pdf }}?v=4" download="Zakaria-Alsahfi-CV.pdf"><i data-i="download"></i>Download CV</a>
+        <a class="btn" href="{{ person.profiles.first.url }}">LinkedIn ↗</a>
+        <a class="link" href="{{ page.buttons.vcf }}" download>Save contact</a>
+      </div>
     </div>
+    <div class="cv-photo"><img src="{{ person.picture }}" alt="Zakaria Alsahfi"></div>
+  </div>
+  <div class="cv-skills"><div class="wrap"><span class="eyebrow">Toolkit</span>{% for skill in person.tools %}<b>{{ skill }}</b>{% endfor %}</div></div>
+  <section><div class="wrap cv-grid">
     <h2>Experience</h2>
-    {% for job in cv.work %}
-      <h3>{{ job.position }} · <a href="{{ job.website }}">{{ job.company }}</a></h3>
-      <small>{{ job.startDate | date: "%b %Y" }} — {% if job.endDate == "" %}Present{% else %}{{ job.endDate | date: "%b %Y" }}{% endif %}</small>
-      <ul>{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul>
-    {% endfor %}
+    <div>{% for job in cv.work %}
+      <article class="cv-job">
+        <small>{{ job.startDate | date: "%b %Y" }} — {% if job.endDate == "" %}Present{% else %}{{ job.endDate | date: "%b %Y" }}{% endif %}</small>
+        <h3>{{ job.position }}</h3>
+        <a class="link" href="{{ job.website }}">{{ job.company }} ↗</a>
+        <ul>{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul>
+      </article>
+    {% endfor %}</div>
+  </div></section>
+  <section><div class="wrap cv-grid">
     <h2>Education</h2>
-    {% for degree in cv.education %}
-      <h3>{% include degree-title.html degree=degree %}</h3>
-      <a href="{{ degree.website }}">{{ degree.institution }}</a> · {{ degree.endDate | date: "%Y" }}
-      {% if degree.accreditation %}
-        <p>{{ degree.accreditation }} <a href="{{ degree.accreditationUrl }}" target="_blank" rel="noopener">University announcement ↗</a></p>
-      {% endif %}
-    {% endfor %}
+    <div>{% for degree in cv.education %}
+      <article><small>{{ degree.endDate | date: "%Y" }}</small>
+        <h3>{% include degree-title.html degree=degree %}</h3>
+        <p>{{ degree.institution }}</p>
+        {% if degree.accreditation %}<p class="cv-note">{{ degree.accreditation }} <a class="link" href="{{ degree.accreditationUrl }}">Source ↗</a></p>{% endif %}
+      </article>
+    {% endfor %}</div>
+  </div></section>
+  <section><div class="wrap cv-grid">
     <h2>Certificates</h2>
-    {% for certificate in cv.certificate %}
-      <h3>{{ certificate.area }}</h3>
-      {{ certificate.institution }} · {{ certificate.date | date: "%b %Y" | default: certificate.dateLabel }}
-      <ul>{% for point in certificate.highlights %}<li>{{ point }}</li>{% endfor %}</ul>
-    {% endfor %}
-    {% if cv.publications.size > 0 %}
-      <h2>Publications</h2>
-      {% for paper in cv.publications %}
-        <h3>{{ paper.name }}</h3>
-        <p>{{ paper.publisher }}</p>
-        <p>{{ paper.summary }}</p>
-        <a href="{{ paper.website }}">Read the preprint ↗</a>
-      {% endfor %}
-    {% endif %}
-  </article>
+    <div>{% for cert in cv.certificate %}
+      <a class="cv-cert" href="{{ cert.url }}"><span><b>{{ cert.area }}</b><br>{{ cert.institution }} · {{ cert.date | date: "%b %Y" | default: cert.dateLabel }}</span><em>↗</em></a>
+    {% endfor %}</div>
+  </div></section>
+  <section><div class="wrap cv-grid">
+    <h2>Research</h2>
+    <div>{% for paper in cv.publications %}
+      <small>IJCSITCE · {{ paper.publicationYear }}</small>
+      <h3>{{ paper.name }}</h3>
+      <p>{{ paper.authors | join: ", " }}</p>
+      <p>{{ paper.summary }}</p>
+      <div class="buttons"><a class="btn primary" href="/research/">Explore research ↗</a><a class="link" href="{{ paper.website }}">Read paper ↗</a></div>
+    {% endfor %}</div>
+  </div></section>
+  <div class="wrap cv-extra"><a href="mailto:{{ person.email }}">{{ person.email }}</a><a class="link" href="{{ page.buttons.json }}" download>Résumé JSON ↓</a></div>
 </div>
