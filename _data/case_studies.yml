@@ -1,0 +1,167 @@
+Women’s Clothing E-Commerce Reviews:
+  domain: Text analytics
+  lead: Can the wording of a clothing review predict a recommendation? I compared word counts and embeddings on
+    customer reviews.
+  repo: https://github.com/Zakaria-Alsahfi/Womens-Clothing-E-Commerce-Reviews
+Identify Metastatic Cancer:
+  domain: Computer vision
+  lead: I evaluated an image classifier on pathology patches from the modified PatchCamelyon dataset, using a confusion
+    matrix and ROC curve to examine errors.
+  repo: https://github.com/Zakaria-Alsahfi/identify-metastatic-cancer-
+Determining Trade Union Status:
+  domain: Classification
+  lead: I compared binary classifiers to estimate whether a data scientist would remain a union member.
+  repo: https://github.com/Zakaria-Alsahfi/MACHINE-LEARNING
+TV Script Generation:
+  domain: Natural language processing
+  lead: A recurrent neural network learns dialogue patterns from television scripts and generates new lines.
+Predicting Bike Sharing:
+  domain: Demand forecasting
+  lead: A neural network estimates bike rental demand using historical observations and scaled input features.
+  repo: https://github.com/Zakaria-Alsahfi/Predicting_bike_sharing
+Landmark Image Classification:
+  domain: Computer vision
+  lead: I compared a custom convolutional network with transfer learning to identify landmarks from photos without
+    location metadata.
+  repo: https://github.com/Zakaria-Alsahfi/landmark_project
+Sentiment Analysis Web App:
+  domain: Natural language processing
+  lead: I trained a recurrent model on IMDb reviews, deployed it through Amazon SageMaker and connected it to a
+    web app.
+  repo: https://github.com/Zakaria-Alsahfi/SageMaker-Project
+Face Generation:
+  domain: Generative modeling
+  lead: A deep convolutional adversarial network learns to generate face images from a training set.
+Human Resources Data Analysis:
+  domain: Workforce analytics
+  lead: I explored employee records in Python to examine patterns across the workforce.
+Enhancing Student Data Analysis with Python:
+  domain: Higher education
+  lead: A Python application for preparing student records, exploring patterns and producing reports.
+  heading: Student Data Analysis
+Building a Comprehensive Data Validation and Reporting Tool with Python:
+  domain: Data quality
+  lead: I built a Python desktop tool that checks Excel files against configurable rules, flags errors and exports
+    reports with support for Arabic text.
+  style: validation
+  heading: Excel Data Validation
+  facts:
+  - - book
+    - Excel
+    - Input files
+  - - code
+    - JSON
+    - Validation rules
+  - - report
+    - Excel & PDF
+    - Export formats
+  - - globe
+    - Arabic RTL
+    - Text support
+Adventure Works Quarterly Performance:
+  domain: Sales analytics
+  lead: A quarterly view of sales, product categories and leading performers using Microsoft’s Adventure Works sample
+    data.
+Adventure Works Sales KPIs:
+  domain: Sales analytics
+  lead: A training dashboard for comparing sales performance indicators using Microsoft’s Adventure Works sample
+    data.
+Adventure Works Sales Report:
+  domain: Sales analytics
+  lead: I used Microsoft’s Adventure Works sample data to explore how sales vary across products and time.
+Adventure Works data story:
+  domain: Sales analytics
+  lead: A guided look at sales patterns and business performance using Microsoft’s Adventure Works sample data.
+Adventure Works Revenue Report 2023:
+  domain: Revenue analytics
+  lead: A 2023 revenue review built with Microsoft’s Adventure Works sample data.
+Analyze Zomato's Business Data:
+  domain: Food & hospitality
+  lead: Explore restaurant locations, cuisines and customer ratings in Zomato’s restaurant data.
+Coffee Quality Analysis:
+  domain: Food & agriculture
+  lead: Compare coffee quality measures to investigate how scores vary across the sample.
+E-Commerce Sales:
+  domain: E-commerce
+  lead: Track online sales across products and time periods to identify shifts in demand.
+E-commerce Customer Insights:
+  domain: E-commerce
+  lead: Examine which customer characteristics and behaviors coincide with churn in an online store.
+Human Resources Dashboard Overview:
+  domain: Workforce analytics
+  lead: Compare hiring activity, employee distribution and compensation across roles in one HR report.
+  heading: Human Resources Dashboard
+Insurance Co. Agent Performance:
+  domain: Insurance
+  lead: Compare agent performance across an insurance business and identify results that warrant a closer look.
+Pharmaceutical Sales:
+  domain: Healthcare
+  lead: Explore which products and regions account for pharmaceutical sales and compare their performance over time.
+Property Rental Analytics Overview:
+  domain: Real estate
+  lead: I compared rental income, lease duration and potential revenue from vacant units to help property managers
+    prioritize their next review.
+  heading: Property Rental Analytics
+Saudi Arabia Population:
+  domain: Demographics
+  lead: A breakdown of Saudi Arabia’s 2022 population by region and demographic group.
+Student statistics in Saudi universities:
+  domain: Higher education
+  lead: I analyzed eight years of enrollment, admissions and graduation records to see how participation in Saudi
+    higher education changed from 2013 to 2020.
+  style: education
+  heading: Saudi University Enrollment
+  facts:
+  - - people
+    - "12,629,667"
+    - Enrollment records
+  - - book
+    - "3,214,799"
+    - New admissions
+  - - cap
+    - "1,810,001"
+    - Graduations
+  - - calendar
+    - 2013–2020
+    - Reporting period
+Tailwind Traders Profit Report:
+  domain: Profitability
+  lead: A training report comparing product revenue and profit margins across countries using Microsoft’s Tailwind
+    Traders sample data.
+Tailwind Traders Sales Report:
+  domain: Sales analytics
+  lead: A training report exploring sales performance using Microsoft’s Tailwind Traders sample data.
+Comparative Study of Countries:
+  domain: International development
+  lead: Compare life insurance indicators and development measures across countries using sample data.
+Customer Analysis:
+  domain: Retail analytics
+  lead: I compared sales and profit across four regions to find where higher revenue failed to translate into higher
+    earnings.
+  style: retail
+  heading: Customer Profitability
+  facts:
+  - - sales
+    - $725,458
+    - West sales
+  - - profit
+    - $108,418
+    - West profit
+  - - ratio
+    - 14.9%
+    - West profit ratio
+  - - people
+    - '686'
+    - West customers
+AMGN Technical Analysis:
+  domain: Financial analytics
+  lead: A course dashboard that compares AMGN price movements with the Dow Jones index over a 180-day window.
+Identifying and Recommending Best Restaurants:
+  domain: Food & hospitality
+  lead: Explore restaurants by location and rating to narrow down choices for different dining preferences.
+Regional Sales Metrics:
+  domain: Sales operations
+  lead: Compare four years of regional sales alongside monthly shipping costs and returns relative to targets.
+Sales Performance Analysis:
+  domain: Sales analytics
+  lead: Compare monthly sales across product segments and track how performance changes over time.

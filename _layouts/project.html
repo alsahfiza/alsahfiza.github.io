@@ -1,28 +1,68 @@
 ---
 layout: portfolio
 ---
-<div class="wrap page-body">
-  <a class="link" href="/#all">← All projects</a>
-  <article>
-    <small>
-      {% case page.collection %}
-      {% when "tableau" %}<a href="/tableau/">Tableau</a>
-      {% when "powerbi" %}<a href="/powerbi/">Power BI</a>
-      {% else %}<a href="/posts/">Data Science</a>
-      {% endcase %}
-      · {{ page.date | date: "%Y" }}
-    </small>
-    <h1>{{ page.title | escape }}</h1>
-    {% assign intro = page.description | markdownify | strip_html | strip %}
-    {% assign body_start = content | strip_html | strip | slice: 0, intro.size %}
-    {% if intro != body_start %}{{ page.description | markdownify }}{% endif %}
-    {% for link in page.links %}
-      <a class="btn primary" href="{{ link.url | escape }}" target="_blank" rel="noopener">{{ link.title | replace: 'View','View dashboard' | escape }} <i data-i="ne"></i></a>
-    {% endfor %}
-    {% if page.image %}
-      <img src="{{ page.image.path | default: page.image | relative_url | escape }}" alt="{{ page.title | escape }}">
-    {% endif %}
-    {{ content }}
-  </article>
-  <a href="/#all" class="link">← All projects</a>
+{% assign study = site.data.case_studies[page.title] %}
+{% assign art = page.image.path | default: page.image %}
+{% assign product = 'Python' %}
+{% if page.collection == 'powerbi' %}{% assign product = 'Power BI' %}{% elsif page.collection == 'tableau' %}{% assign product = 'Tableau' %}{% endif %}
+{% assign dest = page.links.first %}
+{% assign gallery = site.posts | concat: site.powerbi | concat: site.tableau | sort: 'date' | reverse %}
+{% for entry in gallery %}{% if entry.url == page.url %}{% assign position = forloop.index %}{% endif %}{% endfor %}
+{% assign before = position | minus: 2 %}
+{% assign previous = gallery[before] %}
+{% assign following = gallery[position] | default: gallery.first %}
+{% assign next_url = following.url | replace: '/powerbi/Tailwind_Traders_Profit','/powerbi/Tailwind_Traders_Profit.html' %}
+{% assign prev_url = previous.url | replace: '/powerbi/Tailwind_Traders_Profit','/powerbi/Tailwind_Traders_Profit.html' %}
+<link rel="stylesheet" href="/assets/portfolio/case.css">
+<div class="study {{ page.collection }}">
+<div class="wrap">
+<div class="casebar">
+<a href="/#all"><span data-glyph="back"></span> All projects</a>
+<div><a href="{{ prev_url | relative_url | escape }}" aria-label="Previous project" title="{{ previous.title | escape }}"><span data-glyph="left"></span></a><span>{{ position | prepend: '0' | slice: -2, 2 }} / {{ gallery.size }}</span><a href="{{ next_url | relative_url | escape }}" aria-label="Next project" title="{{ following.title | escape }}"><span data-glyph="right"></span></a></div>
 </div>
+<div class="opening">
+<div class="summary">
+<div class="case-meta"><span class="tool"><span data-glyph="{{ product | slugify }}"></span>{{ product }}</span><span>{{ study.domain | default: 'Analytics' }}</span><span>{{ page.date | date: '%Y' }}</span></div>
+<h1>{{ study.heading | default: page.title | escape }}<em>.</em></h1>
+<p>{{ study.lead | default: page.description | strip_html | escape }}</p>
+<div class="actions">
+{% if dest %}
+<a class="btn primary" href="{{ dest.url | escape }}" target="_blank" rel="noopener">View dashboard <i data-i="ne"></i></a>
+{% elsif study.repo %}<a class="btn primary" href="{{ study.repo | escape }}" target="_blank" rel="noopener">View on GitHub <i data-i="ne"></i></a>
+{% elsif study.style == 'validation' %}<a class="btn primary" href="#example">Try a sample <i data-i="down"></i></a>
+{% else %}<a class="btn primary" href="#report">Read case study <i data-i="down"></i></a>{% endif %}
+{% if study.style %}<a class="btn" href="#overview">Read case study <i data-i="down"></i></a>{% elsif dest or study.repo %}<a class="btn" href="#report">Read analysis <i data-i="down"></i></a>{% else %}<button class="btn enlarge">View image <span data-glyph="zoom"></span></button>{% endif %}
+</div>
+{% if dest.title contains 'sign-in' %}<div class="access">Microsoft sign-in required to open the dashboard.</div>{% endif %}
+</div>
+<button class="showcase enlarge" aria-label="Enlarge project preview">
+{% if study.style == 'validation' %}<span class="editor"><span class="window"><b>● ● ●</b> validation.py</span><code><b>def</b> <i>validate_id</i>(column_data):
+    values = column_data.astype(<i>str</i>)
+    valid = values.str.fullmatch(<u>r"[0-9]{10}"</u>)
+    <b>return</b> (~valid).sum()</code><span class="terminal">❯ <i>validate_id</i>(sample_ids)<br><strong>2</strong></span></span>
+{% else %}<img src="{{ art | relative_url | escape }}" alt="{{ page.title | escape }}">{% endif %}
+<span class="expand" data-glyph="zoom"></span></button>
+</div>
+{% if study.facts %}<div class="facts">{% for fact in study.facts %}<div class="fact"><span data-glyph="{{ fact[0] }}"></span><div><b>{{ fact[1] }}</b><span>{{ fact[2] }}</span></div></div>{% endfor %}</div>{% endif %}
+</div>
+<div class="paper"><div class="wrap reading">
+<aside><div class="rail"><div class="rail-title">On this page</div><div class="outline"></div><a href="#top" class="return">Back to top ↑</a></div></aside>
+<div class="story">
+{% if study.style == 'education' %}{% include cases/education.html %}
+{% elsif study.style == 'retail' %}{% include cases/retail.html %}
+{% elsif study.style == 'validation' %}{% include cases/validation.html %}
+{% endif %}
+<div id="report" class="chapter">
+{% if study.style %}<details class="full"><summary>{% if product == 'Python' %}Technical write-up &amp; code{% else %}Full report notes{% endif %}</summary>{% endif %}
+<article>
+{% unless study.style %}<h2>Project overview</h2>{% assign intro = page.description | markdownify | strip_html | strip %}{% assign body_start = content | strip_html | strip | slice: 0, intro.size %}{% if intro != body_start %}{{ page.description | markdownify }}{% endif %}{% endunless %}
+{{ content }}
+</article>
+{% if study.style %}</details>{% endif %}
+</div>
+</div>
+</div></div>
+<div class="wrap endcase"><a href="/#all"><span data-glyph="back"></span> All projects</a><a href="{{ next_url | relative_url | escape }}"><small>Next project →</small><b>{{ following.title | escape }}</b></a></div>
+<dialog class="viewer" aria-label="Project preview"><div><b>{{ page.title | escape }}</b><button type="button" aria-label="Close preview">×</button></div><div class="pan"><img src="{% if study.style == 'validation' %}/images/ExcelValidationTool/Excel%20Validation%20Tool.png{% else %}{{ art | relative_url | escape }}{% endif %}" alt="{{ page.title | escape }}" loading="lazy"></div></dialog>
+</div>
+<script defer src="/assets/portfolio/case.js"></script>

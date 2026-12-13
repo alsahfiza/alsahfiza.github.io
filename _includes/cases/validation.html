@@ -1,0 +1,9 @@
+<div class="chapter" id="overview"><h2>Project overview</h2><p>A spreadsheet can open without errors even when a required column is missing or an ID has lost its leading zero. I built a Tkinter desktop application to catch these problems before the file reaches a reporting team.</p><p>Validation rules live in JSON, so a new reporting requirement can be handled by updating the configuration. The application summarizes failed checks and exports the results for review.</p></div>
+<div class="chapter" id="example"><h2>Try a validation rule</h2><p>Each sample ID must contain exactly ten digits. Edit the fictional values below to see which entries pass. This browser example demonstrates one rule from the Python application.</p>
+<div class="explorer demo"><div class="plothead"><strong>Sample ID check</strong><button class="reset">Reset sample</button></div>
+{% assign examples = "0012345678,123456789,12345A7890" | split: "," %}
+{% for value in examples %}<label><span>Row {{ forloop.index }}</span><input autocomplete="off" maxlength="20" value="{{ value }}"><b></b></label>{% endfor %}
+<div class="source" aria-live="polite"></div></div></div>
+<div class="chapter" id="method"><h2>From workbook to report</h2><p>The application checks column names before validating individual values. It then checks data types, ranges, lookup lists and date formats. A reviewer can use the column breakdown to locate recurring errors and rerun the checks on a corrected file.</p>
+<button class="btn enlarge">View application interface <span data-glyph="zoom"></span></button></div>
+<div class="chapter" id="limits"><h2>What a passing score means</h2><p>A correctly formatted ID can still refer to the wrong person. The score reflects compliance with the configured rules. Confirming identity requires a separate check against an authoritative source.</p></div>
