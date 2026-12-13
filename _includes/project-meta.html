@@ -1,0 +1,35 @@
+{% assign study = site.data.case_studies[page.title] %}
+{% assign title = study.heading | default: page.title %}
+{% assign summary = study.lead | default: page.description | strip_html | normalize_whitespace %}
+{% assign target = page.url | absolute_url %}
+{% assign cover = page.image.path | default: page.image | absolute_url %}
+{% assign tool = "Python" %}
+{% if page.collection == "powerbi" %}{% assign tool = "Power BI" %}{% elsif page.collection == "tableau" %}{% assign tool = "Tableau" %}{% endif %}
+<title>{{ title | escape }} · {{ tool }} | Zakaria Alsahfi</title>
+<meta name="author" content="Zakaria Alsahfi">
+<meta name="description" content="{{ summary | escape }}">
+<link rel="canonical" href="{{ target | escape }}">
+<meta property="og:site_name" content="Zakaria Alsahfi">
+<meta property="og:title" content="{{ title | escape }} · {{ tool }}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en">
+<meta property="og:description" content="{{ summary | escape }}">
+<meta property="og:url" content="{{ target | escape }}">
+<meta property="og:image" content="{{ cover | escape }}">
+<meta property="og:image:alt" content="{{ title | escape }} — {{ tool }} project">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ title | jsonify }},
+  "headline": {{ title | jsonify }},
+  "url": {{ target | jsonify }},
+  "mainEntityOfPage": {{ target | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "description": {{ summary | jsonify }},
+  "image": {{ cover | jsonify }},
+  "author": {"@type":"Person","name":"Zakaria Alsahfi","url":{{ "/about/" | absolute_url | jsonify }}},
+  "keywords": {{ page.tags | push: tool | uniq | jsonify }}
+}
+</script>

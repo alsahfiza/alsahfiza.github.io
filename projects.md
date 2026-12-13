@@ -1,4 +1,9 @@
 ---
+image:
+  path: /assets/share/projects.png
+  width: 1200
+  height: 630
+  alt: "Zakaria Alsahfi | Project Explorer"
 layout: projects
 title: Project explorer
 permalink: /projects/

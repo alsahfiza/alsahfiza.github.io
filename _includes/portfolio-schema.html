@@ -1,28 +1,4 @@
-{% if page.layout == 'post' %}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      "name": {{ page.title | jsonify }},
-      "author": {
-        "@type": "Person",
-        "name": "Zakaria Alsahfi",
-        "url": "https://alsahfiza.github.io/about/"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": {{ page.url | absolute_url | jsonify }}
-      },
-      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-      "headline": {{ page.title | jsonify }},
-      "description": {{ page.description | jsonify }},
-      "programmingLanguage": "Python",
-      "keywords": [{% for tag in page.tags %}{{ tag | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
-      "url": {{ page.url | absolute_url | jsonify }},
-      "image": {{ page.image | default: site.logo | absolute_url | jsonify }}
-}
-  </script>
-{% elsif page.url == "/powerbi/" or page.url == "/tableau/" %}
+{% if page.url == "/projects/" or page.url == "/posts/" or page.url == "/powerbi/" or page.url == "/tableau/" %}
   <!-- Schema for dashboard collections -->
   <script type="application/ld+json">
   {

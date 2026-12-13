@@ -11,8 +11,8 @@ layout: portfolio
 {% assign before = position | minus: 2 %}
 {% assign previous = gallery[before] %}
 {% assign following = gallery[position] | default: gallery.first %}
-{% assign next_url = following.url | replace: '/powerbi/Tailwind_Traders_Profit','/powerbi/Tailwind_Traders_Profit.html' %}
-{% assign prev_url = previous.url | replace: '/powerbi/Tailwind_Traders_Profit','/powerbi/Tailwind_Traders_Profit.html' %}
+{% assign next_url = following.url %}
+{% assign prev_url = previous.url %}
 <link rel="stylesheet" href="/assets/portfolio/case.css">
 <div class="study {{ page.collection }}">
 <div class="wrap">

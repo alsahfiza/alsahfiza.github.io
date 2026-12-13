@@ -1,6 +1,7 @@
 ---
 # file: _powerbi/Tailwind_Traders_Profit..md
 layout:      project
+permalink: /powerbi/Tailwind_Traders_Profit.html
 title:       Tailwind Traders Profit Report
 date:        22 Aug 2024
 image:

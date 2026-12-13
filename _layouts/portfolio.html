@@ -13,9 +13,13 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/portfolio/missing.css">
 {% endif %}
+{% if page.layout == "project" or page.layout == "post" %}
+{% include project-meta.html %}
+{% else %}
 {% capture seo_tags %}{% seo %}{% endcapture %}
 {% assign seo_lines = seo_tags | newline_to_br | split: '<br />' %}
 {% for line in seo_lines %}{% unless line contains '"twitter:' %}{{ line }}{% endunless %}{% endfor %}
+{% endif %}
 {% feed_meta %}
 {% if page.layout == "projects" or page.layout == "grid" %}
 <link rel="stylesheet" href="/assets/portfolio/archive.css">
