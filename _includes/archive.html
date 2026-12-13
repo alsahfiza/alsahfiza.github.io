@@ -31,12 +31,23 @@
       <noscript><a href="/projects/">All</a> · <a href="/posts/">Data Science</a> · <a href="/powerbi/">Power BI</a> · <a href="/tableau/">Tableau</a></noscript>
       <div class="resultbar" hidden>
         <div role="status" id="total"></div>
+        <button type="button" class="copy-results">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M10 14l4-4M8 10l-3 3a4.25 4.25 0 006 6l3-3M16 14l3-3a4.25 4.25 0 00-6-6l-3 3"/>
+          </svg>
+          <span>Copy link</span>
+        </button>
         <select aria-label="Sort projects"><option value="newest">Year ↓</option><option value="oldest">Year ↑</option><option value="title">Title A–Z</option></select>
         <div class="modes">
           <button type="button" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2z M12 2h6v6h-6z M2 12h6v6H2z M12 12h6v6h-6z"/></svg></button>
           <button type="button" aria-label="List view" title="List view"><svg viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
         </div>
       </div>
+      <div class="copy-status" role="status"></div>
+      <label class="manual-link" hidden>
+        <span></span>
+        <input readonly dir="ltr" type="url">
+      </label>
       <div class="search-recovery" hidden>
         <h2 class="empty" hidden>No matching projects</h2>
         <p class="search-hint"></p>

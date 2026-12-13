@@ -109,3 +109,37 @@
 @media(max-width:480px) {
   .search-options .btn {width:100%;justify-content:space-between}
 }
+.copy-results {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:108px;
+  min-height:38px;
+  padding:6px 10px;
+  border-radius:9px;
+  background:#e2f4ec;
+  color:#005e4e;
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+.copy-results:hover {background:#ceede2;color:#004f40}
+.copy-status {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.manual-link {display:block;font-weight:bold;font-size:14px;margin:0 0 20px}
+.manual-link input {
+  display:block;
+  width:100%;
+  margin-top:6px;
+  border-radius:8px;
+  padding:10px;
+  border:1px solid #86afa6;
+  font:14px/1.5 monospace;
+}
+@media(max-width:650px) {
+  .resultbar {display:grid;grid-template-columns:1fr auto;row-gap:10px;padding-top:12px}
+  .copy-results,.modes button,.resultbar select {min-height:44px}
+  .modes {justify-self:end}
+  .modes button {align-items:center;justify-content:center;width:44px}
+  .resultbar select {justify-self:start;padding:6px 10px}
+}

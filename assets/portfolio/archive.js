@@ -108,18 +108,67 @@
     const recovery = find(".search-recovery");
     recovery.hidden = Boolean(shown.length);
     if (!shown.length) offerAlternatives(arabic, matches, group, inYear);
-    if (sync) {
-      const state = new URLSearchParams();
-      if (type !== root.dataset.start) state.set("type", type);
-      if (year) state.set("year",year);
-      if (input.value) state.set("q",input.value);
-      if (list) state.set("view","list");
-      if (select.value !== "newest") state.set("sort",select.value);
-      const url = new URL(location.href);
-      url.search = state.toString();
-      if (location.protocol !== "file:") history.replaceState(null,"",url);
+    resetCopy(arabic);
+    if (sync && location.protocol !== "file:") {
+      const url = resultsURL();
+      url.hash = location.hash;
+      history.replaceState(null, "", url);
     }
   }
+
+  // Only share the explorer's own filters, never tracking parameters or return anchors.
+  function resultsURL() {
+    const url = new URL(location.pathname, location.origin);
+    const state = url.searchParams;
+    if (type !== root.dataset.start) state.set("type", type);
+    if (year) state.set("year", year);
+    if (input.value) state.set("q", input.value);
+    if (list) state.set("view", "list");
+    if (select.value !== "newest") state.set("sort", select.value);
+    return url;
+  }
+
+  const copy = find(".copy-results");
+  const label = copy.querySelector("span");
+  const manual = find(".manual-link");
+  const notice = find(".copy-status");
+  const field = manual.querySelector("input");
+  let timer, revision = 0;
+  function resetCopy(arabic) {
+    revision++;
+    clearTimeout(timer);
+    copy.hidden = !/^https?:$/.test(location.protocol);
+    copy.lang = manual.lang = notice.lang = arabic ? "ar" : "en";
+    manual.dir = arabic ? "rtl" : "ltr";
+    label.textContent = arabic ? "نسخ الرابط" : "Copy link";
+    copy.title = arabic ? "نسخ رابط النتائج مع البحث والفلاتر" : "Copy link with search and filters";
+    notice.textContent = "";
+    manual.hidden = true;
+    field.value = "";
+  }
+  field.addEventListener("click", () => field.select());
+  copy.addEventListener("click", async () => {
+    const arabic = copy.lang === "ar";
+    resetCopy(arabic);
+    const request = revision;
+    const link = resultsURL().href;
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      if (request !== revision) return;
+      manual.querySelector("span").textContent = arabic ? "انسخ رابط النتائج يدويًا" : "Copy this results link manually";
+      field.value = link;
+      manual.hidden = false;
+      field.focus();
+      field.select();
+      return;
+    }
+    if (request !== revision) return;
+    label.textContent = arabic ? "تم النسخ" : "Copied";
+    notice.textContent = arabic ? "تم نسخ رابط النتائج" : "Results link copied";
+    timer = setTimeout(() => resetCopy(arabic), 2400);
+  });
+
   function offerAlternatives(arabic, matches, group, inYear) {
     const panel = find(".search-recovery");
     const hint = find(".search-hint");
