@@ -1,11 +1,79 @@
 ---
 layout: portfolio
 ---
-<div class="wrap page-body">
-  <article>
-    <h1>About Zakaria Alsahfi</h1>
-    <img class="profile" src="/assets/img/my_photo.webp" alt="Zakaria Alsahfi">
-    {{ content }}
-    <a href="/resume/" class="btn primary">View résumé →</a>
-  </article>
+<div class="bio">
+  <div class="wrap bio-head">
+    <div>
+      <div class="eyebrow">About me · Jeddah, Saudi Arabia</div>
+      <h1>Hi, I’m Zakaria<em>.</em></h1>
+      <p>I lead institutional reporting as Director of Information Affairs at the University of Business and Technology.</p>
+      <p>When two departments report different enrollment numbers, I start by asking who each team counted. That question shapes how I build reports for university leaders and the Ministry of Education.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#example">See how I work <i data-i="down"></i></a>
+        <a class="btn" href="/resume/">View résumé <i data-i="ne"></i></a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="portrait-view">
+        <img src="{{ site.data.resume.basics.picture }}" alt="Zakaria Alsahfi">
+        <canvas width="960" height="960" aria-hidden="true"></canvas>
+        <input type="range" min="0" max="100" value="47" aria-label="Reveal more of the original portrait" hidden>
+        <span hidden aria-hidden="true">↔</span>
+      </div>
+      <figcaption hidden>Slide to compare the photo and its dot pattern</figcaption>
+    </figure>
+  </div>
+  <section id="example">
+    <div class="wrap bio-grid">
+      <div>
+        <div class="eyebrow">How I work</div>
+        <h2>Who counts as enrolled<em>?</em></h2>
+        <p>One student can appear twice in a spreadsheet. Another may have withdrawn before the reporting date. Both details change the answer.</p>
+        <p>Try each counting rule to see which records make it into the final report.</p>
+      </div>
+      <div class="sample">
+        <div class="eyebrow">Illustrative data · One term</div>
+        <div class="rules" role="group" aria-label="Counting rule" hidden>
+          <button type="button" aria-pressed="true">All rows</button>
+          <button type="button" aria-pressed="false">Unique IDs</button>
+          <button type="button" aria-pressed="false">Active only</button>
+        </div>
+        <div class="records">
+          {% assign ids = "01,02,03,03,04,05,06,07" | split: "," %}
+          {% for id in ids %}
+          <div data-id="{{ id }}" data-status="{% if id == '05' %}withdrawn{% else %}active{% endif %}">
+            <b>S{{ id }}</b><span>{% if id == '05' %}Withdrawn{% elsif forloop.index == 4 %}Repeat{% else %}Active{% endif %}</span>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="count" aria-live="polite" aria-atomic="true">
+          <strong>8</strong><span>Rows in the file. S03 appears twice and S05 has withdrawn.</span>
+        </div>
+        <noscript>There are seven distinct IDs and six active students.</noscript>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap bio-grid">
+      <div><div class="eyebrow">Selected work</div><h2>Inside my projects<em>.</em></h2></div>
+      <div>
+        <a class="work-item" href="/2025-01-05-Excel-Validation-Python-Tool/">
+          <h3>Checking records before reporting</h3>
+          <p>My Python tool checks Excel files against predefined rules and lists the records that need review.</p>
+        </a>
+        <a class="work-item" href="/2024-12-15-Student-Data-Analysis-System/">
+          <h3>Tracking enrollment across terms</h3>
+          <p>I built a desktop application to compare enrollment and graduation patterns across campuses and export reports in Excel and PDF.</p>
+        </a>
+        <a class="work-item" href="/research/">
+          <h3>Comparing cities with machine learning</h3>
+          <p>In a study of 329 cities in China, my coauthors and I used clustering to identify groups with similar patterns of COVID-19 spread.</p>
+        </a>
+        <details>
+          <summary>Professional certificates ({{ site.data.resume.certificate.size }})</summary>
+          {% for cert in site.data.resume.certificate %}<a href="{{ cert.url }}">{{ cert.area }} ↗</a>{% endfor %}
+        </details>
+      </div>
+    </div>
+  </section>
 </div>
