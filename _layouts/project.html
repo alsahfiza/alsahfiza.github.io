@@ -13,7 +13,7 @@ layout: portfolio
 {% assign following = gallery[position] | default: gallery.first %}
 {% assign next_url = following.url %}
 {% assign prev_url = previous.url %}
-<link rel="stylesheet" href="/assets/portfolio/case.css?v=3">
+<link rel="stylesheet" href="/assets/portfolio/case.css?v=4">
 {% if page.collection == "posts" %}
 <link rel="stylesheet" href="/assets/portfolio/reading.css">
 <script defer src="/assets/portfolio/reading.js"></script>
@@ -79,4 +79,4 @@ layout: portfolio
 <div class="wrap endcase"><a href="/projects/"><span data-glyph="back"></span> All projects</a><a href="{{ next_url | relative_url | escape }}"><small>Next project →</small><b>{{ following.title | escape }}</b></a></div>
 <dialog class="viewer" aria-label="Project preview"><div><b>{{ page.title | escape }}</b><button type="button" aria-label="Close preview">×</button></div><div class="pan"><img src="{% if study.style == 'validation' %}/images/ExcelValidationTool/Excel%20Validation%20Tool.png{% else %}{{ art | relative_url | escape }}{% endif %}" alt="{{ page.title | escape }}" loading="lazy"></div></dialog>
 </div>
-<script defer src="/assets/portfolio/case.js?v=3"></script>
+<script defer src="/assets/portfolio/case.js?v=4"></script>

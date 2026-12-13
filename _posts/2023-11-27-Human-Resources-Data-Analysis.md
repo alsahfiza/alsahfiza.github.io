@@ -543,7 +543,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_10_0.png)
+![png](/images/HR/output_10_0.png){:width="631" height="333"}
     
 
 
@@ -563,7 +563,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_12_0.png){:.centered}
+![png](/images/HR/output_12_0.png){:.centered width="606" height="333"}
     
 
 
@@ -582,7 +582,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_14_0.png){:.centered}
+![png](/images/HR/output_14_0.png){:.centered width="606" height="333"}
     
 
 
@@ -652,7 +652,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_21_0.png){:.centered}
+![png](/images/HR/output_21_0.png){:.centered width="720" height="446"}
     
 
 
@@ -686,7 +686,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_24_0.png){:.centered}
+![png](/images/HR/output_24_0.png){:.centered width="609" height="335"}
     
 
 
@@ -724,7 +724,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_29_0.png){:.centered}
+![png](/images/HR/output_29_0.png){:.centered width="631" height="387"}
     
 
 
@@ -744,7 +744,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_31_0.png){:.centered}
+![png](/images/HR/output_31_0.png){:.centered width="609" height="387"}
     
 
 
@@ -778,7 +778,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_34_0.png){:.centered}
+![png](/images/HR/output_34_0.png){:.centered width="621" height="441"}
     
 
 
@@ -804,7 +804,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_37_0.png){:.centered}
+![png](/images/HR/output_37_0.png){:.centered width="606" height="387"}
     
 
 
@@ -823,7 +823,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_39_0.png){:.centered}
+![png](/images/HR/output_39_0.png){:.centered width="618" height="387"}
     
 
 
@@ -842,7 +842,7 @@ plt.show()
 
 
     
-![png](/images/HR/output_41_0.png){:.centered}
+![png](/images/HR/output_41_0.png){:.centered width="609" height="387"}
     
 
 

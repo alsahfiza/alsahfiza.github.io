@@ -361,6 +361,7 @@ header nav a[href="/#projects"]:after {
   max-width: 100%;
 }
 .story article img {
+  height: auto;
   cursor: zoom-in;
 }
 .story article details {

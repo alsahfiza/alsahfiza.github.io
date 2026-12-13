@@ -26,7 +26,7 @@ This system ensures accuracy and efficiency in processing Excel files and provid
 
 The following screenshot demonstrates the clean and intuitive design of the **Student Data Analysis System**:
 
-![png](/images/StudentAnalysisApplication/Student Analysis Application.png){:.centered}
+![png](/images/StudentAnalysisApplication/Student Analysis Application.png){:.centered width="816" height="648"}
 
 **Key interface components include:**
 

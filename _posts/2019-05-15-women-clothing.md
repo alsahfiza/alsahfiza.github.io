@@ -148,7 +148,7 @@ WomensClothing.groupby('Recommended IND')['Recommended IND'].count()
 sns.countplot(x='Recommended IND', data=WomensClothing)
 ```
     
-![png](/images/womenclothing/output_3_1.png){:.centered}
+![png](/images/womenclothing/output_3_1.png){:.centered width="401" height="263"}
     
 
 
@@ -240,7 +240,7 @@ plt.show()
 
 
     
-![png](/images/womenclothing/output_7_0.png){:.centered}
+![png](/images/womenclothing/output_7_0.png){:.centered width="349" height="181"}
     
 
 
@@ -517,7 +517,7 @@ WomensClothing.groupby('Rating')['Rating'].count()
 sns.countplot(x='Rating', data=WomensClothing)
 ```
 
-![png](/images/womenclothing/output_3_2.png){:.centered}
+![png](/images/womenclothing/output_3_2.png){:.centered width="395" height="264"}
     
 
 ```python
@@ -572,7 +572,7 @@ plt.axis("off")
 plt.show()
 ```
 
-![png](/images/womenclothing/output_6_0.png){:.centered}
+![png](/images/womenclothing/output_6_0.png){:.centered width="349" height="181"}
     
 
 ```python

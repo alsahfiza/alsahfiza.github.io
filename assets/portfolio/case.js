@@ -115,6 +115,11 @@
       panel.scrollTop += item.top - box.top - (box.height - item.height) / 2;
     }
   }
+  function followSection() {
+    if (!compact.matches && !rail.matches(":hover, :focus-within")) revealCurrent();
+  }
+  rail.addEventListener("pointerleave", () => requestAnimationFrame(followSection));
+  rail.addEventListener("focusout", () => requestAnimationFrame(followSection));
   function expand(open) {
     rail.classList.toggle("expanded", open);
     toggle.setAttribute("aria-expanded", String(open));
@@ -161,7 +166,7 @@
     toggle.firstElementChild.textContent = (i + 1) + " / " + links.length;
     toggle.lastElementChild.textContent = name;
     toggle.setAttribute("aria-label", "Sections, " + (i + 1) + " of " + links.length + ", " + name);
-    if (!compact.matches && !rail.matches(":hover, :focus-within")) revealCurrent();
+    followSection();
   }
   compact.addEventListener("change", () => {
     expand(false);
@@ -171,8 +176,42 @@
   });
   window.addEventListener("scroll", track, {passive:true});
   window.addEventListener("resize", track);
+  function fragmentTarget() {
+    try {
+      return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {
+      return null;
+    }
+  }
+  function openReport() {
+    if (!full || full.open) return;
+    const target = fragmentTarget();
+    if (target && (target.id === "report" || full.contains(target))) full.open = true;
+  }
+  window.addEventListener("hashchange", openReport);
+  openReport();
+
+  // Align a direct section link after fonts and notebook controls settle.
+  // Leave manual scrolling and the browser's history restoration alone.
+  const initial = fragmentTarget();
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (initial && one(".story").contains(initial) && navigation?.type === "navigate") {
+    const pending = new AbortController();
+    for (const event of ["pointerdown", "wheel", "touchstart", "keydown", "hashchange"]) {
+      window.addEventListener(event, () => pending.abort(), {passive:true, signal:pending.signal});
+    }
+    window.addEventListener("load", async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!pending.signal.aborted && fragmentTarget() === initial) {
+          initial.scrollIntoView({block:"start", behavior:"instant"});
+        }
+        pending.abort();
+        track();
+      }));
+    }, {once:true});
+  }
   window.addEventListener("load", track);
-  if (full && location.hash === "#report") full.open = true;
   track();
   const explorer = one("[data-chart]");
   if (explorer) {

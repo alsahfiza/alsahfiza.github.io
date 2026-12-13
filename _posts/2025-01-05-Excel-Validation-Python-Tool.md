@@ -31,7 +31,7 @@ The **Data Validation and Reporting Tool** is a Python application designed to v
 
 Below is a screenshot of the application's interface:
 
-![png](/images/ExcelValidationTool/Excel Validation Tool.png){:.centered}
+![png](/images/ExcelValidationTool/Excel Validation Tool.png){:.centered width="1017" height="650"}
 
 The application is split into two primary sections:
 1. **Control Panel**:

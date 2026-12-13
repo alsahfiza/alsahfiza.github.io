@@ -1081,8 +1081,8 @@ Here we are also encoding our categorical values into binary format so that our 
 Below we are using matplotlib for Plotting of Histogram. This is used for checking the frequency distribution of different values inside a column or feature. Each column is a different unique feature for our model. As we can see from the output there are 3 labels Yes, No and Maryville.We are plotting for FeatureA and FeatureB.
 
 {:.text-align-center}
-![png](/images/TradeUnion/output_24_0.png)
-![png](/images/TradeUnion/output_25_0.png)
+![png](/images/TradeUnion/output_24_0.png){:width="391" height="279"}
+![png](/images/TradeUnion/output_25_0.png){:width="391" height="279"}
 
 
 ### Non binary unique values
@@ -1320,7 +1320,7 @@ Doing Box and whisker plot for Checking the availability of outliers in the code
 
 **detecting outlier**
 
-![png](/images/TradeUnion/output_33_1.png){:.centered}
+![png](/images/TradeUnion/output_33_1.png){:.centered width="360" height="265"}
 
 **certainly there are outliers**
 **Unique MonthlyDues**
@@ -1544,7 +1544,7 @@ df3["TotalDues"].isna().sum(axis = 0)
 ## BOX PLOT:
 Plotting Box plot for checking Outliers for other columns, As here we can see there is no outlier in our data. We have removed the outlier previously. We can also plot scatter plot for detecting outlier.
 
-![png](/images/TradeUnion/output_49_1.png){:.centered}
+![png](/images/TradeUnion/output_49_1.png){:.centered width="349" height="265"}
 
 **As we can see there is no outlier in this data**
 
@@ -1552,7 +1552,7 @@ Plotting Box plot for checking Outliers for other columns, As here we can see th
 ## Scatter Plot:
 Again checking for outliers, But now we are plotting scatter plot for this. Here we found 3 outliersin total dues. We again removed it by taking mean of the available values There are certainlyother ways too, but this works best for our problem.
 
-![png](/images/TradeUnion/output_51_0.png){:.centered}
+![png](/images/TradeUnion/output_51_0.png){:.centered width="962" height="482"}
 
 
 ### Removing Outlier:
@@ -1717,18 +1717,18 @@ Here we are removing the outlier by simply providing the threshold value. The va
 We are again plotting scatter plots to confirm that our outliers has been removed and as we cansee our values are good now. Below we are plotting a Scatter and violin plot. The violin plot simply tells the density about how much distributed values we have in our data.
 
 {:.text-align-center}
-![png](/images/TradeUnion/output_56_0.png)
-![png](/images/TradeUnion/output_57_1.png)
+![png](/images/TradeUnion/output_56_0.png){:width="949" height="482"}
+![png](/images/TradeUnion/output_57_1.png){:width="377" height="251"}
 
 
 ## Scree plot:
 Below we are plotting the scree plot for **monthly dues** column to see how are distributed our values. It’s another way of visualization. We are using matplotlib library for scree plot.
-![png](/images/TradeUnion/output_59_0.png){:.centered}
+![png](/images/TradeUnion/output_59_0.png){:.centered width="502" height="333"}
 
 
 ## Bivariate plot:
 Below we are plotting a Bivariate plot between monthly dues and Months in union to see the difference between both the column values.
-![png](/images/TradeUnion/output_61_1.png){:.centered}
+![png](/images/TradeUnion/output_61_1.png){:.centered width="377" height="251"}
 
 
 ## Normalization
@@ -4037,7 +4037,7 @@ print(y_pred)
 
 ### Plot Confusion Matrix
 
-![png](/images/TradeUnion/output_98_0.png){:.centered}
+![png](/images/TradeUnion/output_98_0.png){:.centered width="314" height="265"}
 
 
 ### Printing the Accuracy Score
@@ -4128,7 +4128,7 @@ print(pred)
 
 ### Plot Confusion Matrix
 
-![png](/images/TradeUnion/output_108_0.png){:.centered}
+![png](/images/TradeUnion/output_108_0.png){:.centered width="314" height="265"}
 
 
 ### Printing the Accuracy Score
@@ -4206,7 +4206,7 @@ Now here we are running our support vector machine model and we got fairly good 
 
 ### Plot Confusion Matrix
 
-![png](/images/TradeUnion/output_116_0.png){:.centered}
+![png](/images/TradeUnion/output_116_0.png){:.centered width="314" height="269"}
 
 
 ### Printing the Accuracy Score
@@ -4285,7 +4285,7 @@ Time to play with a random forest model. It’s an ensemble technique which util
 
 ### Plot Confusion Matrix
 
-![png](/images/TradeUnion/output_124_0.png){:.centered}
+![png](/images/TradeUnion/output_124_0.png){:.centered width="314" height="265"}
 
 
 ### Printing the Accuracy Score
@@ -4705,7 +4705,7 @@ Now we trained a neural network to see how well our model is performing on a sim
 
 ### Plot Confusion Matrix
 
-![png](/images/TradeUnion/output_137_0.png){:.centered}
+![png](/images/TradeUnion/output_137_0.png){:.centered width="314" height="265"}
 
 
 ### Printing the Accuracy Score
