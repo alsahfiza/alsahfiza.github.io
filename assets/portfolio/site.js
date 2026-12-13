@@ -211,20 +211,59 @@ function setupNavigation() {
 setupNavigation();
 
 if ($("#home")) {
-  const sections = all("main>[id]");
+  const header = $("header");
+  const links = all("#primary-nav a");
+  const sections = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  let pending, timer;
+  for (const section of sections) section.tabIndex = -1;
+
   function active() {
-    let current = sections
-      .filter((s) => s.getBoundingClientRect().top < 160)
-      .pop();
-    all("nav a").forEach((a) => {
-      const selected = a.pathname === "/projects/" ? current?.id === "projects" : a.hash === "#" + current?.id;
+    const top = header.getBoundingClientRect().bottom;
+    const threshold = top + Math.min(210, (innerHeight - top) * 0.25);
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) current = section;
+    }
+    // On tall screens the last section cannot scroll up to the header.
+    if (atEnd) {
+      const target = sections.find(s => "#" + s.id === location.hash);
+      current = target && target.getBoundingClientRect().top >= top - 2
+        ? target : sections[sections.length - 1];
+    }
+    links.forEach(a => {
+      const selected = a.hash === "#" + (pending || current).id;
       if (selected === a.classList.contains("active")) return;
       a.classList.toggle("active", selected);
       if (selected) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
     });
   }
-  window.addEventListener("scroll", active, { passive: true });
+
+  function settle() {
+    clearTimeout(timer);
+    pending = null;
+    active();
+  }
+  // Keep the chosen tab stable while native smooth scrolling crosses other sections.
+  document.addEventListener("click", e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    pending = sections.find(s => "#" + s.id === link.hash);
+    clearTimeout(timer);
+    if (pending) timer = setTimeout(settle, 220);
+    active();
+  });
+  window.addEventListener("scroll", () => {
+    if (!pending) return active();
+    clearTimeout(timer);
+    timer = setTimeout(settle, 130);
+  }, { passive: true });
+  for (const event of ["wheel", "touchstart", "keydown"]) {
+    window.addEventListener(event, () => { if (pending) settle(); }, { passive: true });
+  }
+  for (const event of ["resize", "pageshow", "hashchange"]) window.addEventListener(event, active);
+  new ResizeObserver(active).observe($("main"));
   active();
 }
 // Keep bookmarks to the previous, expanded home gallery working.
