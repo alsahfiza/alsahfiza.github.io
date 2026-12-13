@@ -69,27 +69,55 @@ function startWave(canvas) {
     return x * x * (3 - 2 * x);
   };
   const gaussian = (x) => Math.exp(-x * x);
-  // Sample the same vector outline used by the header, preserving its proportions.
-  function prepare() {
-    const shape = new Path2D($(".logo path").getAttribute("d"));
-    const logo = [];
-    const scale = Math.min(
-      5.1,
-      (canvas.clientHeight / canvas.clientWidth) * 7.7,
+  // Use the existing profile photo. If unavailable, keep the wave moving.
+  const img = $(".profile");
+  let portrait = [];
+  let aspect = 1;
+  function samplePortrait() {
+    const targets = [];
+    const size = 132;
+    const sample = document.createElement("canvas");
+    sample.width = sample.height = size;
+    const context = sample.getContext("2d");
+    if (!context) return [];
+    context.imageSmoothingQuality = "high";
+    // Center the face using the approved crop, relative to the source size.
+    const side = (Math.min(img.naturalWidth, img.naturalHeight) * 1060) / 1168;
+    context.drawImage(
+      img,
+      (img.naturalWidth * 50) / 1168,
+      (img.naturalHeight * 90) / 1188,
+      side,
+      side,
+      0,
+      0,
+      size,
+      size,
     );
-    const step = (mobile ? 4.9 : 3.75) / scale;
-    for (let x = 0; x < 83; x += step)
-      for (let y = 0; y < 40; y += step) {
-        const dot = (x - 79) ** 2 + (y - 33) ** 2 <= 16;
-        if (dot || g.isPointInPath(shape, x, y))
-          logo.push({
-            x: 316 + (x - 41) * scale,
-            y: 222 + (y - 20) * scale,
-            dot,
-          });
+    const pixels = context.getImageData(0, 0, size, size).data;
+    const pitch = 414 / size;
+    for (let x = 0; x < size; x++)
+      for (let y = 0; y < size; y++) {
+        const i = (y * size + x) * 4;
+        const bright =
+          (0.22 * pixels[i] + 0.68 * pixels[i + 1] + 0.1 * pixels[i + 2]) / 255;
+        const fade =
+          1 - smooth((Math.hypot((x - 66) * 0.93, (y - 65) * 0.92) - 53) / 13);
+        const tone = Math.max(0, Math.min(1, (0.967 - bright) * 1.18)) * fade;
+        if (tone < 0.025) continue;
+        targets.push({
+          x: 338 + (x - 65.5) * pitch,
+          y: 230 + (y - 65.5) * pitch,
+          tone,
+          radius: pitch * (0.095 + 0.5 * Math.sqrt(tone)),
+        });
       }
-    const cols = mobile ? 104 : 142,
-      rows = mobile ? 60 : 86;
+    return targets;
+  }
+  function prepare() {
+    aspect = (canvas.height * 680) / (canvas.width * 460);
+    const cols = 154,
+      rows = 96;
     points = [];
     for (let j = 0; j <= rows; j++)
       for (let i = 0; i <= cols; i++) {
@@ -123,17 +151,17 @@ function startWave(canvas) {
       }
     // Pair nearby columns, then order vertically to avoid crossing particle trails.
     const ordered = points.slice().sort((a, b) => a.x - b.x);
-    for (let k = 0; k < logo.length;) {
+    for (let k = 0; k < portrait.length;) {
       let end = k + 1;
-      while (end < logo.length && logo[end].x === logo[k].x) end++;
+      while (end < portrait.length && portrait[end].x === portrait[k].x) end++;
       const column = [];
       for (let n = k; n < end; n++)
         column.push(
-          ordered[Math.floor(((n + 0.5) * ordered.length) / logo.length)],
+          ordered[Math.floor(((n + 0.5) * ordered.length) / portrait.length)],
         );
       column
         .sort((a, b) => a.y - b.y)
-        .forEach((p, n) => (p.target = logo[k + n]));
+        .forEach((p, n) => (p.target = portrait[k + n]));
       k = end;
     }
   }
@@ -145,9 +173,12 @@ function startWave(canvas) {
       s = Math.sin(phase),
       c = Math.cos(phase);
     const time = elapsed % 18;
-    const morph = smooth((time - 9) / 2) * (1 - smooth((time - 12.6) / 2));
+    // Gather for two seconds, hold for three, then return to the wave.
+    const morph = portrait.length
+      ? smooth((time - 9) / 2) * (1 - smooth((time - 14) / 2))
+      : 0;
     const scan = (1.4 * (elapsed % 6)) / 6 - 0.19;
-    const bins = Array.from({ length: 36 }, () => new Path2D());
+    const bins = Array.from({ length: 45 }, () => new Path2D());
     const shift = 7 * Math.sin(phase);
     for (const p of points) {
       const dest = p.target;
@@ -155,7 +186,7 @@ function startWave(canvas) {
       let x = p.x + shift * (1 - p.v * 0.7),
         y = p.y + p.sin * s + p.cos * c;
       if (dest && morph) {
-        x += (dest.x - x) * morph;
+        x += (338 + (dest.x - 338) * aspect - x) * morph;
         y += (dest.y - y) * morph;
       }
       if (strength > 0.001) {
@@ -163,7 +194,8 @@ function startWave(canvas) {
           dy = y - my,
           d2 = dx * dx + dy * dy;
         if (d2 < 8100) {
-          const force = strength * 0.98 * (1 - d2 / 8100) ** 3;
+          const force =
+            strength * (1 - 0.85 * morph) * 0.98 * (1 - d2 / 8100) ** 3;
           x += dx * force;
           y += dy * force;
         }
@@ -172,11 +204,15 @@ function startWave(canvas) {
       const pulse =
         Math.abs(delta) < 0.1 ? gaussian(delta / 0.046) * (1 - morph) : 0;
       const target = dest ? morph : 0;
-      const alpha = p.edge * (0.39 + 0.61 * p.v) * (1 - morph) + target * 0.96;
+      const alpha =
+        p.edge * (0.39 + 0.61 * p.v) * (1 - morph) +
+        target * (0.36 + 0.64 * Math.min(1, dest?.tone * 2.5 || 0));
       if (alpha < 0.04) continue;
       const color =
-        dest?.dot && morph > 0.5
-          ? 3
+        dest && morph > 0.45
+          ? dest.tone > 0.5
+            ? 4
+            : 0
           : pulse > 0.64
             ? 3
             : pulse > 0.17
@@ -185,15 +221,13 @@ function startWave(canvas) {
                 ? 1
                 : 0;
       const radius =
-        (mobile ? 1.23 : 1) *
-          (0.96 + p.v * 0.63 + 0.52 * pulse) *
-          (1 - target) +
-        target * (mobile ? 1.94 : 1.5);
+        1 * (0.96 + p.v * 0.63 + 0.52 * pulse) * (1 - target) +
+        target * (dest?.radius || 0) * Math.sqrt(aspect);
       const bin = bins[color * 9 + Math.round(alpha * 8)];
       bin.moveTo(x + radius, y);
       bin.arc(x, y, radius, 0, tau);
     }
-    const colors = ["#066e60", "#168e80", "#12b39b", "#35e3bc"];
+    const colors = ["#066e60", "#168e80", "#12b39b", "#35e3bc", "#003c36"];
     bins.forEach((path, i) => {
       g.fillStyle = colors[Math.floor(i / 9)];
       g.globalAlpha = (i % 9) / 8;
@@ -269,6 +303,16 @@ function startWave(canvas) {
     sync();
   }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
+  if (img)
+    img
+      .decode()
+      .then(() => {
+        portrait = samplePortrait();
+        resize();
+      })
+      .catch(() => {
+        portrait = [];
+      });
 }
 if ($(".hero canvas")) startWave($(".hero canvas"));
 $(".menu").onclick = () =>
