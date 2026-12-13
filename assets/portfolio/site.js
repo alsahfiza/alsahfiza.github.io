@@ -331,7 +331,7 @@ if ($("#home")) {
       .filter((s) => s.getBoundingClientRect().top < 160)
       .pop();
     all("nav a").forEach((a) =>
-      a.classList.toggle("active", a.hash === "#" + current?.id),
+      a.classList.toggle("active", a.pathname === "/projects/" ? current?.id === "projects" : a.hash === "#" + current?.id),
     );
   }
   window.addEventListener("scroll", active, { passive: true });
@@ -343,66 +343,25 @@ document.addEventListener("keydown", (e) => {
     $(".menu").focus();
   }
 });
-const field = $("#filters input");
-if (field) {
-  const cards = all(".card"),
-    buttons = all("#filters button"),
-    toggle = $("#toggle");
-  let filter = $("#filters").dataset.category;
-  let expanded = !toggle || location.hash === "#all";
-  if (toggle && expanded)
-    document.querySelector("#projects").scrollIntoView({ behavior: "instant" });
-  function render() {
-    $("#filters").hidden = !expanded;
-    if (toggle) {
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.innerHTML =
-        (expanded ? "Selected projects" : "View all projects") + icon("right");
-    }
-    const query = field.value.toLowerCase().trim();
-    for (const button of buttons)
-      button.setAttribute(
-        "aria-pressed",
-        String(button.textContent === filter),
-      );
-    let count = 0;
-    for (const card of cards) {
-      card.hidden = expanded
-        ? (filter !== "All" && filter !== card.dataset.category) ||
-          !card.dataset.search.toLowerCase().includes(query)
-        : !card.dataset.rank;
-      card.style.order = expanded ? "0" : card.dataset.rank;
-      if (!card.hidden) count++;
-    }
-    $("#empty").hidden = count !== 0;
-    $("#heading").textContent = expanded
-      ? (filter === "All" ? "Projects" : filter) + " (" + count + ")"
-      : "Selected projects";
+
+// Keep bookmarks to the previous, expanded home gallery working.
+if ($("#home")) {
+  function openLegacyGallery() {
+    if (location.hash === "#all") location.replace("/projects/");
   }
-  buttons.forEach(
-    (b) =>
-      (b.onclick = () => {
-        filter = b.textContent;
-        render();
-      }),
-  );
-  field.oninput = render;
-  if (toggle)
-    toggle.onclick = () => {
-      expanded = !expanded;
-      filter = "All";
-      field.value = "";
-      history.replaceState(null, "", expanded ? "#all" : "#projects");
-      render();
-      $("#projects").scrollIntoView();
-    };
-  window.addEventListener("hashchange", () => {
-    if (toggle && location.hash === "#all") {
-      expanded = true;
-      render();
-      $("#projects").scrollIntoView();
+  window.addEventListener("hashchange", openLegacyGallery);
+  openLegacyGallery();
+}
+
+// Only restore filters when this tab came from a portfolio collection.
+if ($(".study") && document.referrer) {
+  const from = new URL(document.referrer);
+  if (from.origin === location.origin &&
+      ["/projects/", "/powerbi/", "/tableau/", "/posts/"].includes(from.pathname) &&
+      (from.search || from.pathname !== "/projects/")) {
+    for (const link of all('.study a[href="/projects/"]')) {
+      link.href = from.pathname + from.search;
+      link.lastChild.textContent = " Back to results";
     }
-  });
-  window.addEventListener("pageshow", render);
-  render();
+  }
 }

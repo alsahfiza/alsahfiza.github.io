@@ -9,6 +9,10 @@
 <link rel="icon" href="/assets/portfolio/za.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/portfolio/700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/portfolio/site.css?v=3">
+{% if page.url == "/404.html" %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/portfolio/missing.css">
+{% endif %}
 {% capture seo_tags %}{% seo %}{% endcapture %}
 {% assign seo_lines = seo_tags | newline_to_br | split: '<br />' %}
 {% for line in seo_lines %}{% unless line contains '"twitter:' %}{{ line }}{% endunless %}{% endfor %}
@@ -29,7 +33,7 @@
 <script src="/assets/portfolio/research.js" defer></script>
 {% endif %}
 {% include portfolio-schema.html %}
-<script src="/assets/portfolio/site.js?v=3" defer>
+<script src="/assets/portfolio/site.js?v=4" defer>
 </script>
 {% if page.mathjax %}<script>window._baseURL="/";</script>
 <script src="/assets/js/mathjax-loader.js" defer>
@@ -47,7 +51,7 @@
 </a>
 <nav>
 <a href="/#home">Home</a>
-{% if page.layout == "projects" or page.layout == "grid" %}<a href="/projects/" class="active">Projects</a>{% else %}<a href="/#projects">Projects</a>{% endif %}
+<a href="/projects/"{% if page.layout == "projects" or page.layout == "grid" or page.layout == "post" or page.layout == "project" %} class="active"{% endif %}>Projects</a>
 <a href="/research/"{% if page.url == "/research/" %} class="active" aria-current="page"{% endif %}>Research</a>
 <a href="/#about"{% if page.url == "/about/" %} class="active"{% endif %}>About</a>
 <a href="/#experience">Experience</a>

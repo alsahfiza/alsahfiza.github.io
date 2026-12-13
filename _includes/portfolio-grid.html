@@ -1,25 +1,12 @@
 {% assign portfolio_items = site.posts | concat: site.powerbi | concat: site.tableau | sort: "date" | reverse %}
 {% assign category = "All" %}
-{% if page.show_collection == "powerbi" %}{% assign category = "Power BI" %}
-{% elsif page.show_collection == "tableau" %}{% assign category = "Tableau" %}
-{% elsif page.layout == "grid" %}{% assign category = "Data Science" %}{% endif %}
-<section id="projects" {% unless page.layout == "home" %}class="catalog"{% endunless %}><div class="wrap">
+<section id="projects"><div class="wrap">
 <div class="eyebrow">Portfolio</div>
 <div class="head">
-{% if page.layout == "home" %}
-<h2 id="heading" aria-live="polite">Selected projects</h2>
-<button class="link" id="toggle" aria-expanded="false" aria-controls="filters cards">View all projects <i data-i="right"></i></button>
-{% else %}
-<h1 id="heading" class="archive-title" aria-live="polite">{{ page.title }}</h1>
-{% endif %}
+<h2 id="heading">Selected projects</h2>
+<a class="link" href="/projects/">View all projects <i data-i="right"></i></a>
 </div>
-<div id="filters" data-category="{{ category }}" {% if page.layout == "home" %}hidden{% endif %}>
-<button>All</button><button>Power BI</button><button>Data Science</button><button>Tableau</button>
-<input type="search" aria-label="Search projects" placeholder="Search projects…">
-</div>
-<noscript><p><a href="/posts/">Data Science</a> · <a href="/powerbi/">Power BI</a> · <a href="/tableau/">Tableau</a></p></noscript>
 <div class="grid" id="cards">
 {% include project-cards.html %}
 </div>
-<p hidden id="empty">No matching projects. Try another search or category.</p>
 </div></section>
