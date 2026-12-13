@@ -7,6 +7,7 @@ require "uri"
 out = "assets/img/cards"
 FileUtils.mkdir_p(out)
 cards = {}
+sizes = {}
 Dir.glob("{_posts,_powerbi,_tableau}/*.{md,html,markdown}").sort.each do |file|
   header = File.read(file).split(/^---\s*$/, 3)[1]
   image = YAML.safe_load(header, permitted_classes: [Date, Time], aliases: true)["image"]
@@ -15,7 +16,8 @@ Dir.glob("{_posts,_powerbi,_tableau}/*.{md,html,markdown}").sort.each do |file|
   src = URI::DEFAULT_PARSER.unescape(image).sub(%r{^/}, "")
   abort "Missing file: #{src}" unless File.file?(src)
   id = Digest::SHA256.file(src).hexdigest[0,12]
-  width = IO.popen(["magick","identify","-format","%w",src], &:read).to_i
+  sizes[image] = IO.popen(["magick","identify","-format","%w %h",src], &:read).split.map(&:to_i)
+  width = sizes[image].first
   candidates = [480,840].map { |n| [width,n].min }.uniq.map do |w|
     dest = "#{out}/#{id}-#{w}.webp"
     system("magick",src,"-resize","#{w}x>","-strip","-quality","84",dest,exception:true)
@@ -29,3 +31,4 @@ Dir.glob("{_posts,_powerbi,_tableau}/*.{md,html,markdown}").sort.each do |file|
   cards[image] = candidates.sort.to_h unless candidates.all? { |_,v| v == image }
 end
 File.write("_data/thumbnails.yml",cards.sort.to_h.to_yaml)
+File.write("_data/card_sizes.yml",sizes.sort.to_h.to_yaml)

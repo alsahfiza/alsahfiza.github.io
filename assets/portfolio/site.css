@@ -1,10 +1,12 @@
 @font-face {
   font-family: Inter;
+  font-display: swap;
   src: url(/assets/portfolio/400.woff2);
 }
 @font-face {
   font-family: Inter;
   font-weight: 700;
+  font-display: swap;
   src: url(/assets/portfolio/700.woff2);
 }
 * {
@@ -276,6 +278,7 @@ h2 {
   background: #f2e8d7;
 }
 .cover img {
+  height: 150px;
   max-height: 87%;
   object-fit: contain;
 }

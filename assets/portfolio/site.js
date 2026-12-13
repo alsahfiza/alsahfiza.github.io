@@ -13,73 +13,96 @@ const icon = (k) =>
   paths[k] +
   '"/></svg>';
 all("[data-i]").forEach((i) => (i.outerHTML = icon(i.dataset.i)));
-function drawGrid(g) {
-  let fade = g.createLinearGradient(0, 0, 680, 0);
-  for (let [p, a] of [
-    [0, 0],
-    [0.25, 0.1],
-    [0.88, 0.1],
-    [1, 0],
-  ])
-    fade.addColorStop(p, "rgba(0,100,85," + a + ")");
-  g.strokeStyle = fade;
-  g.lineWidth = 0.6;
-  g.beginPath();
-  for (let x = 40; x < 680; x += 60) {
-    g.moveTo(x, 53);
-    g.lineTo(x, 404);
-  }
-  for (let y = 48; y < 430; y += 60) {
-    g.moveTo(12, y);
-    g.lineTo(680, y);
-  }
-  g.stroke();
-  g.fillStyle = "#659d93";
-  for (let [x, y] of [
-    [160, 108],
-    [520, 48],
-    [580, 348],
-    [220, 408],
-    [640, 168],
-  ]) {
-    g.fillRect(x - 4, y, 9, 1);
-    g.fillRect(x, y - 4, 1, 9);
-  }
-}
 function startWave(canvas) {
-  const g = canvas.getContext("2d"),
-    hero = canvas.closest(".hero");
-  if (!g) return;
+  const url = "/assets/portfolio/wave.js?v=1";
+  const hero = canvas.closest(".hero");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = $("#motion");
-  let paused = motion.matches,
-    visible = false,
-    elapsed = 0,
-    last = null,
-    frame = 0;
-  let points = [],
-    mobile,
-    mx = 0,
-    my = 0,
-    strength = 0,
-    hover = false;
-  const tau = 2 * Math.PI;
-  const smooth = (x) => {
-    x = Math.max(0, Math.min(1, x));
-    return x * x * (3 - 2 * x);
-  };
-  const gaussian = (x) => Math.exp(-x * x);
-  // Use the existing profile photo. If unavailable, keep the wave moving.
   const img = $(".profile");
-  let portrait = [];
-  let aspect = 1;
-  function samplePortrait() {
-    const targets = [];
+  let paused = motion.matches, visible = false;
+  let worker, transferred = false, pixels, size;
+  let send = () => {};
+  function sync() {
+    toggle.hidden = false;
+    toggle.setAttribute(
+      "aria-label",
+      paused ? "Play animation" : "Pause animation",
+    );
+    toggle.title = toggle.getAttribute("aria-label");
+    toggle.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="' +
+      (paused ? "M4 2L14 8L4 14Z" : "M4 2H7V14H4ZM9 2H12V14H9Z") +
+      '"/></svg>';
+    send({type: "run", value: !paused && visible && !document.hidden});
+  }
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const ratio = Math.min(2, devicePixelRatio * 1.25);
+    const width = Math.round(w * ratio), height = Math.round(h * ratio);
+    if (size && size.width === width && size.height === height && size.mobile === (w < 520)) return;
+    size = {type: "size", width, height, mobile: w < 520};
+    send(size);
+  }
+  function start(sendMessage) {
+    send = sendMessage;
+    size = null;
+    resize();
+    if (pixels) send({type: "photo", pixels});
+    sync();
+  }
+  const observer = new ResizeObserver(resize);
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  function observe() {
+    observer.observe(canvas);
+    visibility.observe(canvas);
+  }
+  function fallback() {
+    send = () => {};
+    if (worker) {
+      worker.onerror = null;
+      worker.terminate();
+      worker = null;
+    }
+    // A transferred canvas cannot be reclaimed after worker startup fails.
+    if (transferred) {
+      observer.disconnect();
+      visibility.disconnect();
+      const replacement = canvas.cloneNode(false);
+      canvas.replaceWith(replacement);
+      canvas = replacement;
+      observe();
+    }
+    const script = document.createElement("script");
+    script.src = url;
+    script.onload = () => start(createWave(canvas));
+    script.onerror = () => { toggle.hidden = true; };
+    document.head.appendChild(script);
+  }
+  observe();
+  if (window.Worker && window.OffscreenCanvas && canvas.transferControlToOffscreen) {
+    try {
+      worker = new Worker(url);
+      worker.onerror = fallback;
+      const surface = canvas.transferControlToOffscreen();
+      transferred = true;
+      worker.postMessage({type: "init", canvas: surface}, [surface]);
+      start(message => worker.postMessage(message));
+    } catch {
+      fallback();
+    }
+  } else fallback();
+
+  // Sample the original photograph once. Only the small pixel grid crosses threads.
+  if (img) img.decode().then(() => {
     const size = 132;
     const sample = document.createElement("canvas");
     sample.width = sample.height = size;
     const context = sample.getContext("2d");
-    if (!context) return [];
+    if (!context) return;
     context.imageSmoothingQuality = "high";
     // Center the face using the approved crop, relative to the source size.
     const side = (Math.min(img.naturalWidth, img.naturalHeight) * 1060) / 1168;
@@ -94,231 +117,42 @@ function startWave(canvas) {
       size,
       size,
     );
-    const pixels = context.getImageData(0, 0, size, size).data;
-    const pitch = 414 / size;
-    for (let x = 0; x < size; x++)
-      for (let y = 0; y < size; y++) {
-        const i = (y * size + x) * 4;
-        const bright =
-          (0.22 * pixels[i] + 0.68 * pixels[i + 1] + 0.1 * pixels[i + 2]) / 255;
-        const fade =
-          1 - smooth((Math.hypot((x - 66) * 0.93, (y - 65) * 0.92) - 53) / 13);
-        const tone = Math.max(0, Math.min(1, (0.967 - bright) * 1.18)) * fade;
-        if (tone < 0.025) continue;
-        targets.push({
-          x: 338 + (x - 65.5) * pitch,
-          y: 230 + (y - 65.5) * pitch,
-          tone,
-          radius: pitch * (0.095 + 0.5 * Math.sqrt(tone)),
-        });
-      }
-    return targets;
+    pixels = context.getImageData(0, 0, size, size).data;
+    send({type: "photo", pixels});
+  }).catch(() => { /* Keep the wave if the photo cannot be decoded. */ });
+
+  let pointerFrame = 0, px, py;
+  function point() {
+    pointerFrame = 0;
+    if (paused || !visible) return;
+    const r = canvas.getBoundingClientRect();
+    const x = ((px - r.left) * 680) / r.width;
+    const y = ((py - r.top) * 460) / r.height;
+    send({type: "pointer", x, y, inside: x >= 0 && x <= 680 && y >= 0 && y <= 460});
   }
-  function prepare() {
-    aspect = (canvas.height * 680) / (canvas.width * 460);
-    const cols = 154,
-      rows = 96;
-    points = [];
-    for (let j = 0; j <= rows; j++)
-      for (let i = 0; i <= cols; i++) {
-        const u = i / cols,
-          v = j / rows;
-        const x = 4 + u * 626 + v * 83 - 48;
-        const y =
-          203 +
-          133 * v -
-          161 *
-            gaussian((u - 0.71 + 0.22 * v) / 0.153) *
-            gaussian((v - 0.27) / 0.46) -
-          82 *
-            gaussian((u - 0.38 - 0.06 * v) / 0.13) *
-            gaussian((v - 0.1) / 0.4) +
-          56 * Math.sin(9 * u + v * 5 - 0.8) -
-          70 * gaussian((u - 0.78) / 0.18) * v;
-        const a = -7 * u + 2 * v,
-          b = 8 * u + 4 * v;
-        points.push({
-          x,
-          y,
-          u,
-          v,
-          edge: Math.min(1, u * 5, (1 - u) * 6),
-          sin: 17 * Math.cos(a) - 10 * Math.sin(b),
-          cos: 17 * Math.sin(a) + 10 * Math.cos(b),
-          pulse: u + 0.05 * Math.cos(5 * v),
-          target: null,
-        });
-      }
-    // Pair nearby columns, then order vertically to avoid crossing particle trails.
-    const ordered = points.slice().sort((a, b) => a.x - b.x);
-    for (let k = 0; k < portrait.length;) {
-      let end = k + 1;
-      while (end < portrait.length && portrait[end].x === portrait[k].x) end++;
-      const column = [];
-      for (let n = k; n < end; n++)
-        column.push(
-          ordered[Math.floor(((n + 0.5) * ordered.length) / portrait.length)],
-        );
-      column
-        .sort((a, b) => a.y - b.y)
-        .forEach((p, n) => (p.target = portrait[k + n]));
-      k = end;
-    }
-  }
-  let stillPortrait = false;
-  function draw() {
-    // The portrait is identical throughout the hold unless the pointer moves.
-    const time = elapsed % 18;
-    const still = portrait.length > 0 && time >= 11 && time <= 14 && strength <= 0.001;
-    if (still && stillPortrait) return;
-    stillPortrait = still;
-    g.setTransform(canvas.width / 680, 0, 0, canvas.height / 460, 0, 0);
-    g.clearRect(0, 0, 680, 460);
-    drawGrid(g);
-    const phase = (tau * elapsed) / 6,
-      s = Math.sin(phase),
-      c = Math.cos(phase);
-    // Gather for two seconds, hold for three, then return to the wave.
-    const morph = portrait.length
-      ? smooth((time - 9) / 2) * (1 - smooth((time - 14) / 2))
-      : 0;
-    const scan = (1.4 * (elapsed % 6)) / 6 - 0.19;
-    const bins = Array.from({ length: 45 }, () => new Path2D());
-    const shift = 7 * Math.sin(phase);
-    for (const p of points) {
-      const dest = p.target;
-      if (!dest && morph === 1) continue;
-      let x = p.x + shift * (1 - p.v * 0.7),
-        y = p.y + p.sin * s + p.cos * c;
-      if (dest && morph) {
-        x += (338 + (dest.x - 338) * aspect - x) * morph;
-        y += (dest.y - y) * morph;
-      }
-      if (strength > 0.001) {
-        const dx = x - mx,
-          dy = y - my,
-          d2 = dx * dx + dy * dy;
-        if (d2 < 8100) {
-          const force =
-            strength * (1 - 0.85 * morph) * 0.98 * (1 - d2 / 8100) ** 3;
-          x += dx * force;
-          y += dy * force;
-        }
-      }
-      const delta = p.pulse - scan;
-      const pulse =
-        Math.abs(delta) < 0.1 ? gaussian(delta / 0.046) * (1 - morph) : 0;
-      const target = dest ? morph : 0;
-      const alpha =
-        p.edge * (0.39 + 0.61 * p.v) * (1 - morph) +
-        target * (0.36 + 0.64 * Math.min(1, dest?.tone * 2.5 || 0));
-      if (alpha < 0.04) continue;
-      const color =
-        dest && morph > 0.45
-          ? dest.tone > 0.5
-            ? 4
-            : 0
-          : pulse > 0.64
-            ? 3
-            : pulse > 0.17
-              ? 2
-              : p.v < 0.46
-                ? 1
-                : 0;
-      const radius =
-        1 * (0.96 + p.v * 0.63 + 0.52 * pulse) * (1 - target) +
-        target * (dest?.radius || 0) * Math.sqrt(aspect);
-      const bin = bins[color * 9 + Math.round(alpha * 8)];
-      bin.moveTo(x + radius, y);
-      bin.arc(x, y, radius, 0, tau);
-    }
-    const colors = ["#066e60", "#168e80", "#12b39b", "#35e3bc", "#003c36"];
-    bins.forEach((path, i) => {
-      g.fillStyle = colors[Math.floor(i / 9)];
-      g.globalAlpha = (i % 9) / 8;
-      g.fill(path);
+  hero.addEventListener("pointermove", e => {
+    if (paused || !visible) return;
+    px = e.clientX;
+    py = e.clientY;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(point);
+  }, {passive: true});
+  for (const event of ["pointerleave", "pointercancel", "pointerup"]) {
+    hero.addEventListener(event, () => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      send({type: "pointer", x: 0, y: 0, inside: false});
     });
-    g.globalAlpha = 1;
   }
-  function tick(now) {
-    frame = requestAnimationFrame(tick);
-    const dt = last === null ? 0 : now - last;
-    if (last !== null && dt < (mobile ? 39 : 31)) return;
-    elapsed += Math.min(dt, 80) / 1000;
-    last = now;
-    strength += ((hover ? 1 : 0) - strength) * 0.28;
-    draw();
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    last = null;
-    toggle.hidden = false;
-    toggle.setAttribute(
-      "aria-label",
-      paused ? "Play animation" : "Pause animation",
-    );
-    toggle.title = toggle.getAttribute("aria-label");
-    toggle.innerHTML =
-      '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="' +
-      (paused ? "M4 2L14 8L4 14Z" : "M4 2H7V14H4ZM9 2H12V14H9Z") +
-      '"/></svg>';
-    if (!paused && visible && !document.hidden)
-      frame = requestAnimationFrame(tick);
-  }
-  function resize() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight;
-    if (!w || !h) return;
-    mobile = w < 520;
-    const ratio = Math.min(2, devicePixelRatio * 1.25);
-    stillPortrait = false;
-    canvas.width = Math.round(w * ratio);
-    canvas.height = Math.round(h * ratio);
-    prepare();
-    draw();
-  }
-  hero.addEventListener(
-    "pointermove",
-    (e) => {
-      if (paused || !visible) return;
-      const r = canvas.getBoundingClientRect();
-      mx = ((e.clientX - r.left) * 680) / r.width;
-      my = ((e.clientY - r.top) * 460) / r.height;
-      hover = mx >= 0 && mx <= 680 && my >= 0 && my <= 460;
-    },
-    { passive: true },
-  );
-  for (const event of ["pointerleave", "pointercancel", "pointerup"])
-    hero.addEventListener(event, () => (hover = false));
   toggle.onclick = () => {
     paused = !paused;
-    hover = false;
     sync();
   };
   motion.addEventListener("change", () => {
     paused = motion.matches;
-    hover = false;
-    strength = 0;
-    elapsed = 0;
-    draw();
+    send({type: "reset"});
     sync();
   });
   document.addEventListener("visibilitychange", sync);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(canvas);
-  new ResizeObserver(resize).observe(canvas);
-  if (img)
-    img
-      .decode()
-      .then(() => {
-        portrait = samplePortrait();
-        resize();
-      })
-      .catch(() => {
-        portrait = [];
-      });
 }
 if ($(".hero canvas")) startWave($(".hero canvas"));
 $(".menu").onclick = () =>
