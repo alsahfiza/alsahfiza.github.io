@@ -40,7 +40,17 @@ layout: portfolio
     values = column_data.astype(<i>str</i>)
     valid = values.str.fullmatch(<u>r"[0-9]{10}"</u>)
     <b>return</b> (~valid).sum()</code><span class="terminal">❯ <i>validate_id</i>(sample_ids)<br><strong>2</strong></span></span>
-{% else %}<img src="{{ art | relative_url | escape }}" alt="{{ page.title | escape }}">{% endif %}
+{% else %}
+{% assign dimensions = site.data.card_sizes[art] %}
+{% assign thumbs = site.data.thumbnails[art] %}
+{% assign large = site.data.project_previews[art] %}
+<img src="{{ art | relative_url | escape }}" alt="{{ page.title | escape }}" fetchpriority="high"
+  {% if dimensions %}width="{{ dimensions[0] }}" height="{{ dimensions[1] }}"{% endif %}
+  {% if thumbs %}
+  srcset="{% for item in thumbs %}{{ item[1] | relative_url | escape }} {{ item[0] }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% if large %}, {{ large[1] | relative_url | escape }} {{ large[0] }}w{% endif %}"
+  sizes="(max-width: 735px) 78vw, (max-width: 900px) 568px, (max-width: 950px) 41vw, (max-width: 1442px) 39vw, 555px"
+  {% endif %}>
+{% endif %}
 <span class="expand" data-glyph="zoom"></span></button>
 </div>
 {% if study.facts %}<div class="facts">{% for fact in study.facts %}<div class="fact"><span data-glyph="{{ fact[0] }}"></span><div><b>{{ fact[1] }}</b><span>{{ fact[2] }}</span></div></div>{% endfor %}</div>{% endif %}
@@ -56,7 +66,7 @@ layout: portfolio
 {% if study.style %}<details class="full"><summary>{% if product == 'Python' %}Technical write-up &amp; code{% else %}Full report notes{% endif %}</summary>{% endif %}
 <article>
 {% unless study.style %}<h2>Project overview</h2>{% assign intro = page.description | markdownify | strip_html | strip %}{% assign body_start = content | strip_html | strip | slice: 0, intro.size %}{% if intro != body_start %}{{ page.description | markdownify }}{% endif %}{% endunless %}
-{{ content }}
+{{ content | replace: '<img src="/images/', '<img loading="lazy" decoding="async" src="/images/' }}
 </article>
 {% if study.style %}</details>{% endif %}
 </div>

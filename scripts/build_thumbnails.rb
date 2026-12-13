@@ -7,6 +7,7 @@ require "uri"
 out = "assets/img/cards"
 FileUtils.mkdir_p(out)
 cards = {}
+previews = {}
 sizes = {}
 Dir.glob("{_posts,_powerbi,_tableau}/*.{md,html,markdown}").sort.each do |file|
   header = File.read(file).split(/^---\s*$/, 3)[1]
@@ -28,7 +29,19 @@ Dir.glob("{_posts,_powerbi,_tableau}/*.{md,html,markdown}").sort.each do |file|
       [w,"/"+dest]
     end
   end
+  if width > 840 && !candidates.include?([width,image])
+    w = [width,1200].min
+    dest = "#{out}/#{id}-preview-#{w}.webp"
+    system("magick",src,"-resize","#{w}x>","-strip","-quality","90",dest,exception:true)
+    if File.size(dest) < File.size(src)
+      previews[image] = [w,"/"+dest]
+    else
+      File.delete(dest)
+      previews[image] = [width,image]
+    end
+  end
   cards[image] = candidates.sort.to_h unless candidates.all? { |_,v| v == image }
 end
 File.write("_data/thumbnails.yml",cards.sort.to_h.to_yaml)
 File.write("_data/card_sizes.yml",sizes.sort.to_h.to_yaml)
+File.write("_data/project_previews.yml",previews.sort.to_h.to_yaml)
