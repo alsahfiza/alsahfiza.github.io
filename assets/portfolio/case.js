@@ -35,7 +35,7 @@
       (key === "tableau"
         ? "#286399"
         : key === "python"
-          ? "#605198"
+          ? "#21517a"
           : "currentColor") +
       '" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
       shape +

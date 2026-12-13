@@ -7,7 +7,7 @@
 .data-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-color: #978bbd var(--wash);
+  scrollbar-color: #71869c var(--wash);
 }
 .data-scroll:focus-visible {
   outline-offset: -3px;
@@ -26,26 +26,26 @@
   padding: 10px 14px;
   text-align: start;
   border: none;
-  border-bottom: 1px solid #e9e9ef;
+  border-bottom: 1px solid #e2e8f0;
   max-width: 32ch;
   overflow-wrap: anywhere;
 }
 .data-scroll .data-value {white-space: nowrap}
 .data-scroll thead th {
-  background: #f6f5fa;
+  background: #eaf1f8;
   white-space: nowrap;
 }
 .data-scroll tbody tr:last-child > * {
   border-bottom: 0;
 }
-.data-scroll tbody tr:hover {background: #faf9fd}
+.data-scroll tbody tr:hover {background: #f7f9fc}
 .data-tools {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 6px 10px 6px 14px;
   background: var(--wash);
-  color: #4a397e;
+  color: #193e63;
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -55,7 +55,7 @@
   width: 44px;
   height: 44px;
   background: white;
-  border: 1px solid #d9d3eb;
+  border: 1px solid #c6d7e6;
   font-size: 20px;
   border-radius: 9px;
 }

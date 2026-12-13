@@ -40,9 +40,9 @@
     ctx.drawImage(image, (image.naturalWidth-side)/2, (image.naturalHeight-side)/2,
       side, side, 0, 0, n, n);
     const data = ctx.getImageData(0, 0, n, n).data;
-    ctx.fillStyle = "#f3f9f5";
+    ctx.fillStyle = "#f7f9fc";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#005446";
+    ctx.fillStyle = "#103960";
     for (let i = 0; i < n*n; i++) {
       const j = i*4;
       const tone = 1 - (data[j]*0.22 + data[j+1]*0.68 + data[j+2]*0.1)/255;

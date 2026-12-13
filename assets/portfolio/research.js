@@ -4,7 +4,7 @@
   const ctx = q("#mesh").getContext("2d");
   if (ctx) {
     ctx.scale(2, 2);
-    ctx.strokeStyle = "#11816a16";
+    ctx.strokeStyle = "#005d7016";
     ctx.lineWidth = 0.7;
     for (let x = 55; x < 600; x += 55) {
       ctx.beginPath();
@@ -39,9 +39,9 @@
       const t = (z + 230) / 475;
       ctx.fillStyle =
         "rgba(0," +
-        Math.floor(142 - 52 * t) +
+        Math.floor(155 - 97 * t) +
         "," +
-        Math.floor(125 - 46 * t) +
+        Math.floor(165 - 65 * t) +
         "," +
         (0.23 + 0.73 * t) +
         ")";
@@ -55,7 +55,7 @@
       [550, 250],
       [165, 360],
     ]) {
-      ctx.fillStyle = "#549f92";
+      ctx.fillStyle = "#368594";
       ctx.fillRect(x - 4, y, 9, 1);
       ctx.fillRect(x, y - 4, 1, 9);
     }

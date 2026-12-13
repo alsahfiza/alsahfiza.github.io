@@ -15,7 +15,7 @@ const icon = (k) =>
   '"/></svg>';
 all("[data-i]").forEach((i) => (i.outerHTML = icon(i.dataset.i)));
 function startWave(canvas) {
-  const url = "/assets/portfolio/wave.js?v=1";
+  const url = "/assets/portfolio/wave.js?v=2";
   const hero = canvas.closest(".hero");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = $("#motion");

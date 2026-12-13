@@ -125,7 +125,7 @@ function createWave(canvas) {
       k = end;
     }
   }
-  const colors = ["#066e60", "#168e80", "#12b39b", "#35e3bc", "#003c36"];
+  const colors = ["#103960", "#08647b", "#008e91", "#00c9a7", "#0b1f3a"];
   let stillPortrait = false;
   function draw() {
     // The portrait is identical throughout the hold unless the pointer moves.

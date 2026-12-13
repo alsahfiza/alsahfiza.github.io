@@ -11,10 +11,10 @@ header nav a[href="/#projects"]:after {
   right: 0;
 }
 .study {
-  --muted: #4b635e;
-  --tint: #dfefe8;
-  --accent: #007963;
-  --wash: #eaf5ef;
+  --muted: #475569;
+  --tint: #eaf1f8;
+  --accent: #005d70;
+  --wash: #e9f3f5;
 }
 .study.tableau {
   --tint: #e2eaf7;
@@ -22,9 +22,9 @@ header nav a[href="/#projects"]:after {
   --wash: #eef4fb;
 }
 .study.posts {
-  --tint: #e8e6f6;
-  --accent: #605198;
-  --wash: #f2f0fb;
+  --tint: #e9f3f5;
+  --accent: #21517a;
+  --wash: #eaf1f8;
 }
 .study [data-glyph] {
   display: inline-flex;
@@ -96,7 +96,7 @@ header nav a[href="/#projects"]:after {
 .case-meta {
   flex-wrap: wrap;
   gap: 12px;
-  color: #49605b;
+  color: #475569;
   font-size: 13px;
 }
 .case-meta > span:last-child:before {
@@ -150,7 +150,7 @@ header nav a[href="/#projects"]:after {
   min-width: 0;
   background-color: var(--tint);
   background-image:
-    radial-gradient(circle at center, #2b715421 0.84px, transparent 0.98px),
+    radial-gradient(circle at center, #005d7021 0.84px, transparent 0.98px),
     linear-gradient(140deg, #ffffff55, transparent);
   background-size:
     15px 15px,
@@ -164,8 +164,8 @@ header nav a[href="/#projects"]:after {
   max-height: 83%;
   object-fit: contain;
   box-shadow:
-    0 20px 38px -10px #162b2b54,
-    0 3px 8px #183c3521;
+    0 20px 38px -10px #0b1f3a54,
+    0 3px 8px #0b1f3a21;
   border-radius: 8px;
   transition: transform 0.35s;
 }
@@ -187,7 +187,7 @@ header nav a[href="/#projects"]:after {
   color: var(--ink);
   width: 38px;
   height: 38px;
-  box-shadow: 0 3px 7px #143c3921;
+  box-shadow: 0 3px 7px #10234221;
 }
 .editor {
   background: #182235;
@@ -299,13 +299,13 @@ header nav a[href="/#projects"]:after {
   line-height: 1.5;
   padding: 10px 14px;
   color: var(--muted);
-  border-left: 2px solid #e3ece8;
+  border-left: 2px solid #d6e1eb;
 }
 .outline a[aria-current],
 .outline a:hover {
   color: var(--teal);
   border-color: var(--teal);
-  background: linear-gradient(90deg, #eef7f2, transparent);
+  background: linear-gradient(90deg, #edf5fb, transparent);
   font-weight: 700;
 }
 .return {
@@ -337,7 +337,7 @@ header nav a[href="/#projects"]:after {
 .story article > p {
   font-size: 17px;
   line-height: 1.8;
-  color: #40544f;
+  color: #475569;
   overflow-wrap: anywhere;
 }
 .story p {
@@ -395,7 +395,7 @@ header nav a[href="/#projects"]:after {
 }
 .plothead div {
   display: flex;
-  background: #f1f4f3;
+  background: #eaf1f8;
   border-radius: 9px;
   padding: 4px;
 }
@@ -407,7 +407,7 @@ header nav a[href="/#projects"]:after {
 }
 .plothead button[aria-pressed="true"] {
   background: white;
-  box-shadow: 0 1px 4px #0b43341e;
+  box-shadow: 0 1px 4px #1023421e;
   color: var(--accent);
   font-weight: bold;
 }
@@ -513,7 +513,7 @@ header nav a[href="/#projects"]:after {
   width: 36px;
 }
 .viewer::backdrop {
-  background: #0b211fd6;
+  background: #071629d6;
 }
 .pan {
   max-height: 74dvh;
@@ -842,7 +842,7 @@ header nav a[href="/#projects"]:after {
     overscroll-behavior:contain;
     background:white;
     border:1px solid var(--line);
-    box-shadow:0 12px 32px #1026231c;
+    box-shadow:0 12px 32px #0b1f3a1c;
     border-radius:12px;
   }
   .expanded .outline {display:block}
