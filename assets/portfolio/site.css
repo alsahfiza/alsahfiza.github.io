@@ -420,9 +420,40 @@ footer .row {
   height: auto;
   padding-top: 26px;
 }
-footer .buttons {
-  flex-wrap: wrap;
-  gap: 20px;
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+.social-links a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+}
+.social-links a:is(:hover, :focus-visible) {
+  color: #8be0c5;
+  border-color: currentColor;
+  background: #8be0c512;
+  outline-color: currentColor;
+}
+.social-links a:is(:hover, :focus-visible)::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  background: #e2f4ec;
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  footer .row { row-gap: 24px; }
+  .social-links { order: -1; width: 100%; }
 }
 #filters {
   display: flex;
