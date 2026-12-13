@@ -14,6 +14,10 @@ layout: portfolio
 {% assign next_url = following.url %}
 {% assign prev_url = previous.url %}
 <link rel="stylesheet" href="/assets/portfolio/case.css?v=2">
+{% if page.collection == "posts" %}
+<link rel="stylesheet" href="/assets/portfolio/reading.css">
+<script defer src="/assets/portfolio/reading.js"></script>
+{% endif %}
 <div class="study {{ page.collection }}">
 <div class="wrap">
 <div class="casebar">
