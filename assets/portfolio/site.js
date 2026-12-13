@@ -165,14 +165,19 @@ function startWave(canvas) {
       k = end;
     }
   }
+  let stillPortrait = false;
   function draw() {
+    // The portrait is identical throughout the hold unless the pointer moves.
+    const time = elapsed % 18;
+    const still = portrait.length > 0 && time >= 11 && time <= 14 && strength <= 0.001;
+    if (still && stillPortrait) return;
+    stillPortrait = still;
     g.setTransform(canvas.width / 680, 0, 0, canvas.height / 460, 0, 0);
     g.clearRect(0, 0, 680, 460);
     drawGrid(g);
     const phase = (tau * elapsed) / 6,
       s = Math.sin(phase),
       c = Math.cos(phase);
-    const time = elapsed % 18;
     // Gather for two seconds, hold for three, then return to the wave.
     const morph = portrait.length
       ? smooth((time - 9) / 2) * (1 - smooth((time - 14) / 2))
@@ -266,6 +271,7 @@ function startWave(canvas) {
     if (!w || !h) return;
     mobile = w < 520;
     const ratio = Math.min(2, devicePixelRatio * 1.25);
+    stillPortrait = false;
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
     prepare();

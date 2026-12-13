@@ -1,0 +1,100 @@
+---
+"/assets/powerbi/Adventure_Works.png":
+  480: "/assets/img/cards/be393f5143f9-480.webp"
+  840: "/assets/img/cards/be393f5143f9-840.webp"
+"/assets/powerbi/Adventure_Works_Revenue.png":
+  480: "/assets/img/cards/2900987b9769-480.webp"
+  840: "/assets/img/cards/2900987b9769-840.webp"
+"/assets/powerbi/Adventure_Works_Sales.png":
+  480: "/assets/img/cards/862f929faebf-480.webp"
+  840: "/assets/img/cards/862f929faebf-840.webp"
+"/assets/powerbi/Adventure_Works_data_story.png":
+  480: "/assets/img/cards/d52de5398c02-480.webp"
+  840: "/assets/img/cards/d52de5398c02-840.webp"
+"/assets/powerbi/Adventure_Works_kpi.png":
+  480: "/assets/img/cards/150d61b7be4f-480.webp"
+  840: "/assets/img/cards/150d61b7be4f-840.webp"
+"/assets/powerbi/Coffee Quality Analysis.png":
+  480: "/assets/img/cards/36e0e023bd86-480.webp"
+  840: "/assets/img/cards/36e0e023bd86-840.webp"
+"/assets/powerbi/E-Commerce Sales.png":
+  480: "/assets/img/cards/f103583ac9d1-480.webp"
+  840: "/assets/img/cards/f103583ac9d1-840.webp"
+"/assets/powerbi/E-commerce_Customer_Insights.png":
+  480: "/assets/img/cards/8d574b4add94-480.webp"
+  840: "/assets/img/cards/8d574b4add94-840.webp"
+"/assets/powerbi/HR_Dashboard_Data.png":
+  480: "/assets/img/cards/a6552b50c5c6-480.webp"
+  840: "/assets/img/cards/a6552b50c5c6-840.webp"
+"/assets/powerbi/Insurance.png":
+  480: "/assets/img/cards/380d8c33fe6f-480.webp"
+  840: "/assets/img/cards/380d8c33fe6f-840.webp"
+"/assets/powerbi/Pharmaceutical Sales.png":
+  480: "/assets/img/cards/29dbd0eee999-480.webp"
+  840: "/assets/img/cards/29dbd0eee999-840.webp"
+"/assets/powerbi/Proprty_Rent.png":
+  480: "/assets/img/cards/31fdbdb8f144-480.webp"
+  840: "/assets/img/cards/31fdbdb8f144-840.webp"
+"/assets/powerbi/SaudiPopulation.png":
+  480: "/assets/img/cards/e73841e62091-480.webp"
+  840: "/assets/img/cards/e73841e62091-840.webp"
+"/assets/powerbi/Student_statistics.png":
+  480: "/assets/img/cards/1774d72fdd97-480.webp"
+  840: "/assets/img/cards/1774d72fdd97-840.webp"
+"/assets/powerbi/Tailwind_Traders_Profit.png":
+  480: "/assets/img/cards/bb0223075a4a-480.webp"
+  840: "/assets/img/cards/bb0223075a4a-840.webp"
+"/assets/powerbi/Tailwind_Traders_Sales.png":
+  480: "/assets/img/cards/36f7d6807d21-480.webp"
+  840: "/assets/img/cards/36f7d6807d21-840.webp"
+"/assets/powerbi/Zomato.png":
+  480: "/assets/img/cards/c8174a990cd3-480.webp"
+  840: "/assets/img/cards/c8174a990cd3-840.webp"
+"/assets/projects/Human Resources Data Analysis.webp":
+  480: "/assets/img/cards/8d23c07c297a-480.webp"
+  896: "/assets/projects/Human Resources Data Analysis.webp"
+"/assets/projects/Metastatic-Cancer.webp":
+  480: "/assets/img/cards/318685dbac2e-480.webp"
+  840: "/assets/img/cards/318685dbac2e-840.webp"
+"/assets/projects/SentimentAnalysis.webp":
+  480: "/assets/img/cards/1322addc4f14-480.webp"
+  840: "/assets/img/cards/1322addc4f14-840.webp"
+"/assets/projects/Student.webp":
+  480: "/assets/img/cards/2422a7bb7bf7-480.webp"
+  840: "/assets/img/cards/2422a7bb7bf7-840.webp"
+"/assets/projects/United Data Scientists Union.webp":
+  480: "/assets/img/cards/e1fa0d2bf915-480.webp"
+  840: "/assets/img/cards/e1fa0d2bf915-840.webp"
+"/assets/projects/WomenClothing.webp":
+  480: "/assets/img/cards/81f1d8852db9-480.webp"
+  840: "/assets/img/cards/81f1d8852db9-840.webp"
+"/assets/projects/bike-sharing.webp":
+  480: "/assets/img/cards/d0f8759fb653-480.webp"
+  840: "/assets/img/cards/d0f8759fb653-840.webp"
+"/assets/projects/face_data.webp":
+  480: "/assets/img/cards/a3421cba9ae5-480.webp"
+  840: "/assets/img/cards/a3421cba9ae5-840.webp"
+"/assets/projects/landmark-pic.webp":
+  480: "/assets/img/cards/0563c7d46f35-480.webp"
+  840: "/assets/img/cards/0563c7d46f35-840.webp"
+"/assets/projects/tvscript.webp":
+  480: "/assets/img/cards/9d970245843d-480.webp"
+  840: "/assets/img/cards/9d970245843d-840.webp"
+"/assets/tableau/Comparative_Study_of_Countries.png":
+  480: "/assets/img/cards/85766b359d16-480.webp"
+  840: "/assets/img/cards/85766b359d16-840.webp"
+"/assets/tableau/Customer Analysis.png":
+  480: "/assets/img/cards/015d28a4a7f5-480.webp"
+  840: "/assets/img/cards/015d28a4a7f5-840.webp"
+"/assets/tableau/Dow Jones Technical Analysis.png":
+  480: "/assets/img/cards/5e0149365dee-480.webp"
+  840: "/assets/img/cards/5e0149365dee-840.webp"
+"/assets/tableau/Regional Sales Metrics.png":
+  480: "/assets/img/cards/131136c35704-480.webp"
+  840: "/assets/img/cards/131136c35704-840.webp"
+"/assets/tableau/Sales Performance Analysis Dashboard.png":
+  480: "/assets/img/cards/2a228484d4c8-480.webp"
+  840: "/assets/img/cards/2a228484d4c8-840.webp"
+"/assets/tableau/identifying-best-restaurants-tableau.png":
+  480: "/assets/img/cards/520898c36ad7-480.webp"
+  840: "/assets/img/cards/520898c36ad7-840.webp"
