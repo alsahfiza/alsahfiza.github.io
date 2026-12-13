@@ -1,0 +1,77 @@
+.explore-head,.timeline-title,.tools,.resultbar,.types,.lookup,.modes,.years {
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.explore-head {padding-block:clamp(48px,5vw,80px);gap:5%}
+.explore-head h1 {font-size:clamp(42px,5.65vw,86px)}
+.explore-head p {font-size:clamp(16px,1.3vw,19px);max-width:550px;color:#49645f;margin-top:18px}
+.timeline {width:39%;flex-shrink:0}
+#allYears {font-size:13px;font-weight:bold;color:var(--teal)}
+#allYears:disabled {cursor:default;color:#506760}
+.years {align-items:stretch;gap:4px;height:165px;margin-top:10px;background:repeating-linear-gradient(to top,transparent 0 29px,#dce7e0 29px 30px)}
+.years button {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;border-radius:7px;font-size:13px;color:#355650}
+.years b {font-size:13px;color:var(--teal);padding-bottom:4px}
+.years i {width:54%;max-width:38px;background:radial-gradient(circle,#007963 1.85px,transparent 2.15px) center bottom/6px 6px}
+.years span {height:29px;padding-top:6px}
+.years button:hover,.years [aria-pressed=true] {background:#d6eee5}
+.years [aria-pressed=true] i {background:#007963;border-radius:4px 4px 0 0}
+.results {background:white;padding-top:32px;min-height:60vh}
+.types {gap:6px}
+.types button,.lookup,.modes button,.resultbar select {font-size:14px;border-radius:9px;padding:10px 14px;border:1px solid var(--line);background:white;font-family:inherit;color:var(--ink)}
+.types span {font-size:12px;margin-left:6px;opacity:.8}
+.types [aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+.lookup {width:min(32%,310px);justify-content:start;color:#47635d}
+.lookup input {min-width:0;width:100%;outline:none}
+.lookup:focus-within {outline:2px solid var(--teal)}
+.resultbar {margin:24px 0 20px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+#total {margin-right:auto;font-weight:bold}
+.resultbar select {padding:7px;cursor:pointer;font-size:13px}
+.modes {gap:4px}
+.modes button {padding:8px;border-color:transparent;display:flex}
+.modes button[aria-pressed=true] {background:#e2f4ec;color:var(--teal)}
+.modes svg {width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none}
+.explorer .card[data-rank] {order:0}
+.explorer .cover {aspect-ratio:1.7}
+.explorer .cover img {position:absolute;height:84%;object-fit:contain;box-shadow:none}
+.explorer .cover .code {font-size:clamp(8px,.78vw,12px)}
+.gallery.as-list {display:block}
+.gallery.as-list .card:not([hidden]) {display:grid;grid-template-columns:108px 1fr 175px;align-items:center;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.as-list .cover {grid-area:1/1;border-radius:7px}
+.as-list .code {font-size:3px!important}
+.as-list .tags {grid-area:1/3;margin:0}
+.as-list h3 {grid-area:1/2;justify-content:start;font-size:19px}
+.as-list p {display:none}
+.empty {font-size:26px;margin:48px 0 20px}
+@media(max-width:960px){
+ .tools,.explore-head {flex-direction:column;align-items:stretch;gap:24px}
+ .timeline,.lookup {width:100%}
+ .types {justify-content:start}
+ .years {height:152px}
+ .tools {gap:12px}
+ .lookup {order:-1}
+ .explorer .gallery:not(.as-list) {grid-template-columns:repeat(2,1fr)}
+ .explorer .cover .code {font-size:1.2vw}
+}
+@media(max-width:650px){
+ .explore-head {padding-block:32px}
+ .explore-head h1 {font-size:10vw;margin-top:12px}
+ .explore-head p {margin-top:12px}
+ .years button {font-size:11px}
+ .types {display:grid;grid-template-columns:auto auto auto auto;gap:4px;justify-content:stretch}
+ .types button {font-size:12px;padding:8px 2px}
+ .types span {display:block;margin:0;font-size:11px}
+ .resultbar {gap:4px;margin:16px 0;font-size:12px}
+ .resultbar select {font-size:12px;padding:6px 2px}
+ .results {padding-top:18px}
+ .explorer .gallery:not(.as-list) {grid-template-columns:1fr}
+ .explorer .cover .code {font-size:2.6vw}
+ .gallery.as-list .card:not([hidden]) {grid-template-columns:76px 1fr;gap:6px 12px}
+ .as-list .cover {grid-area:1/1/3/2}
+ .as-list .tags {grid-area:1/2;font-size:10px}
+ .as-list h3 {grid-area:2/2;font-size:16px}
+ .as-list h3 svg {display:none}
+}
+.explore-head .year-note {font-size:13px;line-height:1.5;margin-top:12px}
+.explorer .year-label {grid-column:1/-1;display:flex;align-items:center;gap:18px;font-size:26px;color:var(--teal);margin:8px 0 -20px}
+.year-label:after {content:"";height:1px;background:var(--line);flex:1}
+.explorer .as-list .year-label {margin:24px 0 4px}
+.gallery.as-list .tags {line-height:1.6}

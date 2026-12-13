@@ -17,7 +17,7 @@ layout: portfolio
 <div class="study {{ page.collection }}">
 <div class="wrap">
 <div class="casebar">
-<a href="/#all"><span data-glyph="back"></span> All projects</a>
+<a href="/projects/"><span data-glyph="back"></span> All projects</a>
 <div><a href="{{ prev_url | relative_url | escape }}" aria-label="Previous project" title="{{ previous.title | escape }}"><span data-glyph="left"></span></a><span>{{ position | prepend: '0' | slice: -2, 2 }} / {{ gallery.size }}</span><a href="{{ next_url | relative_url | escape }}" aria-label="Next project" title="{{ following.title | escape }}"><span data-glyph="right"></span></a></div>
 </div>
 <div class="opening">
@@ -62,7 +62,7 @@ layout: portfolio
 </div>
 </div>
 </div></div>
-<div class="wrap endcase"><a href="/#all"><span data-glyph="back"></span> All projects</a><a href="{{ next_url | relative_url | escape }}"><small>Next project →</small><b>{{ following.title | escape }}</b></a></div>
+<div class="wrap endcase"><a href="/projects/"><span data-glyph="back"></span> All projects</a><a href="{{ next_url | relative_url | escape }}"><small>Next project →</small><b>{{ following.title | escape }}</b></a></div>
 <dialog class="viewer" aria-label="Project preview"><div><b>{{ page.title | escape }}</b><button type="button" aria-label="Close preview">×</button></div><div class="pan"><img src="{% if study.style == 'validation' %}/images/ExcelValidationTool/Excel%20Validation%20Tool.png{% else %}{{ art | relative_url | escape }}{% endif %}" alt="{{ page.title | escape }}" loading="lazy"></div></dialog>
 </div>
 <script defer src="/assets/portfolio/case.js"></script>

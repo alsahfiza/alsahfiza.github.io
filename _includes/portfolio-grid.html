@@ -19,49 +19,7 @@
 </div>
 <noscript><p><a href="/posts/">Data Science</a> · <a href="/powerbi/">Power BI</a> · <a href="/tableau/">Tableau</a></p></noscript>
 <div class="grid" id="cards">
-{% for item in portfolio_items %}
-  {% assign group = "Data Science" %}
-  {% if item.collection == "powerbi" %}{% assign group = "Power BI" %}
-  {% elsif item.collection == "tableau" %}{% assign group = "Tableau" %}{% endif %}
-  {% assign photo = item.image.path | default: item.image %}
-  {% assign label = item.title %}
-  {% assign summary = "" %}
-  {% assign rank = "" %}
-  {% case photo %}
-    {% when "/assets/powerbi/Student_statistics.png" %}
-      {% assign rank = "1" %}
-      {% assign label = "Saudi University Enrollment" %}
-      {% assign summary = "Admissions, enrollment and graduation trends across eight years of Saudi higher education." %}
-    {% when "/assets/projects/ExcelValidationTool_2.webp" %}
-      {% assign rank = "2" %}
-      {% assign label = "Data Validation Toolkit" %}
-      {% assign summary = "A desktop tool that checks Excel records against custom rules and exports error reports." %}
-    {% when "/assets/powerbi/Proprty_Rent.png" %}
-      {% assign rank = "3" %}
-      {% assign label = "Property Rental Analytics" %}
-      {% assign summary = "An interactive look at rental income and performance across properties." %}
-  {% endcase %}
-  {% assign target = item.url | relative_url %}
-  {% if target == "/powerbi/Tailwind_Traders_Profit" %}{% assign target = target | append: ".html" %}{% endif %}
-  <a class="card" href="{{ target | escape }}" data-category="{{ group }}" data-rank="{{ rank }}"
-     data-search="{{ label | escape }} {{ item.title | escape }} {{ group }} {{ item.date | date: '%Y' }} {{ item.tags | join: ' ' | escape }} {{ item.description | strip_html | escape }}"
-     {% if page.layout == "home" and rank == "" %}hidden{% elsif category != "All" and group != category %}hidden{% endif %}>
-    <div class="cover">
-    {% if rank == "2" %}<div class="code" aria-hidden="true"><div><span>●●●</span>   validation.py</div><b>import</b> pandas <b>as</b> pd
-
-<b>def</b> <i>validate</i>(records, rules):
-    errors = check(records, rules)
-    <b>return</b> errors
-
-<i>export_report</i>(errors)</div>{% else %}
-      <img alt="" loading="lazy" src="{{ photo | relative_url | escape }}">
-    {% endif %}
-    </div>
-    <div class="tags">{% if rank == "2" %}Python · Excel{% else %}{{ group }} · {{ item.date | date: "%Y" }}{% endif %}</div>
-    <h3>{{ label | escape }}<i data-i="ne"></i></h3>
-    {% if summary != "" %}<p>{{ summary }}</p>{% endif %}
-  </a>
-{% endfor %}
+{% include project-cards.html %}
 </div>
 <p hidden id="empty">No matching projects. Try another search or category.</p>
 </div></section>

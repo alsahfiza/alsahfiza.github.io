@@ -1,0 +1,106 @@
+(() => {
+  const root = document.querySelector(".explorer");
+  const find = s => root.querySelector(s);
+  const gallery = find(".gallery");
+  const cards = Array.from(gallery.children);
+  const types = [...root.querySelectorAll("[data-type]")];
+  const modes = [...root.querySelectorAll(".modes button")];
+  const input = find("input");
+  const select = find("select");
+  const reset = find("#resetArchive");
+  const params = new URLSearchParams(location.search);
+  const valid = types.some(b => b.dataset.type === params.get("type"));
+  let type = valid ? params.get("type") : root.dataset.start;
+  let list = params.get("view") === "list";
+  input.value = params.get("q") || "";
+  select.value = params.get("sort") || "newest";
+  if (!select.value) select.value = "newest";
+  const values = cards.map(c => Number(c.dataset.year));
+  const first = Math.min(...values);
+  const last = Math.max(...values);
+  const years = [];
+  let year = "";
+  for (let y = first; y <= last; y++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.year = String(y);
+    btn.innerHTML = '<b></b><i></i><span>' + y + '</span>';
+    btn.onclick = () => {
+      year = year === btn.dataset.year ? "" : btn.dataset.year;
+      render();
+    };
+    find(".years").append(btn);
+    years.push(btn);
+  }
+  if (years.some(b => b.dataset.year === params.get("year"))) year = params.get("year");
+  const normalize = s => s.toLowerCase().replace(/[-_]/g, " ").replace(/power\s*bi/g,"powerbi");
+  const index = new Map(cards.map(c => [c,normalize(c.dataset.search)]));
+  function render(sync = true) {
+    const dashboard = type === "Power BI" || type === "Tableau";
+    if (dashboard && year && Number(year) < 2020) year = "";
+    years.forEach(b => b.hidden = dashboard && Number(b.dataset.year) < 2020);
+    const words = normalize(input.value).trim().split(/\s+/);
+    const matches = cards.filter(c => words.every(w => index.get(c).includes(w)));
+    const inYear = c => !year || c.dataset.year === year;
+    types.forEach(b => {
+      const t = b.dataset.type;
+      b.setAttribute("aria-pressed", type === t);
+      b.querySelector("span").textContent = matches.filter(c =>
+        inYear(c) && (t === "All" || t === c.dataset.category)).length;
+    });
+    const group = matches.filter(c => type === "All" || c.dataset.category === type);
+    const counts = years.map(b => group.filter(c => c.dataset.year === b.dataset.year).length);
+    years.forEach((b,i) => {
+      const n = counts[i];
+      b.querySelector("b").textContent = n;
+      b.querySelector("i").style.height = (n * 88 / Math.max(1,...counts)) + "px";
+      b.setAttribute("aria-label", b.dataset.year + ", " + n + (n === 1 ? " project" : " projects"));
+      b.setAttribute("aria-pressed", year === b.dataset.year);
+    });
+    find("#allYears").textContent = year ? "Clear year ×" : "All years";
+    find("#allYears").disabled = !year;
+    const shown = group.filter(inYear);
+    shown.sort((a,b) => b.dataset.year - a.dataset.year);
+    if (select.value === "oldest") shown.reverse();
+    if (select.value === "title") shown.sort((a,b) =>
+      a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent,"en"));
+    for (const card of cards) card.hidden = !shown.includes(card);
+    gallery.querySelectorAll(".year-label").forEach(el => el.remove());
+    const fragment = document.createDocumentFragment();
+    let previous;
+    for (const card of shown) {
+      if (previous !== card.dataset.year && select.value !== "title") {
+        previous = card.dataset.year;
+        const heading = document.createElement("h2");
+        heading.className = "year-label";
+        heading.textContent = previous;
+        fragment.append(heading);
+      }
+      fragment.append(card);
+    }
+    gallery.append(fragment);
+    gallery.classList.toggle("as-list", list);
+    modes.forEach((b,i) => b.setAttribute("aria-pressed", list === Boolean(i)));
+    find("#total").textContent = shown.length + (shown.length === 1 ? " project" : " projects") +
+      (year ? " · " + year : "");
+    find(".empty").hidden = reset.hidden = Boolean(shown.length);
+    if (sync) {
+      const state = new URLSearchParams();
+      if (type !== root.dataset.start) state.set("type", type);
+      if (year) state.set("year",year);
+      if (input.value) state.set("q",input.value);
+      if (list) state.set("view","list");
+      if (select.value !== "newest") state.set("sort",select.value);
+      const url = new URL(location.href);
+      url.search = state.toString();
+      if (location.protocol !== "file:") history.replaceState(null,"",url);
+    }
+  }
+  types.forEach(b => b.onclick = () => { type = b.dataset.type; render(); });
+  modes.forEach((b,i) => b.onclick = () => { list = Boolean(i); render(); });
+  input.oninput = select.onchange = () => render();
+  find("#allYears").onclick = () => { year = ""; render(); };
+  reset.onclick = () => { year = input.value = ""; type = "All"; render(); input.focus(); };
+  render(false);
+  for (const s of [".timeline",".tools",".resultbar"]) find(s).hidden = false;
+})();
