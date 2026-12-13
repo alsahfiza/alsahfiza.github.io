@@ -18,35 +18,15 @@ links:
     url:     https://app.powerbi.com/view?r=eyJrIjoiNGZkNzFkMGItMTI4NS00Y2ZmLWI0YjItNDI5YWVhZjc0YzkyIiwidCI6IjZiY2E4MzUxLTAxZDMtNDI1Mi04NWVhLWJkYThmOGQyMzViZCIsImMiOjl9
 featured:    true
 ---
-### Key Insights:
 
-1.  **Total Population:**
-	- Total population: 32.2 million
-	- Growth rate since 2010: 34.2%
-2.  **Population by Region:**
-    -   Riyadh has the highest population density with 8.59 million (16.7%).
-    -   Makkah Al-Mukarramah follows with 15.2%.
-    -   Other regions are also displayed with their respective population percentages.
+### National totals
 
-3.  **Population by Gender and Nationality:**
-    
-    -   Saudi nationals: 18.8M males, 13.4M females.
-    -   Non-Saudis: 19.7M males, 12.5M females.
-    -   Gender distribution shows 61.2% male and 38.8% female.
-   
-4.  **Age Distribution:**
-    
-    -   51.1% of the population is under 30 years.
-    -   Detailed age brackets are provided to show the distribution.
-   
-5.  **Population Growth Trends:**
-    -   Historical data from 2010 to 2022.
-    -   Distinct trends for male and female population growth over the years.
-    
-6.  **Social Status Distribution:**
-    -   Breakdown of marital status: married (34.8%), never married (28.7%), and others.
-    
-7.  **Distribution by Non-Saudi Nationalities:**
-    -   Top non-Saudi nationalities include Yemeni (18.3%), Indian (16.3%), Pakistani (15.7%), and more.
+- **Nationality** — 18.8 million Saudi citizens and 13.4 million non-Saudi residents.
+- **Sex** — 19.7 million males and 12.5 million females.
+- **Age** — 51.1% of residents were under 30.
 
-These insights are crucial for planning and development across various sectors including workforce management, infrastructure, and governmental services.
+Both the nationality and sex breakdowns add up independently to 32.2 million. A cross-tabulation would be needed to identify the number of Saudi women or non-Saudi men.
+
+### Reading the regional chart
+
+The Riyadh bar combines 16.7% and 10.0%. Makkah combines 15.2% and 9.8%, giving approximately 25.0% of the national population. These percentages use the same national denominator.

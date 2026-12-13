@@ -21,9 +21,13 @@ featured:    false
 
 **Training project using Microsoft sample data.**
 
-## Which regions gained the most order volume?
+## Did order quantity rise in every region?
 
 Order quantity increased from February to April across all three regions. The status cards show 199K shipped, 98K processing and 49K cancelled. The table separately tracks order quantity and order totals.
+
+## How I compared the figures
+
+I compared the change in units from February to April within each region and reviewed fulfillment status separately. A single order can contain several units.
 
 ## What to check next
 

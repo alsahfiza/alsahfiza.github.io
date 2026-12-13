@@ -23,6 +23,10 @@ featured:    false
 
 The dashboard covers 3,047 customers. It shows a 15.75% churn rate, a 28.19% complaint rate and an average satisfaction score of 3.02. Laptop and accessory purchases lead the preferred categories.
 
+## How I compared the figures
+
+I separated the customer base into the measures available for review. At the reported rates, about 480 customers churned and about 859 complained. Counting customers in both groups requires linked records.
+
 ## What to check next
 
 Compare churn among customers with and without complaints over the same period. Use each group’s customer count as the denominator. The overall rates do not show whether the two groups overlap.

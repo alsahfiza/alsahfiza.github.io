@@ -4,6 +4,7 @@
 {% assign examples = "0012345678,123456789,12345A7890" | split: "," %}
 {% for value in examples %}<label><span>Row {{ forloop.index }}</span><input autocomplete="off" maxlength="20" value="{{ value }}"><b></b></label>{% endfor %}
 <div class="source" aria-live="polite"></div></div></div>
+<div class="chapter" id="interpretation"><h2>Reviewing the sample</h2><p>Only the first original value passes. The second has nine digits and the third contains a letter. Import IDs as text to preserve leading zeros. Check short values against the source before adding a zero that could change someone’s ID.</p></div>
 <div class="chapter" id="method"><h2>From workbook to report</h2><p>The application checks column names before validating individual values. It then checks data types, ranges, lookup lists and date formats. A reviewer can use the column breakdown to locate recurring errors and rerun the checks on a corrected file.</p>
 <button class="btn enlarge">View application interface <span data-glyph="zoom"></span></button></div>
 <div class="chapter" id="limits"><h2>What a passing score means</h2><p>A correctly formatted ID can still refer to the wrong person. The score reflects compliance with the configured rules. Confirming identity requires a separate check against an authoritative source.</p></div>

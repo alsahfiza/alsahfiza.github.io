@@ -25,6 +25,10 @@ featured:    false
 
 The UK leads loyalty points, followed by the USA and Australia. The dashboard shows 14K in stock, a purchased quantity of 152 and median sales of $6.38K.
 
+## How I compared the figures
+
+I ranked markets by total loyalty points and kept inventory separate. Stock measures what was available at a point in time, while purchases accumulate over a period.
+
 ## What to check next
 
 Calculate points per active customer in each market before comparing engagement. A larger customer base can raise total points even when individual activity is unchanged.

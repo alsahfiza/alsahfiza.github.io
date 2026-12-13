@@ -25,6 +25,10 @@ featured:    false
 
 Revenue rose from about 0.59M in 2017 to 1.21M in 2019, then fell to about 0.60M in 2020. The dashboard shows a profit margin of 1.31% across the displayed period.
 
+## How I compared the figures
+
+I used 2017 as a baseline. The increase through 2019 was about 0.62M and the following decline was about 0.61M, leaving only about 0.01M of the initial gain.
+
 ## What to check next
 
 Check whether 2020 contains a full year of transactions. Compare the same months across years before attributing the decline to demand.

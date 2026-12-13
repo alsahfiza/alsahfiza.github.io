@@ -1,0 +1,184 @@
+Women’s Clothing E-Commerce Reviews:
+  question: What can a review predict?
+  method: I trained separate models to predict whether a shopper would recommend an item and how many stars
+    she gave it. The first task has two possible answers. The second has five.
+  finding: The recommendation model reached 89.0% accuracy. On the five-star task, the word-count model reached
+    67.3% and the embedding model reached 60.3%.
+  decision: Use the count model as the baseline for ratings. Check whether its mistakes are mostly one star
+    apart or whether it confuses the most satisfied shoppers with the least satisfied.
+Identify Metastatic Cancer:
+  question: Which tissue patches did the model miss?
+  method: I tested a classifier on small pathology images from the modified PatchCamelyon dataset. I used a
+    confusion matrix to separate missed positives from false alarms and an ROC curve to examine the trade-off.
+  finding: The model classified 84% of 1,600 evaluation images correctly. That figure combines both types of
+    error.
+  decision: For a research follow-up, compare sensitivity at fixed false-positive rates on slides held out
+    by patient. Patch accuracy alone cannot establish clinical performance.
+Determining Trade Union Status:
+  question: How well did the model generalize?
+  method: In this classroom exercise, I compared binary classifiers on a historical survey and checked the
+    neural network’s performance on unseen responses.
+  finding: Accuracy fell from 84.53% in training to 75.15% in testing, a gap of 9.38 percentage points.
+  decision: Compare each model with a majority-class baseline and report errors for both classes. Keep the
+    analysis at the survey level to protect respondents’ privacy.
+TV Script Generation:
+  question: Does lower loss mean better dialogue?
+  method: I trained a recurrent network on scripted dialogue and adjusted the learning rate while tracking
+    how well the model predicted the next token.
+  finding: Training loss fell below 3.5. The loss measures individual predictions, while readers judge whether
+    a conversation makes sense across several turns.
+  decision: Generate scenes from the same prompts at several checkpoints. Compare repeated lines, speaker changes
+    and continuity before selecting a checkpoint.
+Predicting Bike Sharing:
+  question: When does the demand forecast fail?
+  method: I reserved the final three weeks of bike rentals for testing and used the preceding period for validation.
+    This kept the model from learning from future demand.
+  finding: The network overestimated rentals around the holidays. A fleet planner following that forecast could
+    send too many bikes to stations during quieter periods.
+  decision: Compare average forecast error on holidays and regular weekdays. Test a calendar adjustment against
+    the same holdout before changing the staffing plan.
+Landmark Image Classification:
+  question: How much did transfer learning help?
+  method: I evaluated a network trained from scratch and a pretrained image classifier on the same 1,250 landmark
+    photos.
+  finding: The pretrained model identified 804 landmarks correctly, up from 399. That is 405 extra correct
+    predictions, a gain of 32.4 percentage points.
+  decision: Use transfer learning for the next prototype. Measure how often the correct location appears among
+    the top three suggestions before showing visitors a single answer.
+Sentiment Analysis Web App:
+  question: Can a web app flag negative reviews?
+  method: I trained a recurrent sentiment model on IMDb reviews, deployed it on Amazon SageMaker and connected
+    the endpoint to a web form.
+  finding: The model achieved 82.1% accuracy on the test reviews. The web form also makes it possible to check
+    how a new review travels through preprocessing and prediction.
+  decision: Review false negatives first if the goal is to surface complaints. Test on reviews from the intended
+    product category before using the model outside film reviews.
+Face Generation:
+  question: Why are some generated faces cropped?
+  method: I inspected 32 × 32 training crops alongside samples from a generative adversarial network trained
+    for 50 epochs.
+  finding: Some faces lose part of the chin at the frame edge. Cropping can remove that information before
+    the generator sees an image.
+  decision: Hold training settings constant and compare two crop sizes using the same random inputs. Count
+    incomplete faces in each batch to isolate the effect of framing.
+Human Resources Data Analysis:
+  question: Do performance scores explain departures?
+  method: I grouped employee records by departure status and compared the median and spread of performance
+    scores using box plots.
+  finding: Employees who stayed and those who left had similar median scores. The overlap makes performance
+    alone a weak basis for explaining turnover.
+  decision: Separate voluntary exits from other departures and compare employees with similar tenure. Use the
+    results to guide retention interviews at team level.
+Enhancing Student Data Analysis with Python:
+  question: How can campuses reconcile student reports?
+  method: I built a Python desktop workflow that reads a workbook, compares enrollment and graduation figures
+    by campus, and exports results to Excel and PDF.
+  finding: The two outputs serve different reviewers. Analysts can trace discrepancies in the workbook, while
+    campus leaders can review the summary without running Python.
+  decision: Before releasing a report, reconcile campus totals to the source file and confirm that each campus
+    used the same census date. Track entrants by cohort for completion analysis.
+Analyze Zomato's Business Data:
+  question: Which restaurants belong in the comparison?
+  method: I reviewed ratings and dining costs across 9,551 Zomato listings to see how useful the overall averages
+    would be for a diner choosing a restaurant.
+  finding: The mean rating was 2.67. The cost for two averaged 1,199.21 across the displayed records, but a
+    single price benchmark is difficult to interpret across currencies.
+  decision: Filter to one city and currency, check how the source encodes unrated listings, then compare median
+    prices within each cuisine.
+Coffee Quality Analysis:
+  question: Does shipment size tell us about quality?
+  method: I compared coffee volumes at the farm and company levels, then examined how flavor and aftertaste
+    scores varied together across samples.
+  finding: Fazenda Conquista accounted for 2,240 units at farm level. Ipanema Coffees recorded about 3,200
+    at company level. Ranking them together would mix individual farms with companies that can source from
+    several farms.
+  decision: Compare suppliers at the same level and review sensory scores for similar lots. Include sample
+    counts so that a single exceptional lot cannot dominate the shortlist.
+E-Commerce Sales:
+  question: Which segment accounts for most sales?
+  method: I summed the three segment values and divided each by the combined total to see how heavily the business
+    depends on consumer sales.
+  finding: Consumer accounted for 3,918 of 7,505, or 52.2%. Corporate and Home Office together accounted for
+    the remaining 3,587.
+  decision: Start the category review with Consumer. Verify how the dashboard aggregates sales and profit before
+    using these figures to estimate margins.
+Human Resources Dashboard Overview:
+  question: What kind of hiring makes up the pipeline?
+  method: I separated open positions from current headcount and grouped vacancies by contract type to estimate
+    the recruiting workload.
+  finding: Internships account for 46 of 71 openings, about 65%. The remaining positions include 12 contract
+    roles and 13 full-time roles.
+  decision: Plan a separate interview schedule for interns. Track time to fill for permanent roles independently
+    so the internship cycle does not obscure delays.
+Insurance Co. Agent Performance:
+  question: Which agencies convert quotes into policies?
+  method: I compared bound policies with quote volume by vendor and reviewed new business within the commercial
+    portfolio.
+  finding: The report shows $470.40M in new written premium against $4,149.38M overall. That is about 11.3%
+    of written premium if both measures cover the same period.
+  decision: Compare conversion within the same product line and set a minimum quote count. Recalculate retention
+    and loss ratios from their components because the dashboard displays those ratios in millions.
+Pharmaceutical Sales:
+  question: Do commissions follow monthly sales?
+  method: I compared the sales and commission examples by month to identify where an agent payment review should
+    begin.
+  finding: December sales reached $7.1M versus $7.0M in January. August commissions reached 108K versus 101K
+    in January. The two series highlight different months.
+  decision: Match payments to eligible invoices by brand, market and earning month. Check for delayed payouts
+    before interpreting a change in the commission rate.
+Property Rental Analytics Overview:
+  question: How much income could vacancies recover?
+  method: I compared the rental and vacancy figures in the 2020 dashboard view and checked how many days properties
+    spent on rent.
+  finding: The dashboard reports 3,642K in rental profit and estimates another 2,109K for vacant capacity.
+    Recovering the full estimate would require filling every available day at the assumed rate.
+  decision: Build a conservative scenario using only bookable days. Exclude maintenance periods and deduct
+    the cost of attracting each extra booking.
+Saudi Arabia Population:
+  question: What share of residents lived in Riyadh?
+  method: I divided the Riyadh region’s 2022 count by the national total and checked the result against the
+    two parts of the regional bar.
+  finding: About 8.59 million of 32.2 million residents lived in Riyadh, or 26.7%. The two bar segments add
+    up to that share. The larger segment alone accounts for 16.7% of the national total.
+  decision: Use the combined count for regional service planning. For a density comparison, divide each region’s
+    population by its area in square kilometers.
+Comparative Study of Countries:
+  question: How much did life insurance share change?
+  method: I used the Tableau period filters to compare life insurance share in the sample data, keeping the
+    country selection fixed.
+  finding: The selected period shows 46.34% versus 46.85% in the comparison period. The displayed values imply
+    a decline of 0.51 percentage points, about 1.1% relative to the starting share.
+  decision: Check whether the same countries reported in both periods. Compare individual country trends before
+    describing the change as a broad market shift.
+AMGN Technical Analysis:
+  question: How unusual was the price movement?
+  method: I aligned 180 days of AMGN candlesticks with trading volume and the Dow Jones benchmark. I calculated
+    Bollinger bands using a 30-day average and two standard deviations.
+  finding: The bands widen when recent prices vary more. The same dollar move can therefore sit inside the
+    range in one month and outside it in another.
+  decision: Review dates near the bands alongside trading volume and benchmark returns. Test the pattern on
+    a separate period before drawing conclusions about its predictive value.
+Identifying and Recommending Best Restaurants:
+  question: Which restaurants should a diner see first?
+  method: I compared chain presence with restaurant ratings and vote counts to distinguish the places diners
+    encounter most often from those they rate highly.
+  finding: Cafe Coffee Day appeared 83 times, ahead of Domino’s at 79 and Subway at 63. A chain can top that
+    list simply by operating more outlets.
+  decision: Filter to the diner’s location and budget. Require a minimum vote count and check how the shortlist
+    changes as that threshold rises.
+Regional Sales Metrics:
+  question: Which returns need attention first?
+  method: I compared each manager’s returned orders with total orders and measured the gap against the assigned
+    target.
+  finding: One manager recorded 145 returns on 2,579 orders, within the 6% target at 5.62%. Another recorded
+    just 57 on 995 orders, but the 5.73% rate exceeded a 4% target by 1.73 points.
+  decision: Start the target review with the second group. Compare product mix and return reasons before deciding
+    whether fulfillment or product quality needs attention.
+Sales Performance Analysis:
+  question: Where did sales miss the April target?
+  method: I compared monthly sales against targets for each product category and customer segment in the 2014–2017
+    workbook.
+  finding: April shortfalls appeared in different combinations. Furniture missed its target in Home Office,
+    while Office Supplies fell short in Corporate.
+  decision: Break each shortfall into order count and average order value. A drop in order frequency calls
+    for a different response from a shift toward smaller baskets.

@@ -24,6 +24,10 @@ links:
 
 The dashboard shows 1.04M in sales, 126K in marketing spend and 16 sales IDs from May through July. Sales and marketing spend both peaked in July at 543,263.07 and 68,200 respectively.
 
+## How I compared the figures
+
+I aligned monthly sales and marketing spend from May to July. July accounted for about 52% of the period’s sales and 54% of its marketing spend, using the rounded totals.
+
 ## What to check next
 
 Compare campaign dates with later sales by region. Three monthly observations cannot establish how much revenue came from advertising.

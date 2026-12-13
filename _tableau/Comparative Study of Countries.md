@@ -32,7 +32,7 @@ featured:    false
         -   Provides the value for a comparison period to observe changes over time.
     -   **Growth Percentage:**
         -   Calculates and shows the growth percentage between the selected period and the comparison period.
-        -   Example: Selected period value is 46.34%, comparison period value is 46.85%, resulting in a growth of -0.50%.
+        -   Example: Selected period value is 46.34%, comparison period value is 46.85%, a decrease of 0.51 percentage points using the displayed values.
 3.  **Growth Indicator:**
     
     -   **Trend Analysis:**

@@ -21,9 +21,13 @@ featured:    false
 
 **Training project using Microsoft sample data.**
 
-## Which products drove quarterly sales in 2019?
+## Which category led sales in 2019?
 
 Bikes generated the most sales in the selected year. The report shows components, clothing and accessories separately. The sales bars rose each quarter, with the highest value in Q4.
+
+## How I compared the figures
+
+I ranked categories by annual sales, then compared total sales across the four quarters. Each view answers a different part of the inventory question.
 
 ## What to check next
 

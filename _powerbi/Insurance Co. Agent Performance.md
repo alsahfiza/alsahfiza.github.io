@@ -30,9 +30,6 @@ featured:    true
         -   Written Premium: $4,149.38M
         -   NB Written Premium: $470.40M
         -   Inforce Policies: 37M
-        -   Loss Ratio: 50.11M
-        -   Loss Ratio (3-year): 52.87M
-        -   Retention Ratio: 95.84M
 3.  **Growth Rate Over Time:**
     
     -   Analysis of growth rate from 2005 to 2015.

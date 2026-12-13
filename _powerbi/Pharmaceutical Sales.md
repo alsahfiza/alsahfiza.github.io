@@ -31,11 +31,11 @@ featured:    true
 3.  **Total Sales by Company:**
     
     -   Monthly sales data across different companies.
-    -   Example: January has the highest sales at $7.0M, followed by November ($6.8M) and December ($7.1M).
+    -   Selected sales figures include December ($7.1M), January ($7.0M) and November ($6.8M).
 4.  **Commission to External Agents:**
     
     -   Monthly commissions paid to external agents.
-    -   Example: January has the highest commission at 101K, followed by August (108K) and April (86K).
+    -   Selected commissions include August (108K), January (101K) and April (86K).
 
 ### User Control Functionality:
 

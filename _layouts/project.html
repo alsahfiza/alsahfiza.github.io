@@ -40,7 +40,7 @@ layout: portfolio
 {% elsif study.repo %}<a class="btn primary" href="{{ study.repo | escape }}" target="_blank" rel="noopener">View on GitHub <i data-i="ne"></i></a>
 {% elsif study.style == 'validation' %}<a class="btn primary" href="#example">Try a sample <i data-i="down"></i></a>
 {% else %}<a class="btn primary" href="#report">Read case study <i data-i="down"></i></a>{% endif %}
-{% if study.style == 'education' %}<a class="btn" href="#findings">View findings</a>{% elsif study.style %}<a class="btn" href="#overview">Read case study <i data-i="down"></i></a>{% elsif dest or study.repo %}<a class="btn" href="#report">Read analysis <i data-i="down"></i></a>{% else %}<button class="btn enlarge">View image <span data-glyph="zoom"></span></button>{% endif %}
+{% if study.style == 'education' %}<a class="btn" href="#findings">View findings</a>{% elsif study.style %}<a class="btn" href="#overview">Read case study <i data-i="down"></i></a>{% elsif dest or study.repo %}<a class="btn" href="#report">Read case study <i data-i="down"></i></a>{% else %}<button class="btn enlarge">View image <span data-glyph="zoom"></span></button>{% endif %}
 </div>
 {% if page.report_pdf %}
 <div class="access">Preview and PDF available without signing in.<br>
@@ -71,7 +71,7 @@ layout: portfolio
 </div>
 <div class="paper"><div class="wrap reading">
 <aside><div class="rail"><div class="rail-title">On this page</div><div class="outline" id="report-outline"></div><a href="#top" class="return">Back to top ↑</a></div></aside>
-<div class="story">
+<div class="story" data-case-study>
 {% if study.style == 'education' %}{% include cases/education.html %}
 {% elsif study.style == 'retail' %}{% include cases/retail.html %}
 {% elsif study.style == 'validation' %}{% include cases/validation.html %}
@@ -79,7 +79,13 @@ layout: portfolio
 <div id="report" class="chapter">
 {% if study.style %}<details class="full"><summary>{% if product == 'Python' %}Technical write-up &amp; code{% else %}Full report notes{% endif %}</summary>{% endif %}
 <article>
-{% unless study.style or page.report_pdf %}<h2>Project overview</h2>{% assign intro = page.description | markdownify | strip_html | strip %}{% assign body_start = content | strip_html | strip | slice: 0, intro.size %}{% if intro != body_start %}{{ page.description | markdownify }}{% endif %}{% endunless %}
+{% assign brief = site.data.case_briefs[page.title] %}
+{% if brief %}
+<h2 id="case-question">{{ brief.question | escape }}</h2>
+<p>{{ brief.method | escape }}</p>
+<p><strong>Finding.</strong> {{ brief.finding | escape }}</p>
+<p><strong>Next step.</strong> {{ brief.decision | escape }}</p>
+{% endif %}
 {{ content | replace: '<img src="/images/', '<img loading="lazy" decoding="async" src="/images/' }}
 </article>
 {% if study.style %}</details>{% endif %}

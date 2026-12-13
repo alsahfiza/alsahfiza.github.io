@@ -25,6 +25,10 @@ featured:    false
 
 Europe led revenue, followed by Asia and North America. The profit margin reached 24.23%, 5.33 percentage points above the 18.90% target. The report shows 261 units sold.
 
+## How I compared the figures
+
+I ranked regions by revenue, then subtracted the target margin from the overall margin to measure performance against plan. The regional ranking and company target cover different levels of detail.
+
 ## What to check next
 
 Compare margin by region alongside revenue before allocating sales resources. The overall margin does not identify the most profitable region.

@@ -26,6 +26,10 @@ featured:    false
 
 The selected period shows 867K USD in net revenue. The Modular Sofa Set leads the product ranking, followed by the Motion Sensor Alarm and Bamboo Plant Pot.
 
+## How I compared the figures
+
+I divided the three leading products’ combined net revenue by the report total. Together they contributed about $236K of $867K, or 27%, based on the rounded values.
+
 ## What to check next
 
 Compare product costs and discounts before expanding the range. The revenue ranking alone cannot establish which product contributes the most profit.
