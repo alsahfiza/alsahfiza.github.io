@@ -59,9 +59,6 @@
     if (dashboard && year && Number(year) < 2020) year = "";
     years.forEach(b => b.hidden = dashboard && Number(b.dataset.year) < 2020);
     const arabic = /[ء-ي]/.test(input.value);
-    reset.lang = find(".empty").lang = arabic ? "ar" : "en";
-    find(".empty").textContent = arabic ? "لا توجد مشاريع مطابقة" : "No matching projects";
-    reset.textContent = arabic ? "مسح الفلاتر" : "Clear filters";
     const words = normalize(input.value).split(/\s+/);
     const matches = cards.filter(c => words.every(w => index.get(c).includes(w)));
     const inYear = c => !year || c.dataset.year === year;
@@ -108,7 +105,9 @@
     modes.forEach((b,i) => b.setAttribute("aria-pressed", list === Boolean(i)));
     find("#total").textContent = shown.length + (shown.length === 1 ? " project" : " projects") +
       (year ? " · " + year : "");
-    find(".empty").hidden = reset.hidden = Boolean(shown.length);
+    const recovery = find(".search-recovery");
+    recovery.hidden = Boolean(shown.length);
+    if (!shown.length) offerAlternatives(arabic, matches, group, inYear);
     if (sync) {
       const state = new URLSearchParams();
       if (type !== root.dataset.start) state.set("type", type);
@@ -121,6 +120,79 @@
       if (location.protocol !== "file:") history.replaceState(null,"",url);
     }
   }
+  function offerAlternatives(arabic, matches, group, inYear) {
+    const panel = find(".search-recovery");
+    const hint = find(".search-hint");
+    const options = find(".search-options");
+    const title = find(".empty");
+    const text = (en, ar) => arabic ? ar : en;
+    panel.lang = text("en", "ar");
+    panel.dir = text("ltr", "rtl");
+    title.hidden = false;
+    title.textContent = text("No matching projects", "لا توجد مشاريع مطابقة");
+    reset.textContent = text("Clear all filters", "مسح جميع الفلاتر");
+    options.replaceChildren();
+
+    function offer(label, count, apply) {
+      if (!count) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn";
+      const badge = document.createElement("span");
+      badge.textContent = count;
+      button.append(label, badge);
+      button.onclick = () => {
+        apply();
+        render();
+        const first = gallery.querySelector(".card:not([hidden])");
+        first.focus({preventScroll:true});
+        find(".resultbar").scrollIntoView({block:"start", behavior:"instant"});
+      };
+      options.append(button);
+    }
+
+    if (matches.length) {
+      hint.textContent = text("Adjust the filters to see available projects.",
+        "غيّر الفلاتر لعرض المشاريع المطابقة لبحثك.");
+      const sameYear = matches.filter(inYear);
+      if (year) {
+        const label = type === "All" ? text("All years", "كل السنوات")
+          : text("All years in " + type, "كل السنوات ضمن " + type);
+        offer(label, group.length, () => { year = ""; });
+      }
+      if (type !== "All") {
+        const label = year ? text("All categories in " + year, "كل الفئات في " + year)
+          : text("All categories", "كل الفئات");
+        offer(label, sameYear.length, () => { type = "All"; });
+      }
+      if (!options.childElementCount || Math.max(group.length, sameYear.length) < matches.length) {
+        offer(text("All years and categories", "كل السنوات والفئات"), matches.length, () => {
+          year = "";
+          type = "All";
+        });
+      }
+    } else {
+      hint.textContent = text("Try another keyword or browse the available projects.",
+        "جرّب كلمة أخرى أو تصفّح المشاريع المتاحة.");
+      const scope = cards.filter(c => inYear(c) && (type === "All" || type === c.dataset.category));
+      offer(text("Clear search", "مسح عبارة البحث"), scope.length, () => { input.value = ""; });
+      const topics = arabic ? ["المبيعات", "الموارد البشرية", "الطلاب", "العقارات", "المطاعم", "القهوة", "الدراجات"]
+        : ["Sales", "Human resources", "Student", "Rental", "Restaurants", "Coffee", "Bike"];
+      for (const topic of topics) {
+        if (options.childElementCount >= 4) break;
+        const words = normalize(topic).split(/\s+/);
+        const count = scope.filter(c => words.every(w => index.get(c).includes(w))).length;
+        offer(topic, count, () => { input.value = topic; });
+      }
+    }
+    if (!options.childElementCount) {
+      offer(text("Browse all projects", "تصفّح جميع المشاريع"), cards.length, clearFilters);
+      reset.hidden = true;
+    } else {
+      reset.hidden = type === "All" && !year;
+    }
+  }
+
   // Keep each tab's display order without adding search terms to project URLs.
   gallery.addEventListener("click", e => {
     const card = e.target.closest("a.card");
@@ -141,7 +213,11 @@
   modes.forEach((b,i) => b.onclick = () => { list = Boolean(i); render(); });
   input.oninput = select.onchange = () => render();
   find("#allYears").onclick = () => { year = ""; render(); };
-  reset.onclick = () => { year = input.value = ""; type = "All"; render(); input.focus(); };
+  function clearFilters() {
+    year = input.value = "";
+    type = "All";
+  }
+  reset.onclick = () => { clearFilters(); render(); input.focus(); };
   render(false);
   for (const s of [".timeline",".tools",".resultbar"]) find(s).hidden = false;
 

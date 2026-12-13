@@ -37,8 +37,12 @@
           <button type="button" aria-label="List view" title="List view"><svg viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
         </div>
       </div>
-      <h2 class="empty" hidden>No matching projects</h2>
-      <button type="button" class="btn" id="resetArchive" hidden>Clear filters</button>
+      <div class="search-recovery" hidden>
+        <h2 class="empty" hidden>No matching projects</h2>
+        <p class="search-hint"></p>
+        <div class="search-options"></div>
+        <button type="button" id="resetArchive" hidden>Clear all filters</button>
+      </div>
       <h2 class="results-heading">Project results</h2>
       <div class="grid gallery">{% include project-cards.html %}</div>
     </div>
