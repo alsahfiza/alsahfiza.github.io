@@ -1,0 +1,53 @@
+title: Machine Learning Classifiers Help to Manage COVID-19 Distribution in China
+journal: The International Journal of Computational Science, Information Technology and Control Engineering
+authors:
+- J. Wei
+- Y. Mingxuan
+- Z. Alsahfi
+- P. Norouzzadeh
+- T. Ye
+- E. Snir
+- B. Rahmani
+pdf: https://airccse.com/ijcsitce/papers/10423ijcsitce02.pdf
+doi: 10.5121/ijcsitce.2023.10402
+clusters:
+- - 57
+  - 0.138998
+- - 1
+  - 44.898323
+- - 2
+  - 4.348363
+- - 52
+  - 0.03697
+- - 49
+  - 0.030999
+- - 55
+  - 0.067883
+- - 35
+  - 0.051303
+- - 1
+  - 13.154666
+- - 34
+  - 0.080822
+- - 14
+  - 0.073778
+- - 9
+  - 0.077705
+- - 3
+  - 2.073256
+- - 1
+  - 7.148953
+- - 3
+  - 3.106608
+- - 1
+  - 1.720157
+- - 1
+  - 5.884736
+- - 7
+  - 0.378943
+- - 2
+  - 0.912154
+- - 1
+  - 0.650542
+- - 1
+  - 0.710686

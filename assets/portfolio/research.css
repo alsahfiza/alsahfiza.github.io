@@ -1,0 +1,361 @@
+.research {
+  --muted: #4b635e;
+}
+.research-intro,
+.publication {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 46% 54%;
+  padding: 72px 0;
+}
+.research-intro h1 {
+  font-size: clamp(48px, 5.7vw, 86px);
+  line-height: 1.03;
+  margin: 20px 0;
+}
+.research p,
+.ref {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.research-intro p {
+  max-width: 485px;
+  margin-bottom: 25px;
+}
+.research .btn {
+  width: fit-content;
+}
+#mesh {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  mask-image: none;
+  z-index: auto;
+  margin: 0;
+}
+.journal {
+  background: white;
+  border-block: 1px solid var(--line);
+}
+.publication {
+  align-items: start;
+  grid-template-columns: 23% 1fr;
+  gap: 5%;
+  padding: 68px 0;
+}
+.publication aside {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  padding-top: 6px;
+}
+.publication aside p {
+  margin: 23px 0 5px;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 19px;
+}
+.research h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  letter-spacing: -0.048em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.research .authors {
+  font-size: 16px;
+  margin: 19px 0;
+}
+.authors strong,
+.research a:not(.btn) {
+  color: var(--teal);
+}
+.authors strong {
+  box-shadow: inset 0 -6px #d7efe6;
+}
+.research-actions,
+.citation-title,
+.formats,
+.legend,
+.legend span,
+#readout,
+.interests > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.research-actions {
+  margin: 25px 0 18px;
+}
+.textlink {
+  font-size: 14px;
+  font-weight: 700;
+  margin-left: 10px;
+}
+.metadata,
+.research .footnote {
+  font-size: 13px;
+  color: var(--muted);
+}
+.exhibit,
+.interests {
+  padding: 68px 0;
+}
+.exhibit h2 {
+  margin: 16px 0;
+}
+.exhibit > p {
+  max-width: 750px;
+}
+.figure {
+  background: white;
+  padding: 28px 32px 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 30px 0 13px;
+}
+.legend {
+  font-size: 14px;
+  gap: 24px;
+}
+.legend span {
+  gap: 7px;
+}
+.figure i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #13816d;
+}
+.legend span:nth-child(2) i,
+.focus .dots i {
+  background: #c2682d;
+}
+.legend button,
+.formats button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.legend button {
+  margin-left: auto;
+}
+.legend [aria-pressed="true"],
+.formats [aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+}
+#groups {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+#groups button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 10px;
+  border: 1px solid #e6ece8;
+  border-radius: 9px;
+  font: 13px monospace;
+  color: var(--muted);
+}
+#groups button:hover,
+#groups [aria-pressed="true"] {
+  background: #eef8f3;
+  border-color: var(--teal);
+}
+#groups .focus[aria-pressed="true"] {
+  background: #fff4ec;
+  border-color: #c2682d;
+}
+#groups.highlight button:not(.focus) .dots {
+  opacity: 0.17;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  flex: 1;
+  max-width: 140px;
+}
+.dots i {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+#readout {
+  padding: 20px 0;
+  gap: 12px 32px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+#readout strong {
+  color: var(--teal);
+}
+.notes h3 {
+  margin: 26px 0 7px;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.ref {
+  border-left: 3px solid var(--teal);
+  padding-left: 18px;
+  margin-top: 32px;
+  font-size: 14px;
+}
+.interests > div:last-child {
+  gap: 18px 35px;
+  margin-top: 24px;
+}
+.interests h3 {
+  font-size: clamp(19px, 1.75vw, 27px);
+  letter-spacing: -0.04em;
+}
+.interests h3:before {
+  content: "↗";
+  color: var(--teal);
+  margin-right: 10px;
+}
+#reference {
+  border: none;
+  border-radius: 16px;
+  color: var(--ink);
+  padding: 30px;
+  width: min(92%, 670px);
+}
+#reference::backdrop {
+  background: #0c211dc2;
+}
+.citation-title {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+#reference h2 {
+  font-size: 28px;
+}
+#closeCite {
+  font-size: 29px;
+  line-height: 1;
+}
+#citation {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  border-radius: 9px;
+  background: #f1f6f4;
+  font:
+    15px/1.6 Inter,
+    sans-serif;
+  max-height: 42vh;
+  overflow: auto;
+}
+#message {
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  #groups {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .research-intro {
+    padding: 55px 0;
+  }
+  .research-intro h1 {
+    font-size: 5.7vw;
+  }
+}
+@media (max-width: 760px) {
+  .research-intro,
+  .publication {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 38px 0;
+  }
+  .research-intro h1 {
+    font-size: clamp(41px, 11.4vw, 65px);
+    margin: 15px 0;
+  }
+  .research p,
+  .research .authors {
+    font-size: 15px;
+  }
+  .research-intro p {
+    margin-bottom: 17px;
+  }
+  #mesh {
+    max-width: 410px;
+    justify-self: center;
+  }
+  .publication aside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 13px;
+  }
+  .publication aside .eyebrow {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .publication aside p {
+    font-size: 13px;
+    margin: 0;
+  }
+  .research h2 {
+    font-size: 27px;
+  }
+  .research .btn {
+    font-size: 13px;
+    padding: 11px 14px;
+  }
+  .research-actions {
+    gap: 10px;
+  }
+  .textlink {
+    margin: 6px 0 0;
+    width: 100%;
+  }
+  .exhibit,
+  .interests {
+    padding: 40px 0;
+  }
+  #groups {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin: 16px 0;
+  }
+  .figure {
+    padding: 15px 12px 0;
+  }
+  .legend {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .legend button {
+    margin-left: 0;
+  }
+  .dots {
+    gap: 2px;
+    grid-template-columns: repeat(10, 1fr);
+  }
+  #groups button {
+    padding: 8px 6px;
+    gap: 6px;
+    min-height: 45px;
+  }
+  #readout {
+    font-size: 13px;
+    gap: 5px 14px;
+  }
+  .interests > div:last-child {
+    display: grid;
+  }
+  #reference {
+    padding: 18px;
+  }
+}
