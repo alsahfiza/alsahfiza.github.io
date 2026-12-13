@@ -48,7 +48,7 @@ def line(text, size=9.85, bold=False, color=ink, gap=3, stamp="", indent=0):
 
 def heading(title):
     global y
-    y -= 14
+    y -= 12
     pdf.setStrokeColor("#BCD9D0")
     pdf.line(left, y, right, y)
     y -= 9

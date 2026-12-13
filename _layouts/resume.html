@@ -11,7 +11,7 @@ layout: portfolio
       <div class="role">{{ person.label }}</div>
       <p>{{ person.summary }}</p>
       <div class="buttons">
-        <a class="btn primary" href="{{ page.buttons.pdf }}?v=5" download="Zakaria-Alsahfi-CV.pdf"><i data-i="download"></i>Download CV</a>
+        <a class="btn primary" href="{{ page.buttons.pdf }}?v=6" download="Zakaria-Alsahfi-CV.pdf"><i data-i="download"></i>Download CV</a>
         <a class="btn" href="{{ person.profiles.first.url }}">LinkedIn ↗</a>
         <a class="link" href="{{ page.buttons.vcf }}" download>Save contact</a>
       </div>
@@ -56,5 +56,5 @@ layout: portfolio
       <div class="buttons"><a class="btn primary" href="/research/">Explore research ↗</a><a class="link" href="{{ paper.website }}">Read paper ↗</a></div>
     {% endfor %}</div>
   </div></section>
-  <div class="wrap cv-extra"><a href="mailto:{{ person.email }}">{{ person.email }}</a><a class="link" href="{{ page.buttons.json }}?v=5" download>Résumé JSON ↓</a></div>
+  <div class="wrap cv-extra"><a href="mailto:{{ person.email }}">{{ person.email }}</a><a class="link" href="{{ page.buttons.json }}?v=6" download>Résumé JSON ↓</a></div>
 </div>
