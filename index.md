@@ -1,10 +1,6 @@
 ---
 layout: home
-title: Zakaria Alsahfi – Freelance Data Analyst & Data Visualization Portfolio
-description: Freelance data analyst Zakaria Alsahfi showcases a powerful data visualization portfolio with Python, Excel, and real-world dashboards solving analytical challenges.
+title: Data Science & Business Intelligence
+description: Zakaria Alsahfi leads institutional reporting at UBT in Jeddah. Explore his Power BI, Tableau and Python projects in higher education, finance and data quality.
 sitemap: true
-cover: true
 ---
-
-## Latest Project
-<!--powerbi-->

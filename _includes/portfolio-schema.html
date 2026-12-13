@@ -1,0 +1,74 @@
+{% if page.layout == 'post' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": {{ page.title | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": "Zakaria Alsahfi",
+        "url": "https://alsahfiza.github.io/about/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ page.url | absolute_url | jsonify }}
+      },
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "programmingLanguage": "Python",
+      "keywords": [{% for tag in page.tags %}{{ tag | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "url": {{ page.url | absolute_url | jsonify }},
+      "image": {{ page.image | default: site.logo | absolute_url | jsonify }}
+}
+  </script>
+{% elsif page.url == "/powerbi/" or page.url == "/tableau/" %}
+  <!-- Schema for dashboard collections -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "author": {
+      "@type": "Person",
+      "name": "Zakaria Alsahfi",
+      "url": "https://alsahfiza.github.io/about/"
+    }
+  }
+  </script>
+{% elsif page.url == "/resume/" or page.url == "/about/" or page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zakaria Alsahfi",
+    "jobTitle": {{ site.data.resume.work.first.position | jsonify }},
+    "image": "https://alsahfiza.github.io/assets/img/my_photo.webp",
+    "email": "zakaria.sahfi@gmail.com",
+    "telephone": "+966533352211",
+    "url": "https://alsahfiza.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/zakariaalsahfi",
+      "https://twitter.com/alsahfiza",
+      "https://github.com/zakaria-alsahfi",
+      "https://scholar.google.co.uk/citations?hl=en&user=aJR6B78AAAAJ"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "SA"
+    },
+    "alumniOf": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Maryville University of Saint Louis"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "Fontbonne University of Saint Louis"
+      }
+    ]
+  }
+  </script>
+{% endif %}

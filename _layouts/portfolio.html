@@ -1,0 +1,95 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="{{ site.google-site-verification }}">
+<link rel="icon" href="/assets/portfolio/za.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/portfolio/700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/portfolio/site.css">
+{% seo %}
+{% feed_meta %}
+{% include portfolio-schema.html %}
+<script src="/assets/portfolio/site.js" defer>
+</script>
+{% if page.mathjax %}<script>window._baseURL="/";</script>
+<script src="/assets/js/mathjax-loader.js" defer>
+</script>{% endif %}
+</head>
+<body id="top">
+<a class="skip" href="#_main">Skip to content</a>
+<header>
+<div class="wrap row">
+<a class="logo" href="/#home" aria-label="Zakaria Alsahfi home">
+<svg viewBox="0 0 83 40" fill="currentColor">
+<path d="M3 4H40L16 30H32L27 37H0L24 11H3ZM30 37L51 3H56L74 37H64L53 15L44 30H55L59 37Z"/>
+<circle cx="79" cy="33" r="4" fill="#008669"/>
+</svg>
+</a>
+<nav>
+<a href="/#home">Home</a>
+<a href="/#projects">Projects</a>
+<a href="/#about">About</a>
+<a href="/#experience">Experience</a>
+</nav>
+<a class="btn" href="#contact">Get in touch <i data-i="ne">
+</i>
+</a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false">
+<i data-i="menu">
+</i>
+</button>
+</div>
+</header>
+<main id="_main" data-mathjax="{{ page.mathjax }}">{{ content }}</main>
+<footer id="contact">
+<div class="wrap">
+<div class="eyebrow">Get in touch</div>
+<h2>
+<a href="mailto:zakaria.sahfi@gmail.com">zakaria.sahfi@gmail.com ↗</a>
+</h2>
+<div class="row">
+<span>© 2026 Zakaria Alsahfi</span>
+<div class="buttons">
+<a href="https://www.linkedin.com/in/zakariaalsahfi">LinkedIn ↗</a>
+<a href="https://github.com/zakaria-alsahfi">GitHub ↗</a>
+<a href="https://scholar.google.co.uk/citations?hl=en&user=aJR6B78AAAAJ">Google Scholar ↗</a>
+<a href="https://twitter.com/alsahfiza">X ↗</a>
+</div>
+<a href="#top">Back to top ↑</a>
+</div>
+</div>
+</footer>
+{% if jekyll.environment == "production" %}
+<!-- Google Tag Manager -->
+<script>window.addEventListener('load', function () {(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3D88WDW');}, {once: true});</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3D88WDW"
+height="0" width="0" style="display:none;visibility:hidden">
+</iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','{{ site.google_analytics }}');
+window.addEventListener('load',function(){
+ const tag=document.createElement('script');
+ tag.src='https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}';
+ document.head.appendChild(tag);
+},{once:true});
+</script>
+{% endif %}
+</body>
+</html>
