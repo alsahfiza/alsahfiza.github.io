@@ -1,0 +1,32 @@
+// Power BI Desktop: import SA-market.csv as Market. Set year, total,
+// private_est and total_change to Whole Number. Set private_pct to
+// Decimal Number using the English (United States) locale.
+// Create each measure separately. Use Market[year] as the chart axis.
+// Cards default to the latest selected year. Format ratios as percentages.
+// These measures are templates for Power BI Desktop.
+
+Enrollment =
+VAR Y = MAX('Market'[year])
+RETURN CALCULATE(SUM('Market'[total]), 'Market'[year] = Y)
+
+Private Enrollment Estimate =
+VAR Y = MAX('Market'[year])
+RETURN CALCULATE(SUM('Market'[private_est]), 'Market'[year] = Y)
+
+Private Share =
+VAR Y = MAX('Market'[year])
+RETURN DIVIDE(CALCULATE(MAX('Market'[private_pct]), 'Market'[year] = Y), 100)
+
+Enrollment YoY =
+VAR Y = MAX('Market'[year])
+VAR PriorCount = CALCULATE(SUM('Market'[total]), REMOVEFILTERS('Market'), 'Market'[year] = Y - 1)
+RETURN DIVIDE([Enrollment] - PriorCount, PriorCount)
+
+Private Share Change PP =
+VAR Y = MAX('Market'[year])
+VAR PriorPct = CALCULATE(MAX('Market'[private_pct]), REMOVEFILTERS('Market'), 'Market'[year] = Y - 1)
+RETURN IF(NOT ISBLANK(PriorPct), 100 * [Private Share] - PriorPct)
+
+Private Contribution to Net Growth =
+VAR Y = MAX('Market'[year])
+RETURN CALCULATE(DIVIDE(SUM('Market'[private_change]), SUM('Market'[total_change])), 'Market'[year] = Y)

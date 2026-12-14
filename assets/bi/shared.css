@@ -1,0 +1,16 @@
+.opening .showcase[hidden],.bi-view[hidden]{display:none}
+.bi-view{background:white;border:1px solid #d5e3ef;border-radius:19px;overflow:hidden;box-shadow:0 12px 35px -20px #0b1f3a45;min-width:0;width:100%;max-width:660px;justify-self:center}
+.bi-heading{background:#0b1f3a;color:white;padding:19px 6%;font-size:clamp(17px,1.6vw,23px);font-weight:700;letter-spacing:-.035em}
+.bi-heading select{width:100%;font:inherit;color:inherit;background:#0b1f3a;border:none}
+.bi-bars{display:grid;gap:18px;padding:26px 6%}
+.bi-bars>div{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:clamp(13px,1.08vw,16px);font-variant-numeric:tabular-nums}
+.bi-bars b{color:#00665c}
+.bi-track{grid-column:1/-1;height:10px;background:#eaf1f7;border-radius:4px;overflow:hidden}
+.bi-track i{display:block;height:100%;background:#668eaf;border-radius:4px}
+.bi-bars>div:first-child i{background:#008878}
+.bi-foot{padding:12px 6%;background:#f0f6fb;color:#47596c;font-size:13px}
+.bi-switch{display:inline-flex;flex-wrap:wrap;margin-top:19px;background:#e7eef5;padding:4px;border-radius:10px}
+.bi-switch button{color:#35516d;font:700 13px Inter;padding:10px 13px;border-radius:7px}
+.bi-switch [aria-pressed=true]{color:#00665c;background:white;box-shadow:0 1px 4px #132e4c20}
+.bi-caption{color:#47596c;font-size:12px;margin-top:7px}
+@media(prefers-reduced-motion:no-preference){.bi-track i{animation:bi-fill .45s ease-out;transform-origin:left}@keyframes bi-fill{from{transform:scaleX(0)}}}

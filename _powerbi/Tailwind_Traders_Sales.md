@@ -1,4 +1,5 @@
 ---
+bi_key: tailwind-sales
 # file: _powerbi/Tailwind_Traders_Sales.md
 layout:      project
 title:       Tailwind Traders Sales Report
@@ -23,7 +24,7 @@ featured:    false
 
 ## How do loyalty patterns compare across markets?
 
-The UK leads loyalty points, followed by the USA and Australia. The dashboard shows 14K in stock, a purchased quantity of 152 and median sales of $6.38K.
+The UK leads loyalty points, followed by the USA and Australia. The dashboard rounds 13,635 units in stock to 14K. It shows a purchased quantity of 152 and median sales of $6.38K.
 
 ## How I compared the figures
 

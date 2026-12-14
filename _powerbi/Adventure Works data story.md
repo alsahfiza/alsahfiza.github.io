@@ -1,4 +1,5 @@
 ---
+bi_key: aw-story
 # file: _powerbi/Adventure Works data story.md
 layout:      project
 title:       Adventure Works data story

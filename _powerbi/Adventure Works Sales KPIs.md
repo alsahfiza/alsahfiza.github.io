@@ -1,4 +1,5 @@
 ---
+bi_key: aw-kpi
 # file: _powerbi/Adventure Works Sales KPIs.md
 layout:      project
 title:       Adventure Works Sales KPIs

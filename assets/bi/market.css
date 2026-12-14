@@ -1,0 +1,22 @@
+.marketbox{border:1px solid #d6e1ea;border-radius:16px;padding:clamp(14px,3vw,28px);font-size:14px;background:white;line-height:1.5}
+.barhead,.pair,.files27,#readout{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marketbox label{font-weight:700;color:#18324e}
+.marketbox :is(input,select){font:inherit;color:#0b1f3a;background:#f6f9fd;border:1px solid #b6c8da;border-radius:8px;padding:9px 10px;min-width:0;max-width:100%;min-height:42px}
+.marketbox input{display:block;width:100%;font:700 20px Inter;margin-top:7px;background:white}
+.pair{margin:20px 0}.pair label{flex:1;min-width:115px;font-size:13px}
+#trend{display:flex;margin:28px 0 12px;align-items:stretch;background:linear-gradient(#e7edf4 1px,transparent 1px) 0 0/100% 46px}
+#trend>*{position:relative;height:210px;padding:0;min-width:0;flex:1;display:flex;justify-content:end;align-items:center;flex-direction:column;gap:6px;font:12px/20px Inter;color:#465e75}
+#trend i{display:block;background:#a1bdd3;width:62%;border-radius:4px 4px 0 0}
+#trend button:is(:hover,[aria-pressed=true]) i{background:#007f73}
+#trend [aria-pressed=true]{color:#00675e;font-weight:bold}
+#readout,#answer{padding:17px;background:#edf7f6;color:#075952;border-radius:10px;margin:12px 0}
+.marketbox b{font-size:21px;letter-spacing:-.04em;line-height:1.25}
+#answer b{display:block;font-size:30px;color:#0b1f3a;margin:3px 0 9px}
+.marketbox .source,.last{color:#486079;font-size:12px}
+#reset27,.files27 a{color:#00675e;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.files27{justify-content:start;gap:24px;font-size:15px}
+.table27{overflow:auto;margin-top:15px}.table27 table{width:100%;font-size:14px;border-collapse:collapse}.table27 :is(th,td){text-align:right;padding:10px 6px;border-bottom:1px solid #dce6ed}.table27 :is(th,td):first-child{text-align:left}
+@media(max-width:620px){#trend>*{font-size:10px}.marketbox select{font-size:13px}.marketbox .barhead{gap:6px}.table27 table{font-size:12px}.table27 :is(th,td){padding:8px 2px}.marketbox .pair{gap:9px}.marketbox .pair label{font-size:12px}}
+.chartwrap{display:grid;grid-template-columns:42px 1fr;align-items:start}
+#scale27{display:flex;flex-direction:column;justify-content:space-between;height:200px;margin-top:20px;font:11px/16px Inter;color:#52657b}
+@media(max-width:480px){.chartwrap{grid-template-columns:32px 1fr}#scale27{font-size:10px}}

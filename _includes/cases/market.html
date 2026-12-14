@@ -1,0 +1,28 @@
+<div class="chapter" id="dashboard">
+<h2>Market overview</h2>
+<p>Saudi tertiary enrollment grew by <strong>97,163</strong> between 2024 and 2025. Private institutions accounted for an estimated <strong>70,524</strong> of that increase (72.6%). For a private university, benchmarking against national growth alone would understate how quickly its sector expanded.</p>
+<div class="marketbox">
+<div class="barhead"><label for="metric">Trend</label><select id="metric"><option value="2">Private share</option><option value="6">Private enrollment · est.</option><option value="1">Total enrollment</option><option value="4">Female enrollment</option><option value="5">Male enrollment</option></select></div>
+<div class="chartwrap"><div id="scale27"></div><div id="trend" aria-label="Select a year to view its value"></div></div>
+<div id="readout" aria-live="polite"></div>
+<div class="source">Select a bar to inspect a year. UIS has no 2023 observation in this series.</div>
+</div></div>
+<div class="chapter" id="scenario"><h2>University share calculator</h2>
+<p>Enter a private institution’s enrollment for two consecutive years. The calculator shows how many students it would have needed in the second year to hold its share of private enrollment.</p>
+<div class="marketbox">
+<div class="barhead"><label for="years">Comparison</label><select id="years"></select></div>
+<div class="pair"><label><span id="first">2024 enrollment</span><input type="number" id="base" value="5000" min="1" step="1" inputmode="numeric" required></label><label><span id="second">2025 enrollment</span><input id="actual" type="number" value="5500" min="0" step="1" inputmode="numeric" required></label></div>
+<div id="answer" aria-live="polite"></div>
+<div class="barhead last"><span>Illustrative inputs · Calculated on your device</span><button type="button" id="reset27">Reset</button></div>
+</div></div>
+<div class="chapter" id="decision"><h2>What the shift means</h2>
+<p>A university growing from 5,000 to 5,500 students would have outpaced national growth in 2025. Yet its estimated share of the private sector would have fallen from <strong>3.87% to 2.76%</strong>.</p>
+<p>Before adding capacity, check whether the change reflects new providers, a change in reporting coverage or growth at existing institutions. Compare applications, offers, enrollments and retention in the programs competing for the same students.</p>
+<div class="note"><strong>Planning limit</strong>The calculator measures a historical benchmark. It cannot predict demand or identify where students moved.</div></div>
+<div class="chapter" id="report"><details class="full" open><summary>Data and methodology</summary><article>
+<p>I joined five Saudi Arabia series from the <a href="https://api.uis.unesco.org/api/public/data/indicators?indicator=25053&amp;indicator=ETOIP.5T8.PR&amp;indicator=ETOIP.5T8.PU&amp;indicator=25057&amp;indicator=42620&amp;indicator=ETOIP.5T8.PR.F&amp;indicator=ETOIP.5T8.PR.M&amp;geoUnit=SAU&amp;start=2013&amp;end=2026" target="_blank" rel="noopener">UNESCO Institute for Statistics data API</a> using reporting year. The November 2026 release covers all tertiary programs in this extract, including programs outside universities.</p>
+<p>National enrollment (25053) equals female (25057) plus male (42620) enrollment in all 12 observed years. Private and public shares (ETOIP.5T8.PR and ETOIP.5T8.PU) sum to 100% within rounding tolerance.</p>
+<p>I multiplied total enrollment by the unrounded published private percentage and rounded to whole students. Growth uses adjacent calendar years only. The share benchmark rounds up to the next whole student when needed.</p>
+<div class="files27"><a href="/assets/bi/market.csv" download>Download data (CSV) ↓</a> <a href="/assets/bi/market.sql" download>Download SQL ↓</a> <a href="/assets/bi/measures.dax" download>Power BI measures (DAX) ↓</a></div>
+<div class="table27"><table><thead><tr><th>Year</th><th>Total</th><th>Private share</th><th>Private est.</th></tr></thead><tbody id="rows27"></tbody></table></div>
+</article></details></div>

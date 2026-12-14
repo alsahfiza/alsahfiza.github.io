@@ -1,4 +1,5 @@
 ---
+bi_key: hr
 home_feature: true
 home_order: 3
 # file: _powerbi/Human_Resources_Dashboard_Overview.md
@@ -43,7 +44,6 @@ featured:    true
     
     Displays key details like department, contract type, salary, bonus, and historical data (e.g. last promotion date).
     
-    Example: Amanda Alexander (Operations Manager) with a $19K monthly salary and $38K quarterly bonus.
 
 - **Performance Assessment**
 
@@ -52,9 +52,9 @@ featured:    true
 #### Open Positions
 
 - **Current Openings:**
-    - 46 Internships.
-    - 12 Contract Roles.
-    - 13 Full-Time.
+    - 46 full-time positions.
+    - 13 contract roles.
+    - 12 internships.
     - Time-to-Hire tracked by role type (days).
     - Expected Salary vs Budget
       

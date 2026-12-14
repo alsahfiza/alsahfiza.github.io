@@ -1,0 +1,19 @@
+﻿Project,Query file,Measures
+Adventure Works Quarterly Performance,aw-quarterly.pq,Quantity by category
+Adventure Works Sales KPIs,aw-kpi.pq,Marketing spend
+Adventure Works Sales Report,aw-orders.pq,Order status
+Adventure Works data story,aw-story.pq,Annual revenue
+Adventure Works Revenue Report 2023,aw-revenue.pq,Revenue by product region
+Analyze Zomato's Business Data,zomato.pq,Restaurant coverage
+Coffee Quality Analysis,coffee.pq,Coffee bags by farm
+E-Commerce Sales,ecommerce.pq,Sales records by segment
+E-commerce Customer Insights,customers.pq,Customer indicators
+Human Resources Dashboard Overview,hr.pq,Open positions
+Insurance Co. Agent Performance,insurance.pq,Agency premiums
+Pharmaceutical Sales,pharma.pq,Agent commissions
+Property Rental Analytics Overview,rent.pq,Rental duration
+Saudi Arabia Population,population.pq,Population by nationality
+Student statistics in Saudi universities,enrollment.pq,Enrollment by institution
+Tailwind Traders Profit Report,tailwind-profit.pq,Net revenue by product
+Tailwind Traders Sales Report,tailwind-sales.pq,Stock on hand
+Saudi Higher Education Market Intelligence,saudi-market.pq,Private enrollment share | National enrollment | Female enrollment | Male enrollment | Estimated private enrollment

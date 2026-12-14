@@ -1,4 +1,5 @@
 ---
+bi_key: tailwind-profit
 # file: _powerbi/Tailwind_Traders_Profit..md
 layout:      project
 permalink: /powerbi/Tailwind_Traders_Profit.html

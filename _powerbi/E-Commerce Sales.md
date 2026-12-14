@@ -1,4 +1,5 @@
 ---
+bi_key: ecommerce
 # file: _powerbi/E-Commerce Sales.md
 layout:      project
 title:       E-Commerce Sales
@@ -19,7 +20,9 @@ links:
 featured:    true
 ---
 
-### Segment breakdown
+### Auto & Accessories by customer segment
+
+The report counts 7,505 rows with a sales value across three customer segments.
 
 - Consumer — 3,918
 - Corporate — 2,245
@@ -29,4 +32,4 @@ Filter by product category to see whether the same segment leads in electronics,
 
 ### Checking the measures
 
-The sales, quantity and profit cards all display approximately 7.51K. Check whether the underlying measures count rows or sum amounts. For delivery analysis, assign each order to one age band before totaling orders across bands.
+The sales, quantity and profit cards all display approximately 7.51K. The segment chart counts entries. Use a numeric sum to measure revenue. For delivery analysis, assign each order to one age band before totaling orders across bands.

@@ -1,0 +1,674 @@
+{
+  "aw-quarterly": {
+    "title": "Adventure Works Quarterly Performance",
+    "context": "2019 · Microsoft sample",
+    "series": [
+      {
+        "metric": "Quantity by category",
+        "unit": "units",
+        "points": [
+          {
+            "category": "Bikes",
+            "value": 1149
+          },
+          {
+            "category": "Components",
+            "value": 987
+          },
+          {
+            "category": "Clothing",
+            "value": 472
+          },
+          {
+            "category": "Accessories",
+            "value": 122
+          }
+        ]
+      }
+    ]
+  },
+  "aw-kpi": {
+    "title": "Adventure Works Sales KPIs",
+    "context": "May – July · Microsoft sample",
+    "series": [
+      {
+        "metric": "Marketing spend",
+        "unit": "",
+        "points": [
+          {
+            "category": "May",
+            "value": 27000
+          },
+          {
+            "category": "June",
+            "value": 30500
+          },
+          {
+            "category": "July",
+            "value": 68200
+          }
+        ]
+      }
+    ]
+  },
+  "aw-orders": {
+    "title": "Adventure Works Sales Report",
+    "context": "Dashboard totals · rounded",
+    "series": [
+      {
+        "metric": "Order status",
+        "unit": "K",
+        "points": [
+          {
+            "category": "Shipped",
+            "value": 199
+          },
+          {
+            "category": "Processing",
+            "value": 98
+          },
+          {
+            "category": "Cancelled",
+            "value": 49
+          }
+        ]
+      }
+    ]
+  },
+  "aw-story": {
+    "title": "Adventure Works data story",
+    "context": "2017–2020 · rounded",
+    "series": [
+      {
+        "metric": "Annual revenue",
+        "unit": "M",
+        "points": [
+          {
+            "category": "2017",
+            "value": 0.59
+          },
+          {
+            "category": "2018",
+            "value": 1.1
+          },
+          {
+            "category": "2019",
+            "value": 1.21
+          },
+          {
+            "category": "2020",
+            "value": 0.6
+          }
+        ]
+      }
+    ]
+  },
+  "aw-revenue": {
+    "title": "Adventure Works Revenue Report 2023",
+    "context": "Microsoft sample · all regions",
+    "series": [
+      {
+        "metric": "Revenue by product region",
+        "unit": "",
+        "points": [
+          {
+            "category": "Europe",
+            "value": 62600
+          },
+          {
+            "category": "Asia",
+            "value": 47800
+          },
+          {
+            "category": "North America",
+            "value": 37400
+          }
+        ]
+      }
+    ]
+  },
+  "zomato": {
+    "title": "Analyze Zomato's Business Data",
+    "context": "All cities · Zomato",
+    "series": [
+      {
+        "metric": "Restaurant coverage",
+        "unit": "listings",
+        "points": [
+          {
+            "category": "Restaurants",
+            "value": 9551
+          }
+        ]
+      }
+    ]
+  },
+  "coffee": {
+    "title": "Coffee Quality Analysis",
+    "context": "Four leading farms · bags",
+    "series": [
+      {
+        "metric": "Coffee bags by farm",
+        "unit": "bags",
+        "points": [
+          {
+            "category": "Fazenda Conquista",
+            "value": 2240
+          },
+          {
+            "category": "Varias Fincas",
+            "value": 1830
+          },
+          {
+            "category": "Agua Caliente",
+            "value": 1475
+          },
+          {
+            "category": "La Cuchilla",
+            "value": 1405
+          }
+        ]
+      }
+    ]
+  },
+  "ecommerce": {
+    "title": "E-Commerce Sales",
+    "context": "Auto & Accessories · nonblank sales entries",
+    "series": [
+      {
+        "metric": "Sales records by segment",
+        "unit": "records",
+        "points": [
+          {
+            "category": "Consumer",
+            "value": 3918
+          },
+          {
+            "category": "Corporate",
+            "value": 2245
+          },
+          {
+            "category": "Home Office",
+            "value": 1342
+          }
+        ]
+      }
+    ]
+  },
+  "customers": {
+    "title": "E-commerce Customer Insights",
+    "context": "Customer insights · separate rates",
+    "series": [
+      {
+        "metric": "Customer indicators",
+        "unit": "%",
+        "points": [
+          {
+            "category": "Complaint rate",
+            "value": 28.19
+          },
+          {
+            "category": "Churn rate",
+            "value": 15.75
+          }
+        ]
+      }
+    ]
+  },
+  "hr": {
+    "title": "Human Resources Dashboard Overview",
+    "context": "Recruitment sample · open roles",
+    "series": [
+      {
+        "metric": "Open positions",
+        "unit": "roles",
+        "points": [
+          {
+            "category": "Full-time",
+            "value": 46
+          },
+          {
+            "category": "Contract",
+            "value": 13
+          },
+          {
+            "category": "Internships",
+            "value": 12
+          }
+        ]
+      }
+    ]
+  },
+  "insurance": {
+    "title": "Insurance Co. Agent Performance",
+    "context": "Agencies writing commercial policies · all lines",
+    "series": [
+      {
+        "metric": "Agency premiums",
+        "unit": "M",
+        "points": [
+          {
+            "category": "Written premium",
+            "value": 4149.38
+          },
+          {
+            "category": "New business",
+            "value": 470.4
+          }
+        ]
+      }
+    ]
+  },
+  "pharma": {
+    "title": "Pharmaceutical Sales",
+    "context": "Generic · selected months · rounded",
+    "series": [
+      {
+        "metric": "Agent commissions",
+        "unit": "K",
+        "points": [
+          {
+            "category": "January",
+            "value": 101
+          },
+          {
+            "category": "April",
+            "value": 86
+          },
+          {
+            "category": "August",
+            "value": 108
+          },
+          {
+            "category": "December",
+            "value": 52
+          }
+        ]
+      }
+    ]
+  },
+  "rent": {
+    "title": "Property Rental Analytics Overview",
+    "context": "2020 · Green Hill",
+    "series": [
+      {
+        "metric": "Rental duration",
+        "unit": "days",
+        "points": [
+          {
+            "category": "Maximum",
+            "value": 30
+          },
+          {
+            "category": "Average",
+            "value": 24.95
+          },
+          {
+            "category": "Minimum",
+            "value": 20
+          }
+        ]
+      }
+    ]
+  },
+  "population": {
+    "title": "Saudi Arabia Population",
+    "context": "Saudi Arabia · 2022",
+    "series": [
+      {
+        "metric": "Population by nationality",
+        "unit": "M",
+        "points": [
+          {
+            "category": "Saudi",
+            "value": 18.8
+          },
+          {
+            "category": "Non-Saudi",
+            "value": 13.4
+          }
+        ]
+      }
+    ]
+  },
+  "enrollment": {
+    "title": "Student statistics in Saudi universities",
+    "context": "2013–2020 · annual records",
+    "series": [
+      {
+        "metric": "Enrollment by institution",
+        "unit": "records",
+        "points": [
+          {
+            "category": "Universities",
+            "value": 11075935
+          },
+          {
+            "category": "Colleges",
+            "value": 1492793
+          },
+          {
+            "category": "Institutes",
+            "value": 60939
+          }
+        ]
+      }
+    ]
+  },
+  "tailwind-profit": {
+    "title": "Tailwind Traders Profit Report",
+    "context": "Top three · rounded",
+    "series": [
+      {
+        "metric": "Net revenue by product",
+        "unit": "K USD",
+        "points": [
+          {
+            "category": "Modular Sofa Set",
+            "value": 93
+          },
+          {
+            "category": "Motion Sensor Alarm",
+            "value": 72
+          },
+          {
+            "category": "Bamboo Plant Pot",
+            "value": 71
+          }
+        ]
+      }
+    ]
+  },
+  "tailwind-sales": {
+    "title": "Tailwind Traders Sales Report",
+    "context": "Microsoft sample · exact stock count",
+    "series": [
+      {
+        "metric": "Stock on hand",
+        "unit": "units",
+        "points": [
+          {
+            "category": "Inventory",
+            "value": 13635
+          }
+        ]
+      }
+    ]
+  },
+  "saudi-market": {
+    "title": "Saudi Higher Education Market Intelligence",
+    "context": "UNESCO UIS · 2023 unavailable",
+    "series": [
+      {
+        "metric": "Private enrollment share",
+        "unit": "%",
+        "points": [
+          {
+            "category": "2013",
+            "value": 5.53729
+          },
+          {
+            "category": "2014",
+            "value": 4.98213
+          },
+          {
+            "category": "2015",
+            "value": 5.15772
+          },
+          {
+            "category": "2016",
+            "value": 5.46806
+          },
+          {
+            "category": "2017",
+            "value": 5.08242
+          },
+          {
+            "category": "2018",
+            "value": 4.84909
+          },
+          {
+            "category": "2019",
+            "value": 4.53048
+          },
+          {
+            "category": "2020",
+            "value": 5.47366
+          },
+          {
+            "category": "2021",
+            "value": 5.25721
+          },
+          {
+            "category": "2022",
+            "value": 6.64227
+          },
+          {
+            "category": "2024",
+            "value": 6.42067
+          },
+          {
+            "category": "2025",
+            "value": 9.4711
+          }
+        ]
+      },
+      {
+        "metric": "National enrollment",
+        "unit": "students",
+        "points": [
+          {
+            "category": "2013",
+            "value": 1356602
+          },
+          {
+            "category": "2014",
+            "value": 1496730
+          },
+          {
+            "category": "2015",
+            "value": 1527769
+          },
+          {
+            "category": "2016",
+            "value": 1622441
+          },
+          {
+            "category": "2017",
+            "value": 1680913
+          },
+          {
+            "category": "2018",
+            "value": 1620491
+          },
+          {
+            "category": "2019",
+            "value": 1653069
+          },
+          {
+            "category": "2020",
+            "value": 1602603
+          },
+          {
+            "category": "2021",
+            "value": 1573268
+          },
+          {
+            "category": "2022",
+            "value": 1572022
+          },
+          {
+            "category": "2024",
+            "value": 2010258
+          },
+          {
+            "category": "2025",
+            "value": 2107421
+          }
+        ]
+      },
+      {
+        "metric": "Female enrollment",
+        "unit": "students",
+        "points": [
+          {
+            "category": "2013",
+            "value": 650201
+          },
+          {
+            "category": "2014",
+            "value": 726942
+          },
+          {
+            "category": "2015",
+            "value": 749375
+          },
+          {
+            "category": "2016",
+            "value": 792832
+          },
+          {
+            "category": "2017",
+            "value": 809119
+          },
+          {
+            "category": "2018",
+            "value": 800780
+          },
+          {
+            "category": "2019",
+            "value": 824151
+          },
+          {
+            "category": "2020",
+            "value": 801107
+          },
+          {
+            "category": "2021",
+            "value": 756868
+          },
+          {
+            "category": "2022",
+            "value": 790136
+          },
+          {
+            "category": "2024",
+            "value": 944740
+          },
+          {
+            "category": "2025",
+            "value": 999402
+          }
+        ]
+      },
+      {
+        "metric": "Male enrollment",
+        "unit": "students",
+        "points": [
+          {
+            "category": "2013",
+            "value": 706401
+          },
+          {
+            "category": "2014",
+            "value": 769788
+          },
+          {
+            "category": "2015",
+            "value": 778394
+          },
+          {
+            "category": "2016",
+            "value": 829609
+          },
+          {
+            "category": "2017",
+            "value": 871794
+          },
+          {
+            "category": "2018",
+            "value": 819711
+          },
+          {
+            "category": "2019",
+            "value": 828918
+          },
+          {
+            "category": "2020",
+            "value": 801496
+          },
+          {
+            "category": "2021",
+            "value": 816400
+          },
+          {
+            "category": "2022",
+            "value": 781886
+          },
+          {
+            "category": "2024",
+            "value": 1065518
+          },
+          {
+            "category": "2025",
+            "value": 1108019
+          }
+        ]
+      },
+      {
+        "metric": "Estimated private enrollment",
+        "unit": "students",
+        "points": [
+          {
+            "category": "2013",
+            "value": 75119
+          },
+          {
+            "category": "2014",
+            "value": 74569
+          },
+          {
+            "category": "2015",
+            "value": 78798
+          },
+          {
+            "category": "2016",
+            "value": 88716
+          },
+          {
+            "category": "2017",
+            "value": 85431
+          },
+          {
+            "category": "2018",
+            "value": 78579
+          },
+          {
+            "category": "2019",
+            "value": 74892
+          },
+          {
+            "category": "2020",
+            "value": 87721
+          },
+          {
+            "category": "2021",
+            "value": 82710
+          },
+          {
+            "category": "2022",
+            "value": 104418
+          },
+          {
+            "category": "2024",
+            "value": 129072
+          },
+          {
+            "category": "2025",
+            "value": 199596
+          }
+        ]
+      }
+    ]
+  }
+}

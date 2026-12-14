@@ -18,7 +18,8 @@ layout: portfolio
 <link rel="stylesheet" href="/assets/portfolio/reading.css?v=2">
 <script defer src="/assets/portfolio/reading.js?v=2"></script>
 {% endif %}
-<div class="study {{ page.collection }}">
+{% if page.bi_key %}<link rel="stylesheet" href="/assets/bi/shared.css">{% endif %}
+<div class="study {{ page.collection }}"{% if page.bi_key %} data-bi-key="{{ page.bi_key | escape }}"{% endif %}>
 <div class="wrap">
 <div class="casebar">
 <a href="/projects/"><span data-glyph="back"></span> All projects</a>
@@ -30,7 +31,9 @@ layout: portfolio
 <h1>{{ study.heading | default: page.title | escape }}<em>.</em></h1>
 <p>{{ study.lead | default: page.description | strip_html | escape }}</p>
 <div class="actions">
-{% if page.report_pdf %}
+{% if study.style == 'market' %}
+<a class="btn primary" href="#dashboard">Explore market <i data-i="down"></i></a>
+{% elsif page.report_pdf %}
 <button type="button" class="btn primary enlarge">Preview dashboard</button>
 <a class="btn" href="{{ page.report_pdf | relative_url }}" download>Download PDF <i data-i="download"></i></a>
 {% elsif study.style == 'education' %}
@@ -40,7 +43,7 @@ layout: portfolio
 {% elsif study.repo %}<a class="btn primary" href="{{ study.repo | escape }}" target="_blank" rel="noopener">View on GitHub <i data-i="ne"></i></a>
 {% elsif study.style == 'validation' %}<a class="btn primary" href="#example">Try a sample <i data-i="down"></i></a>
 {% else %}<a class="btn primary" href="#report">Read case study <i data-i="down"></i></a>{% endif %}
-{% if study.style == 'education' %}<a class="btn" href="#findings">View findings</a>{% elsif study.style %}<a class="btn" href="#overview">Read case study <i data-i="down"></i></a>{% elsif dest or study.repo %}<a class="btn" href="#report">Read case study <i data-i="down"></i></a>{% else %}<button class="btn enlarge">View image <span data-glyph="zoom"></span></button>{% endif %}
+{% if study.style == 'market' %}<a class="btn" href="#scenario">Test a target</a>{% elsif study.style == 'education' %}<a class="btn" href="#findings">View findings</a>{% elsif study.style %}<a class="btn" href="#overview">Read case study <i data-i="down"></i></a>{% elsif dest or study.repo %}<a class="btn" href="#report">Read case study <i data-i="down"></i></a>{% else %}<button class="btn enlarge">View image <span data-glyph="zoom"></span></button>{% endif %}
 </div>
 {% if page.report_pdf %}
 <div class="access">Preview and PDF available without signing in.<br>
@@ -72,6 +75,7 @@ layout: portfolio
 <div class="paper"><div class="wrap reading">
 <aside><div class="rail"><div class="rail-title">On this page</div><div class="outline" id="report-outline"></div><a href="#top" class="return">Back to top ↑</a></div></aside>
 <div class="story" data-case-study>
+{% if study.style == 'market' %}{% include cases/market.html %}{% else %}
 {% if study.style == 'education' %}{% include cases/education.html %}
 {% elsif study.style == 'retail' %}{% include cases/retail.html %}
 {% elsif study.style == 'validation' %}{% include cases/validation.html %}
@@ -90,9 +94,12 @@ layout: portfolio
 </article>
 {% if study.style %}</details>{% endif %}
 </div>
+{% endif %}
 </div>
 </div></div>
 <div class="wrap endcase"><a href="/projects/"><span data-glyph="back"></span> All projects</a><a href="{{ next_url | relative_url | escape }}"><small>Next project →</small><b>{{ following.title | escape }}</b></a></div>
 <dialog class="viewer" aria-label="Project preview"><div><b>{{ page.title | escape }}</b><button type="button" aria-label="Close preview">×</button></div><div class="pan"><img src="{% if study.style == 'validation' %}/images/ExcelValidationTool/Excel%20Validation%20Tool.png{% else %}{{ art | relative_url | escape }}{% endif %}" alt="{{ page.title | escape }}" loading="lazy"></div></dialog>
 </div>
 <script defer src="/assets/portfolio/case.js?v=6"></script>
+{% if study.style == 'market' %}<link rel="stylesheet" href="/assets/bi/market.css"><script defer src="/assets/bi/market.js"></script>{% endif %}
+{% if page.bi_key %}<script defer src="/assets/bi/shared.js"></script>{% endif %}

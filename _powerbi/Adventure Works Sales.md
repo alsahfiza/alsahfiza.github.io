@@ -1,4 +1,5 @@
 ---
+bi_key: aw-orders
 # file: _powerbi/Adventure Works Sales.md
 layout:      project
 title:       Adventure Works Sales Report

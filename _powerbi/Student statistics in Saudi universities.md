@@ -1,4 +1,5 @@
 ---
+bi_key: enrollment
 home_feature: true
 home_order: 2
 # file: _powerbi/Student statistics in Saudi universities.md

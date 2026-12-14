@@ -1,4 +1,5 @@
 ---
+bi_key: aw-quarterly
 # file: _powerbi/Adventure Works Quarterly.md
 layout:      project
 title:       Adventure Works Quarterly Performance
@@ -23,7 +24,7 @@ featured:    false
 
 ## Which category led sales in 2019?
 
-Bikes generated the most sales in the selected year. The report shows components, clothing and accessories separately. The sales bars rose each quarter, with the highest value in Q4.
+Bikes generated the most sales in the selected year. The report shows components, clothing and accessories separately. Sales fell from 265,124 in Q1 to 227,841 in Q2, then recovered to 325,093 in Q3 and peaked at 394,420 in Q4.
 
 ## How I compared the figures
 

@@ -1,4 +1,5 @@
 ---
+bi_key: rent
 # file: _powerbi/Property Rental Analytics Overview.md
 layout:      project
 title:       Property Rental Analytics Overview

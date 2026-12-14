@@ -1,4 +1,5 @@
 ---
+bi_key: population
 # file: _powerbi/Saudi Arabia Population 2022.md
 layout:      project
 title:       Saudi Arabia Population

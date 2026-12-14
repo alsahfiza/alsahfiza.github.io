@@ -1,0 +1,109 @@
+﻿project,metric,unit,category,value
+aw-quarterly,Quantity by category,units,Bikes,1149
+aw-quarterly,Quantity by category,units,Components,987
+aw-quarterly,Quantity by category,units,Clothing,472
+aw-quarterly,Quantity by category,units,Accessories,122
+aw-kpi,Marketing spend,,May,27000
+aw-kpi,Marketing spend,,June,30500
+aw-kpi,Marketing spend,,July,68200
+aw-orders,Order status,K,Shipped,199
+aw-orders,Order status,K,Processing,98
+aw-orders,Order status,K,Cancelled,49
+aw-story,Annual revenue,M,2017,0.59
+aw-story,Annual revenue,M,2018,1.1
+aw-story,Annual revenue,M,2019,1.21
+aw-story,Annual revenue,M,2020,0.6
+aw-revenue,Revenue by product region,,Europe,62600
+aw-revenue,Revenue by product region,,Asia,47800
+aw-revenue,Revenue by product region,,North America,37400
+zomato,Restaurant coverage,listings,Restaurants,9551
+coffee,Coffee bags by farm,bags,Fazenda Conquista,2240
+coffee,Coffee bags by farm,bags,Varias Fincas,1830
+coffee,Coffee bags by farm,bags,Agua Caliente,1475
+coffee,Coffee bags by farm,bags,La Cuchilla,1405
+ecommerce,Sales records by segment,records,Consumer,3918
+ecommerce,Sales records by segment,records,Corporate,2245
+ecommerce,Sales records by segment,records,Home Office,1342
+customers,Customer indicators,%,Complaint rate,28.19
+customers,Customer indicators,%,Churn rate,15.75
+hr,Open positions,roles,Full-time,46
+hr,Open positions,roles,Contract,13
+hr,Open positions,roles,Internships,12
+insurance,Agency premiums,M,Written premium,4149.38
+insurance,Agency premiums,M,New business,470.4
+pharma,Agent commissions,K,January,101
+pharma,Agent commissions,K,April,86
+pharma,Agent commissions,K,August,108
+pharma,Agent commissions,K,December,52
+rent,Rental duration,days,Maximum,30
+rent,Rental duration,days,Average,24.95
+rent,Rental duration,days,Minimum,20
+population,Population by nationality,M,Saudi,18.8
+population,Population by nationality,M,Non-Saudi,13.4
+enrollment,Enrollment by institution,records,Universities,11075935
+enrollment,Enrollment by institution,records,Colleges,1492793
+enrollment,Enrollment by institution,records,Institutes,60939
+tailwind-profit,Net revenue by product,K USD,Modular Sofa Set,93
+tailwind-profit,Net revenue by product,K USD,Motion Sensor Alarm,72
+tailwind-profit,Net revenue by product,K USD,Bamboo Plant Pot,71
+tailwind-sales,Stock on hand,units,Inventory,13635
+saudi-market,Private enrollment share,%,2013,5.53729
+saudi-market,Private enrollment share,%,2014,4.98213
+saudi-market,Private enrollment share,%,2015,5.15772
+saudi-market,Private enrollment share,%,2016,5.46806
+saudi-market,Private enrollment share,%,2017,5.08242
+saudi-market,Private enrollment share,%,2018,4.84909
+saudi-market,Private enrollment share,%,2019,4.53048
+saudi-market,Private enrollment share,%,2020,5.47366
+saudi-market,Private enrollment share,%,2021,5.25721
+saudi-market,Private enrollment share,%,2022,6.64227
+saudi-market,Private enrollment share,%,2024,6.42067
+saudi-market,Private enrollment share,%,2025,9.4711
+saudi-market,National enrollment,students,2013,1356602
+saudi-market,National enrollment,students,2014,1496730
+saudi-market,National enrollment,students,2015,1527769
+saudi-market,National enrollment,students,2016,1622441
+saudi-market,National enrollment,students,2017,1680913
+saudi-market,National enrollment,students,2018,1620491
+saudi-market,National enrollment,students,2019,1653069
+saudi-market,National enrollment,students,2020,1602603
+saudi-market,National enrollment,students,2021,1573268
+saudi-market,National enrollment,students,2022,1572022
+saudi-market,National enrollment,students,2024,2010258
+saudi-market,National enrollment,students,2025,2107421
+saudi-market,Female enrollment,students,2013,650201
+saudi-market,Female enrollment,students,2014,726942
+saudi-market,Female enrollment,students,2015,749375
+saudi-market,Female enrollment,students,2016,792832
+saudi-market,Female enrollment,students,2017,809119
+saudi-market,Female enrollment,students,2018,800780
+saudi-market,Female enrollment,students,2019,824151
+saudi-market,Female enrollment,students,2020,801107
+saudi-market,Female enrollment,students,2021,756868
+saudi-market,Female enrollment,students,2022,790136
+saudi-market,Female enrollment,students,2024,944740
+saudi-market,Female enrollment,students,2025,999402
+saudi-market,Male enrollment,students,2013,706401
+saudi-market,Male enrollment,students,2014,769788
+saudi-market,Male enrollment,students,2015,778394
+saudi-market,Male enrollment,students,2016,829609
+saudi-market,Male enrollment,students,2017,871794
+saudi-market,Male enrollment,students,2018,819711
+saudi-market,Male enrollment,students,2019,828918
+saudi-market,Male enrollment,students,2020,801496
+saudi-market,Male enrollment,students,2021,816400
+saudi-market,Male enrollment,students,2022,781886
+saudi-market,Male enrollment,students,2024,1065518
+saudi-market,Male enrollment,students,2025,1108019
+saudi-market,Estimated private enrollment,students,2013,75119
+saudi-market,Estimated private enrollment,students,2014,74569
+saudi-market,Estimated private enrollment,students,2015,78798
+saudi-market,Estimated private enrollment,students,2016,88716
+saudi-market,Estimated private enrollment,students,2017,85431
+saudi-market,Estimated private enrollment,students,2018,78579
+saudi-market,Estimated private enrollment,students,2019,74892
+saudi-market,Estimated private enrollment,students,2020,87721
+saudi-market,Estimated private enrollment,students,2021,82710
+saudi-market,Estimated private enrollment,students,2022,104418
+saudi-market,Estimated private enrollment,students,2024,129072
+saudi-market,Estimated private enrollment,students,2025,199596

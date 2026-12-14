@@ -1,4 +1,5 @@
 ---
+bi_key: customers
 # file: _powerbi/E-commerce Customer Insights.md
 layout:      project
 title:       E-commerce Customer Insights

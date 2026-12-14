@@ -1,4 +1,5 @@
 ---
+bi_key: coffee
 # file: _powerbi/Coffee Quality Analysis.md
 layout:      project
 title:       Coffee Quality Analysis

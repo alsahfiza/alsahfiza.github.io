@@ -1,4 +1,5 @@
 ---
+bi_key: insurance
 # file: _powerbi/Insurance Co. Agent Performance.md
 layout:      project
 title:       Insurance Co. Agent Performance
@@ -26,7 +27,9 @@ featured:    true
     -   Highlights top-performing vendors with significant hit ratios.
 2.  **Financial Metrics:**
     
-    -   **Commercial Lines:**
+    -   **Agencies with commercial policies**
+
+        These totals include all lines written by agencies with commercial policies.
         -   Written Premium: $4,149.38M
         -   NB Written Premium: $470.40M
         -   Inforce Policies: 37M

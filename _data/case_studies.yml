@@ -165,3 +165,11 @@ Regional Sales Metrics:
 Sales Performance Analysis:
   domain: Sales analytics
   lead: Compare monthly sales across product segments and track how performance changes over time.
+Saudi Higher Education Market Intelligence:
+  domain: Higher education
+  style: market
+  facts:
+  - [people, "2,107,421", Total enrollment · 2025]
+  - [book, "199,596", Estimated private enrollment]
+  - [ratio, "9.47%", Private share · 2025]
+  - [sales, "+4.83%", Total growth vs. 2024]

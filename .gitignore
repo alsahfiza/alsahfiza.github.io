@@ -50,3 +50,8 @@ vendor
 *.gem
 _zip
 /stats.json
+
+# Keep report backups and authentication settings private
+*.[pP][bB][iI][xX]
+*.[pP][bB][iI][tT]
+PowerBI-*.zip

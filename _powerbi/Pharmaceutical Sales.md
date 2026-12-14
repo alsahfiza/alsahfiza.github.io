@@ -1,4 +1,5 @@
 ---
+bi_key: pharma
 # file: _powerbi/Pharmaceutical Sales.md
 layout:      project
 title:       Pharmaceutical Sales
@@ -35,7 +36,7 @@ featured:    true
 4.  **Commission to External Agents:**
     
     -   Monthly commissions paid to external agents.
-    -   Selected commissions include August (108K), January (101K) and April (86K).
+    -   For the Generic company filter, selected commissions include August (108K), January (101K) and April (86K).
 
 ### User Control Functionality:
 
