@@ -46,7 +46,7 @@ layout: portfolio
 <div class="access">Preview and PDF available without signing in.<br>
 <a href="{{ dest.url | escape }}" target="_blank" rel="noopener">Open in Power BI ↗</a> · Microsoft sign-in and report permission required.</div>
 {% elsif study.style == 'education' %}
-<div class="access">This analysis excludes the inaccurate regional map in the <a href="{{ dest.url | escape }}" target="_blank" rel="noopener">original Power BI report ↗</a>.</div>
+<div class="access"><a href="{{ page.summary_pdf | relative_url }}" download>Download national summary (PDF) ↓</a> · Enrollment, admissions and graduations, 2013–2020.</div>
 {% endif %}
 </div>
 <button class="showcase enlarge" aria-label="Enlarge project preview">

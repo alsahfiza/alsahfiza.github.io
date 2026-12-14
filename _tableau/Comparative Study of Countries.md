@@ -4,54 +4,21 @@ layout:      project
 title:       Comparative Study of Countries
 date:        15 May 2020
 image:
-  path:       /assets/tableau/Comparative_Study_of_Countries.png
-  srcset:
-    1920w:   /assets/tableau/Comparative_Study_of_Countries.png
-    960w:    /assets/tableau/Comparative_Study_of_Countries.png
-    480w:    /assets/tableau/Comparative_Study_of_Countries.png
-
+  path: /assets/reports/insurance-share.png
 description: >
-              This dashboard facilitates a comparative analysis of various parameters across different countries using sample insurance datasets and world development indicators. It helps in understanding global trends and performance in life insurance share and growth indicators.
+  Compare life insurance shares across periods using sample data and explore development indicators by country and income group.
 links:
   - title:   View
     url:     https://public.tableau.com/views/ComparativeStudyofCountries_16335117329240/Dashboard1?:language=en-US&:display_count=n&:origin=viz_share_link
 featured:    false
 ---
-### Key Insights:
 
-1.  **Global Overview:**
-    
-    -   **Map Visualization:**
-        -   A world map highlighting countries with different colors based on specific indicators.
-        -   Allows for quick identification of regions with significant values or changes.
-2.  **Life Insurance Share:**
-    
-    -   **Selected Period Value:**
-        -   Displays the life insurance share for the selected period.
-    -   **Comparison Period Value:**
-        -   Provides the value for a comparison period to observe changes over time.
-    -   **Growth Percentage:**
-        -   Calculates and shows the growth percentage between the selected period and the comparison period.
-        -   Example: Selected period value is 46.34%, comparison period value is 46.85%, a decrease of 0.51 percentage points using the displayed values.
-3.  **Growth Indicator:**
-    
-    -   **Trend Analysis:**
-        -   A line chart displaying the growth trend over the years.
-    -   **Yearly Selector:**
-        -   Users can select specific years to analyze growth indicators for that period.
-    -   **Category Selector:**
-        -   Option to select different categories such as Life Insurance Share to focus the analysis.
-4.  **User Controls:**
-    
-    -   **Income Group Filter:**
-        -   Allows filtering the data by different income groups for more granular analysis.
-    -   **Year Selector:**
-        -   Enables users to select specific years for comparison.
-    -   **Category Selector:**
-        -   Users can choose different categories to view related indicators.
+### Reading the comparison
 
-### Objective:
+The preview uses the two shares shown in the Tableau workbook. Subtracting 46.85% from 46.34% gives a change of −0.51 percentage points. Dividing that change by the starting share gives a relative decline of about 1.1%.
 
-The primary goal of this dashboard is to provide a comparative study of various parameters across different countries. By analyzing data from sample insurance datasets and world development indicators, users can gain insights into global trends, identify areas of growth, and understand the relative performance of different countries.
+### Exploring the workbook
 
-This tool is valuable for policymakers, researchers, and analysts who want to explore international data, compare performance metrics, and make informed decisions based on comprehensive global insights.
+Choose an income group and an indicator, then select a year. Use the map to identify countries in the group and the trend chart to check whether the change persisted. Keep the same country selection when comparing periods.
+
+The workbook’s embedded external page may be unavailable in some browsers. The comparison above uses the figures displayed in the workbook itself.

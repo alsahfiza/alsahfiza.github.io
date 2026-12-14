@@ -8,16 +8,11 @@ date:        08 Jan 2025
 image:
   path: /assets/reports/enrollment.png
 description: >
-              Analysis of Saudi higher education enrollment, admissions, and graduation totals for 2013–2020. Totals aggregate annual records; the report’s regional map is inaccurate and should not be used for geographic conclusions.
-
-links:
-  - title:   View
-    url:     https://app.powerbi.com/view?r=eyJrIjoiNTc5MzU1MmMtYTVkMy00M2ZlLTg0NzQtYTYxZjg2NDBjNTEyIiwidCI6IjZiY2E4MzUxLTAxZDMtNDI1Mi04NWVhLWJkYThmOGQyMzViZCIsImMiOjl9
+  Saudi higher education from 2013 to 2020, with national totals for enrollment, admissions and graduations and an institution-level breakdown of enrollment.
+summary_pdf: /assets/reports/saudi-enrollment.pdf
 featured:    true
 ---
 **Data scope:** The figures aggregate annual records for 2013–2020. These totals should not be interpreted as a count of distinct individuals.
-
-**Map limitation:** The live report currently uses an incorrect regional map. Do not use it for geographic comparisons until the map and region mapping have been corrected.
 
 ### Key Insights:
 
@@ -59,18 +54,3 @@ featured:    true
 - **Intermediate diploma:** 1,629,393 records (approx. 12.9%)
 - **Master’s degree:** 316,938 records (approx. 2.5%)
 - **Doctorate degree:** 56,375 records (approx. 0.4%)
-
-**Objectives & Applications of the Analysis**
-**Objective**
-
-The main goal of this study is to analyze enrollment trends, new admissions, and graduate statistics in Saudi higher education institutions. This insight helps in:
-  1. **Improving Higher Education Strategies** – Understanding student preferences and optimizing programs.
-  2. **Enhancing Institutional Competitiveness** – Identifying the most popular universities and their enrollment trends.
-  3. **Supporting Policy Decisions** – Assisting policymakers in resource allocation and educational planning.
-
-**Applications**
-  1. **Universities:** Develop programs based on student demand.
-  2. **Policymakers:** Address gaps in education and fund programs strategically.
-  3. **Strategic Planning:** Assess enrollment and graduation performance for future improvements.
-
-This dashboard provides a **comprehensive** overview of student lifecycle trends, offering **valuable insights** for educational institutions, policymakers, and researchers to enhance **higher education planning and competitiveness** in Saudi Arabia.
