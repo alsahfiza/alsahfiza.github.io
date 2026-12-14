@@ -129,8 +129,20 @@ nav a.active:after {
   color: var(--ink);
 }
 header .btn {
-  border-color: #0b1f3a;
+  background: #007f73;
+  border-color: #007f73;
+  color: #fff;
   padding: 10px 18px;
+  transition: background-color 250ms, border-color 250ms, transform 250ms;
+}
+header .btn:is(:hover, :focus-visible, :active) {
+  background: #00665c;
+  border-color: #00665c;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  header .btn:hover {
+    transform: translateY(-2px);
+  }
 }
 .ico {
   width: 18px;
